@@ -23,7 +23,12 @@
       "Bash(cp \"panda-sugarcane/assets/images/storefront-wide.jpeg\" assets/images/streetly-hero.jpeg)",
       "Bash(sips -s format jpeg -s formatOptions 84 -Z 1200 \"New Folder With Items/IMG_9928.HEIC\" --out assets/images/streetly-lanzhou.jpg)",
       "Bash(grep -oE '\\\\-\\\\-[a-z-]+:#[0-9a-fA-F]{3,6}' panda-sugarcane/index.html)",
-      "Bash(cd \"/Users/isvarmachani/Desktop/Website\" *)"
+      "Bash(cd \"/Users/isvarmachani/Desktop/Website\" *)",
+      "Bash(mkdir -p \"panda-sugarcane/source-photos\")",
+      "Bash(mv \"panda-sugarcane\"/*.HEIC \"panda-sugarcane/source-photos/\")",
+      "Bash(mv \"panda-sugarcane/WhatsApp Image 2026-07-17 at 10.30.54 \\(1\\).jpeg\" \"panda-sugarcane/source-photos/\")",
+      "Bash(mv \"panda-sugarcane/New Folder With Items 2\" \"panda-sugarcane/source-photos/\")",
+      "Bash(git checkout *)"
     ]
   }
 }

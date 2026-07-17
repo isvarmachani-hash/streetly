@@ -996,6 +996,7 @@ footer{
       <span class="panda-dot" aria-hidden="true"></span>
       <span data-en="Panda Sugarcane" data-zh="熊猫喜蔗">Panda Sugarcane</span>
     </a>
+    <span class="stly-verified"><i class="fa-solid fa-circle-check"></i> <span data-en="Verified by Streetly" data-zh="Streetly 认证商家">Verified by Streetly</span></span>
     <div class="nav-links" id="navLinks">
       <span class="nav-underline" id="navUnderline" aria-hidden="true"></span>
       <a href="../index.html" style="color:var(--gold);font-weight:600" aria-label="Back to Streetly"><i class="fa-solid fa-arrow-left"></i> Streetly</a>
@@ -1256,7 +1257,14 @@ footer{
         <a href="#visit" class="btn btn-ghost btn-sm" data-en="Get In Touch" data-zh="联系我们">Get In Touch</a>
       </div>
     </div>
-  </section>
+  
+    <div class="stly-revwrap" style="display:none">
+      <div class="stly-revgrid" id="stlyUserRevs"></div>
+    </div>
+    <div class="stly-revbtn">
+      <a href="#" data-stly-review class="btn btn-primary"><i class="fa-solid fa-pen"></i> <span data-en="Write a Review" data-zh="写评价">Write a Review</span></a>
+    </div>
+</section>
 
   <!-- ============ GALLERY ============ -->
   <section id="gallery">
@@ -1379,11 +1387,17 @@ footer{
           <span class="neighbour-arrow"><span data-en="Visit site" data-zh="访问网站">Visit site</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </a>
         <!-- SISTER SITE 3 — Lanzhou Beef Noodles (coming soon) -->
-        <a class="neighbour-card glass reveal" href="../business-four/index.html" style="--i:2">
+        <a class="neighbour-card glass reveal" href="../lanzhou-beef-noodles/index.html" style="--i:2">
           <div class="neighbour-icon"><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i></div>
           <h3 data-en="Lanzhou Beef Noodles" data-zh="兰州正宗牛肉面">Lanzhou Beef Noodles</h3>
-          <p data-en="Hand-pulled halal Lanzhou beef noodle soup — website launching soon." data-zh="正宗清真兰州手工牛肉面——网站即将上线。">Hand-pulled halal Lanzhou beef noodle soup — website launching soon.</p>
-          <span class="neighbour-arrow"><span data-en="Coming soon" data-zh="敬请期待">Coming soon</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+          <p data-en="Hand-pulled halal beef noodles in slow-simmered broth." data-zh="手工清真牛肉拉面，慢熬清汤。">Hand-pulled halal beef noodles in slow-simmered broth.</p>
+          <span class="neighbour-arrow"><span data-en="Visit site" data-zh="访问网站">Visit site</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <a class="neighbour-card glass reveal" href="../jiangxi-mama/index.html" style="--i:3">
+          <div class="neighbour-icon"><i class="fa-solid fa-pepper-hot" aria-hidden="true"></i></div>
+          <h3 data-en="Jiangxi Mama’s Kitchen" data-zh="城南华姐 · 江西妈妈馆子">Jiangxi Mama’s Kitchen</h3>
+          <p data-en="Fiery Jiangxi home cooking and fresh beef rice noodles." data-zh="火辣赣菜家常味与每日鲜牛肉汤粉。">Fiery Jiangxi home cooking and fresh beef rice noodles.</p>
+          <span class="neighbour-arrow"><span data-en="Visit site" data-zh="访问网站">Visit site</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
         </a>
       </div>
       <div class="center reveal" style="margin-top:32px">
@@ -1393,6 +1407,245 @@ footer{
   </section>
 
 </main>
+
+
+<!-- ===== Streetly standard: Scan to Pay + FAB (auto-injected kit) ===== -->
+<style>
+  .stly-verified{display:inline-flex;align-items:center;gap:.45em;padding:5px 11px;border-radius:999px;background:rgba(47,158,99,.16);border:1px solid rgba(47,158,99,.45);color:#7cc9a0;font-size:.68rem;font-weight:800;letter-spacing:.06em;white-space:nowrap;font-family:'Inter','Noto Sans SC',sans-serif}
+  .stly-verified i{color:#2f9e63;font-size:.8em}
+  @media (max-width:760px){nav .stly-verified,.nav .stly-verified{display:none}}
+  #stly-pay{padding:clamp(70px,10vw,110px) 20px;position:relative;isolation:isolate}
+  #stly-pay .glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 45% at 50% 18%,rgba(22,119,255,.12),transparent 62%)}
+  #stly-pay .head{text-align:center;max-width:640px;margin:0 auto 34px}
+  #stly-pay .eb{display:inline-flex;align-items:center;gap:.6em;font-size:.74rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#7cc9a0;margin-bottom:14px}
+  #stly-pay h2{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.05;color:inherit}
+  #stly-pay .card{max-width:500px;margin:0 auto;text-align:center;padding:clamp(28px,5vw,44px);border-radius:26px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 34px 80px -34px rgba(0,0,0,.8)}
+  #stly-pay .alipay-mark{display:inline-flex;align-items:center;gap:.5em;padding:8px 16px;border-radius:999px;background:#1677ff;color:#fff;font-weight:800;font-size:.86rem;margin-bottom:18px}
+  #stly-pay .card p{opacity:.75;font-size:.94rem;margin-bottom:22px}
+  #stly-pay .qr{width:min(240px,70vw);margin:0 auto 16px;padding:15px;border-radius:20px;background:#fff;box-shadow:0 18px 50px -18px rgba(22,119,255,.5)}
+  #stly-pay .qr svg{width:100%;height:auto;display:block;border-radius:8px}
+  #stly-pay .note{font-size:.78rem;opacity:.55;font-style:italic}
+  #stlyPayFab{position:fixed;right:18px;bottom:18px;z-index:1080;display:inline-flex;align-items:center;gap:.55em;padding:14px 20px;border-radius:999px;background:#1677ff;color:#fff;font-weight:800;font-size:.9rem;border:none;cursor:pointer;box-shadow:0 16px 40px -12px rgba(22,119,255,.65);transition:transform .3s,opacity .3s,visibility .3s;opacity:0;visibility:hidden;font-family:'Inter','Noto Sans SC',sans-serif}
+  #stlyPayFab.show{opacity:1;visibility:visible}
+  #stlyPayFab:hover{transform:translateY(-3px) scale(1.03)}
+</style>
+<section id="stly-pay">
+  <div class="glow"></div>
+  <div class="head">
+    <span class="eb"><i class="fa-solid fa-qrcode"></i> <span data-en="Payment" data-zh="支付">Payment</span></span>
+    <h2 data-en="Connect &amp; Pay" data-zh="联系与支付">Connect &amp; Pay</h2>
+  </div>
+  <div class="duo">
+  <div class="card">
+    <span class="wx-mark"><i class="fa-brands fa-weixin"></i> WeChat · 微信</span>
+    <h3 data-en="Connect on WeChat" data-zh="微信联系">Connect on WeChat</h3>
+    <p data-en="Scan to add us on WeChat — ask a question or say hello." data-zh="扫码添加微信——咨询或联系我们。">Scan to add us on WeChat — ask a question or say hello.</p>
+    <div class="qr wx" aria-label="WeChat QR code placeholder"><svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect width="29" height="29" fill="#ffffff"/>
+          <g fill="#09b83e">
+            <rect x="1" y="1" width="7" height="7"/><rect x="21" y="1" width="7" height="7"/><rect x="1" y="21" width="7" height="7"/>
+          </g>
+          <g fill="#ffffff">
+            <rect x="2" y="2" width="5" height="5"/><rect x="22" y="2" width="5" height="5"/><rect x="2" y="22" width="5" height="5"/>
+          </g>
+          <g fill="#111">
+            <rect x="3" y="3" width="3" height="3"/><rect x="23" y="3" width="3" height="3"/><rect x="3" y="23" width="3" height="3"/>
+            <rect x="10" y="1" width="1" height="1"/><rect x="12" y="1" width="2" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/>
+            <rect x="9" y="2" width="1" height="2"/><rect x="13" y="2" width="1" height="1"/><rect x="15" y="2" width="2" height="1"/><rect x="18" y="2" width="1" height="2"/>
+            <rect x="10" y="3" width="2" height="1"/><rect x="14" y="3" width="1" height="2"/><rect x="16" y="3" width="1" height="1"/>
+            <rect x="9" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="2"/><rect x="17" y="4" width="2" height="1"/>
+            <rect x="10" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="2"/><rect x="18" y="5" width="1" height="1"/>
+            <rect x="9" y="6" width="2" height="1"/><rect x="12" y="6" width="2" height="1"/><rect x="17" y="6" width="1" height="1"/>
+            <rect x="10" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="16" y="7" width="2" height="1"/>
+            <rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="2" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="8" y="9" width="2" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="14" y="9" width="2" height="1"/><rect x="18" y="9" width="2" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="24" y="9" width="2" height="1"/><rect x="27" y="9" width="1" height="1"/>
+            <rect x="2" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="2"/><rect x="9" y="10" width="1" height="1"/><rect x="11" y="10" width="2" height="1"/><rect x="16" y="10" width="1" height="2"/><rect x="19" y="10" width="1" height="1"/><rect x="22" y="10" width="2" height="1"/><rect x="26" y="10" width="1" height="1"/>
+            <rect x="1" y="11" width="2" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="7" y="11" width="2" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="13" y="11" width="2" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="20" y="11" width="2" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="27" y="11" width="1" height="1"/>
+            <rect x="3" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="14" y="12" width="3" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="25" y="12" width="2" height="1"/>
+            <rect x="1" y="13" width="1" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="17" y="13" width="2" height="1"/><rect x="21" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="26" y="13" width="1" height="1"/>
+            <rect x="2" y="14" width="2" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="13" y="14" width="2" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="19" y="14" width="2" height="1"/><rect x="23" y="14" width="2" height="1"/><rect x="27" y="14" width="1" height="1"/>
+            <rect x="1" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="8" y="15" width="2" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="25" y="15" width="2" height="1"/>
+            <rect x="3" y="16" width="1" height="1"/><rect x="6" y="16" width="2" height="1"/><rect x="10" y="16" width="2" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="15" y="16" width="2" height="1"/><rect x="18" y="16" width="1" height="1"/><rect x="21" y="16" width="2" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/>
+            <rect x="1" y="17" width="2" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="12" y="17" width="2" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/>
+            <rect x="2" y="18" width="1" height="1"/><rect x="5" y="18" width="2" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="14" y="18" width="2" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="20" y="18" width="2" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="26" y="18" width="2" height="1"/>
+            <rect x="1" y="19" width="1" height="1"/><rect x="3" y="19" width="2" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="9" y="19" width="2" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="18" y="19" width="2" height="1"/><rect x="21" y="19" width="1" height="1"/><rect x="24" y="19" width="2" height="1"/><rect x="27" y="19" width="1" height="1"/>
+            <rect x="10" y="21" width="1" height="1"/><rect x="12" y="21" width="2" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="26" y="21" width="1" height="1"/>
+            <rect x="9" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="16" y="22" width="2" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="22" y="22" width="2" height="1"/><rect x="25" y="22" width="1" height="1"/>
+            <rect x="10" y="23" width="2" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="26" y="23" width="2" height="1"/>
+            <rect x="9" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="14" y="24" width="2" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="19" y="24" width="2" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="25" y="24" width="1" height="1"/>
+            <rect x="10" y="25" width="1" height="1"/><rect x="13" y="25" width="2" height="1"/><rect x="16" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="21" y="25" width="2" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/>
+            <rect x="9" y="26" width="2" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="15" y="26" width="2" height="1"/><rect x="19" y="26" width="1" height="1"/><rect x="22" y="26" width="1" height="1"/><rect x="25" y="26" width="2" height="1"/>
+            <rect x="10" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="18" y="27" width="2" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="26" y="27" width="1" height="1"/>
+          </g>
+        </svg></div>
+    <p class="note" data-en="Placeholder QR — replace with the restaurant's WeChat code." data-zh="示例二维码——将替换为餐厅官方微信码。">Placeholder QR — replace with the restaurant's WeChat code.</p>
+    <div class="wxid"><i class="fa-brands fa-weixin"></i> <span data-en="WeChat ID: coming soon" data-zh="微信号：即将公布">WeChat ID: coming soon</span></div>
+  </div>
+  <div class="card">
+    <span class="alipay-mark"><i class="fa-brands fa-alipay"></i> Alipay · 支付宝</span>
+    <p data-en="Open Alipay, tap Scan, and point your camera at the code below." data-zh="打开支付宝，点击扫一扫，对准下方二维码即可。">Open Alipay, tap Scan, and point your camera at the code below.</p>
+    <div class="qr" aria-label="Alipay QR code placeholder"><svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect width="29" height="29" fill="#ffffff"/>
+          <g fill="#1677ff">
+            <rect x="1" y="1" width="7" height="7"/><rect x="21" y="1" width="7" height="7"/><rect x="1" y="21" width="7" height="7"/>
+          </g>
+          <g fill="#ffffff">
+            <rect x="2" y="2" width="5" height="5"/><rect x="22" y="2" width="5" height="5"/><rect x="2" y="22" width="5" height="5"/>
+          </g>
+          <g fill="#111">
+            <rect x="3" y="3" width="3" height="3"/><rect x="23" y="3" width="3" height="3"/><rect x="3" y="23" width="3" height="3"/>
+            <rect x="10" y="1" width="1" height="1"/><rect x="12" y="1" width="2" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/>
+            <rect x="9" y="2" width="1" height="2"/><rect x="13" y="2" width="1" height="1"/><rect x="15" y="2" width="2" height="1"/><rect x="18" y="2" width="1" height="2"/>
+            <rect x="10" y="3" width="2" height="1"/><rect x="14" y="3" width="1" height="2"/><rect x="16" y="3" width="1" height="1"/>
+            <rect x="9" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="2"/><rect x="17" y="4" width="2" height="1"/>
+            <rect x="10" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="2"/><rect x="18" y="5" width="1" height="1"/>
+            <rect x="9" y="6" width="2" height="1"/><rect x="12" y="6" width="2" height="1"/><rect x="17" y="6" width="1" height="1"/>
+            <rect x="10" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="16" y="7" width="2" height="1"/>
+            <rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="2" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="8" y="9" width="2" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="14" y="9" width="2" height="1"/><rect x="18" y="9" width="2" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="24" y="9" width="2" height="1"/><rect x="27" y="9" width="1" height="1"/>
+            <rect x="2" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="2"/><rect x="9" y="10" width="1" height="1"/><rect x="11" y="10" width="2" height="1"/><rect x="16" y="10" width="1" height="2"/><rect x="19" y="10" width="1" height="1"/><rect x="22" y="10" width="2" height="1"/><rect x="26" y="10" width="1" height="1"/>
+            <rect x="1" y="11" width="2" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="7" y="11" width="2" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="13" y="11" width="2" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="20" y="11" width="2" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="27" y="11" width="1" height="1"/>
+            <rect x="3" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="14" y="12" width="3" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="25" y="12" width="2" height="1"/>
+            <rect x="1" y="13" width="1" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="17" y="13" width="2" height="1"/><rect x="21" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="26" y="13" width="1" height="1"/>
+            <rect x="2" y="14" width="2" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="13" y="14" width="2" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="19" y="14" width="2" height="1"/><rect x="23" y="14" width="2" height="1"/><rect x="27" y="14" width="1" height="1"/>
+            <rect x="1" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="8" y="15" width="2" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="25" y="15" width="2" height="1"/>
+            <rect x="3" y="16" width="1" height="1"/><rect x="6" y="16" width="2" height="1"/><rect x="10" y="16" width="2" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="15" y="16" width="2" height="1"/><rect x="18" y="16" width="1" height="1"/><rect x="21" y="16" width="2" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/>
+            <rect x="1" y="17" width="2" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="12" y="17" width="2" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/>
+            <rect x="2" y="18" width="1" height="1"/><rect x="5" y="18" width="2" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="14" y="18" width="2" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="20" y="18" width="2" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="26" y="18" width="2" height="1"/>
+            <rect x="1" y="19" width="1" height="1"/><rect x="3" y="19" width="2" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="9" y="19" width="2" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="18" y="19" width="2" height="1"/><rect x="21" y="19" width="1" height="1"/><rect x="24" y="19" width="2" height="1"/><rect x="27" y="19" width="1" height="1"/>
+            <rect x="10" y="21" width="1" height="1"/><rect x="12" y="21" width="2" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="26" y="21" width="1" height="1"/>
+            <rect x="9" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="16" y="22" width="2" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="22" y="22" width="2" height="1"/><rect x="25" y="22" width="1" height="1"/>
+            <rect x="10" y="23" width="2" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="26" y="23" width="2" height="1"/>
+            <rect x="9" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="14" y="24" width="2" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="19" y="24" width="2" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="25" y="24" width="1" height="1"/>
+            <rect x="10" y="25" width="1" height="1"/><rect x="13" y="25" width="2" height="1"/><rect x="16" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="21" y="25" width="2" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/>
+            <rect x="9" y="26" width="2" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="15" y="26" width="2" height="1"/><rect x="19" y="26" width="1" height="1"/><rect x="22" y="26" width="1" height="1"/><rect x="25" y="26" width="2" height="1"/>
+            <rect x="10" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="18" y="27" width="2" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="26" y="27" width="1" height="1"/>
+          </g>
+        </svg></div>
+    <p class="note" data-en="Placeholder QR — will be replaced with the restaurant's official Alipay code." data-zh="示例二维码——将替换为餐厅官方支付宝收款码。">Placeholder QR — will be replaced with the restaurant's official Alipay code.</p>
+  </div>
+</div>
+</section>
+<button id="stlyPayFab" aria-label="Pay with Alipay"><i class="fa-brands fa-alipay"></i> <span data-en="Pay with Alipay" data-zh="支付宝支付">Pay with Alipay</span></button>
+<script>
+(function(){
+  var fab=document.getElementById('stlyPayFab');
+  window.addEventListener('scroll',function(){fab.classList.toggle('show',(window.scrollY||0)>500);},{passive:true});
+  fab.addEventListener('click',function(){document.getElementById('stly-pay').scrollIntoView({behavior:'smooth'});});
+})();
+</script>
+
+
+<style>
+  #stly-pay .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:960px;margin:0 auto}
+  @media (max-width:900px){#stly-pay .duo{grid-template-columns:1fr}}
+  #stly-pay .wx-mark{display:inline-flex;align-items:center;gap:.5em;padding:8px 16px;border-radius:999px;background:#09b83e;color:#fff;font-weight:800;font-size:.86rem;margin-bottom:18px}
+  #stly-pay .qr.wx{box-shadow:0 18px 50px -18px rgba(9,184,62,.5)}
+  #stly-pay .wxid{margin-top:14px;display:inline-flex;align-items:center;gap:.6em;padding:10px 18px;border-radius:12px;background:rgba(9,184,62,.1);border:1px dashed rgba(9,184,62,.45);color:#5fbf85;font-weight:700;font-size:.9rem}
+  #stlyTopFab{position:fixed;right:18px;bottom:76px;z-index:1080;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(28,22,18,.85);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:15px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);transition:transform .3s,opacity .3s,visibility .3s;opacity:0;visibility:hidden}
+  #stlyTopFab.show{opacity:1;visibility:visible}
+  #stlyTopFab:hover{transform:translateY(-3px)}
+</style>
+<button id="stlyTopFab" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script>
+(function(){
+  var t=document.getElementById('stlyTopFab');
+  window.addEventListener('scroll',function(){t.classList.toggle('show',(window.scrollY||0)>900);},{passive:true});
+  t.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+
+
+<style>
+  .stly-revwrap{max-width:1100px;margin:30px auto 0;padding:0 clamp(20px,5vw,44px)}
+  .stly-revgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:900px){.stly-revgrid{grid-template-columns:1fr}}
+  .stly-rev{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px}
+  .stly-rev .st{color:#f2c14e;letter-spacing:2px;margin-bottom:8px;font-size:.9rem}
+  .stly-rev p{font-style:italic;margin-bottom:10px;line-height:1.5}
+  .stly-rev b{font-size:.88rem;opacity:.85}
+  .stly-revbtn{text-align:center;margin-top:22px}
+  .stlyrv-modal{position:fixed;inset:0;z-index:1600;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,8,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s}
+  .stlyrv-modal.open{opacity:1;visibility:visible}
+  .stlyrv-card{width:100%;max-width:440px;background:#1c1713;border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:26px;color:#f4ecdf}
+  .stlyrv-card h3{font-size:1.4rem;margin-bottom:4px}
+  .stlyrv-card .sub{opacity:.7;font-size:.9rem;margin-bottom:18px}
+  .stlyrv-stars{display:flex;gap:8px;font-size:1.8rem;margin-bottom:14px}
+  .stlyrv-stars i{cursor:pointer;color:rgba(255,255,255,.25);transition:.15s}
+  .stlyrv-stars i.on{color:#f2c14e}
+  .stlyrv-card label{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin:12px 0 6px}
+  .stlyrv-card input,.stlyrv-card textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:11px;padding:11px 13px;color:inherit;font-family:inherit;font-size:.94rem}
+  .stlyrv-card textarea{min-height:88px;resize:vertical}
+  .stlyrv-actions{display:flex;gap:10px;margin-top:18px}
+  .stlyrv-actions button{flex:1;padding:12px;border-radius:999px;border:none;font-weight:800;cursor:pointer;font-family:inherit}
+  .stlyrv-post{background:#f2c14e;color:#241703}
+  .stlyrv-cancel{background:transparent;border:1.5px solid rgba(255,255,255,.3)!important;color:inherit}
+  .stlyrv-ok{display:none;text-align:center;padding:8px 0}
+  .stlyrv-ok.show{display:block}
+  .stlyrv-ok .tk{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:#2f9e63;color:#fff;font-size:22px}
+</style>
+<div class="stlyrv-modal" id="stlyrvModal" role="dialog" aria-modal="true" aria-label="Write a review">
+  <div class="stlyrv-card">
+    <div id="stlyrvForm">
+      <h3 data-en="Write a review" data-zh="写评价">Write a review</h3>
+      <p class="sub" data-en="Be one of our first online reviewers." data-zh="成为我们首批线上评价者。">Be one of our first online reviewers.</p>
+      <div class="stlyrv-stars" id="stlyrvStars"><i class="fa-solid fa-star on" data-v="1"></i><i class="fa-solid fa-star on" data-v="2"></i><i class="fa-solid fa-star on" data-v="3"></i><i class="fa-solid fa-star on" data-v="4"></i><i class="fa-solid fa-star on" data-v="5"></i></div>
+      <label data-en="Your name" data-zh="您的姓名">Your name</label>
+      <input id="stlyrvName" type="text" />
+      <label data-en="Your review" data-zh="您的评价">Your review</label>
+      <textarea id="stlyrvText"></textarea>
+      <div class="stlyrv-actions">
+        <button class="stlyrv-cancel" data-stlyrv-close data-en="Cancel" data-zh="取消">Cancel</button>
+        <button class="stlyrv-post" id="stlyrvPost" data-en="Post review" data-zh="发布评价">Post review</button>
+      </div>
+    </div>
+    <div class="stlyrv-ok" id="stlyrvOk">
+      <div class="tk"><i class="fa-solid fa-check"></i></div>
+      <h3 data-en="Thanks for your review!" data-zh="感谢您的评价！">Thanks for your review!</h3>
+      <p class="sub" data-en="It now appears in our reviews." data-zh="它已显示在评价区。">It now appears in our reviews.</p>
+      <div class="stlyrv-actions"><button class="stlyrv-post" data-stlyrv-close data-en="Done" data-zh="完成">Done</button></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='psj-reviews';
+  var modal=document.getElementById('stlyrvModal'), grid=document.getElementById('stlyUserRevs');
+  var rating=5;
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||[]; }catch(e){ return []; } }
+  function render(){
+    var arr=load(); if(!grid) return;
+    grid.parentElement.style.display=arr.length?'':'none';
+    grid.innerHTML='';
+    arr.forEach(function(r){
+      var d=document.createElement('div'); d.className='stly-rev';
+      d.innerHTML='<div class="st"></div><p></p><b></b>';
+      d.querySelector('.st').textContent='★★★★★'.slice(0,r.rating);
+      d.querySelector('p').textContent='“'+r.text+'”';
+      d.querySelector('b').textContent='— '+r.name;
+      grid.appendChild(d);
+    });
+  }
+  document.querySelectorAll('[data-stly-review]').forEach(function(b){
+    b.addEventListener('click', function(e){ e.preventDefault(); modal.classList.add('open');
+      document.getElementById('stlyrvForm').style.display=''; document.getElementById('stlyrvOk').classList.remove('show'); });
+  });
+  modal.addEventListener('click', function(e){ if(e.target===modal) modal.classList.remove('open'); });
+  modal.querySelectorAll('[data-stlyrv-close]').forEach(function(c){ c.addEventListener('click', function(){ modal.classList.remove('open'); }); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') modal.classList.remove('open'); });
+  var stars=document.querySelectorAll('#stlyrvStars i');
+  function paint(n){ stars.forEach(function(s){ s.classList.toggle('on', parseInt(s.getAttribute('data-v'),10)<=n); }); }
+  stars.forEach(function(s){ s.addEventListener('click', function(){ rating=parseInt(s.getAttribute('data-v'),10); paint(rating); }); });
+  document.getElementById('stlyrvPost').addEventListener('click', function(){
+    var n=document.getElementById('stlyrvName'), t=document.getElementById('stlyrvText');
+    if(!n.value.trim()||!t.value.trim()){ (n.value.trim()?t:n).style.borderColor='#e03a3a'; return; }
+    var arr=load(); arr.unshift({name:n.value.trim(), text:t.value.trim(), rating:rating});
+    try{ localStorage.setItem(KEY, JSON.stringify(arr)); }catch(e){}
+    render(); n.value=''; t.value=''; rating=5; paint(5);
+    document.getElementById('stlyrvForm').style.display='none';
+    document.getElementById('stlyrvOk').classList.add('show');
+  });
+  render();
+})();
+</script>
 
 <footer>
   <div class="container footer-inner">

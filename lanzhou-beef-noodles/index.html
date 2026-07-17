@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<script>
+  /* Portability shim: if served at "/lanzhou-beef-noodles" (no trailing slash,
+     e.g. `serve`'s clean-URLs), inject a <base> so relative asset paths resolve
+     against this folder instead of the site root. No-op for file:// or a real
+     trailing slash. */
+  (function () {
+    var p = location.pathname;
+    if (!/\/$/.test(p) && !/\.[a-z0-9]+$/i.test(p)) {
+      document.write('<base href="' + p + '/">');
+    }
+  })();
+</script>
+<meta name="description" content="Lanzhou Authentic Beef Noodles (兰州正宗牛肉面) — halal-certified, hand-pulled noodles in slow-simmered beef-bone broth, grilled lamb skewers and Northwestern Chinese classics. A Streetly verified vendor in Shanghai." />
+<meta name="theme-color" content="#121511" />
+<title>Lanzhou Beef Noodles · 兰州正宗牛肉面 — Hand-Pulled. Halal. Honest.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E" />
+
+<style>
+  :root{
+    --bg:#121511;
+    --bg-2:#171b16;
+    --bg-3:#1e241d;
+    --charcoal:#22271f;
+    --emerald:#2f9e63;
+    --emerald-deep:#1c6b43;
+    --emerald-soft:#7cc9a0;
+    --gold:#d9a441;
+    --amber:#e8b964;
+    --cream:#f3efe4;
+    --cream-dim:rgba(243,239,228,.72);
+    --cream-faint:rgba(243,239,228,.46);
+    --wood:#b97f45;
+    --line:rgba(243,239,228,.12);
+    --line-strong:rgba(243,239,228,.22);
+    --glass:rgba(23,28,21,.55);
+    --shadow:0 34px 80px -34px rgba(0,0,0,.8);
+    --glow:0 20px 60px -18px rgba(47,158,99,.4);
+    --glow-gold:0 20px 60px -18px rgba(217,164,65,.45);
+    --font-display:'Fraunces',Georgia,serif;
+    --font-body:'Inter','Noto Sans SC',system-ui,-apple-system,sans-serif;
+    --font-cn:'Noto Sans SC','Inter',sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --maxw:1180px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--font-body);background:var(--bg);color:var(--cream);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  :lang(zh),.cn{font-family:var(--font-cn)}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--emerald);color:#0d130e}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,44px)}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.05;letter-spacing:-.015em}
+  .display{font-size:clamp(2.8rem,7vw,5.6rem);font-weight:500}
+  .section-title{font-size:clamp(2rem,4.4vw,3.3rem);font-weight:500}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6em;font-family:var(--font-body);font-size:.74rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--emerald-soft)}
+  .eyebrow i{color:var(--gold)}
+
+  /* ---------- PRELOADER ---------- */
+  #preloader{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:radial-gradient(120% 90% at 50% 38%,#1e241d,#121511 72%);transition:opacity .7s var(--ease),visibility .7s}
+  #preloader.done{opacity:0;visibility:hidden}
+  .pl-arch{width:74px;height:92px;border:3px solid var(--emerald);border-bottom:none;border-radius:37px 37px 0 0;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+  .pl-arch::before{content:'面';font-family:var(--font-cn);font-weight:900;font-size:2rem;color:var(--gold);margin-bottom:10px;animation:plfloat 1.4s var(--ease) infinite}
+  @keyframes plfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .pl-name{font-family:var(--font-cn);font-weight:900;font-size:1.45rem;letter-spacing:.14em;color:var(--cream)}
+  .pl-sub{font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--emerald-soft);font-weight:700}
+
+  /* ---------- PROGRESS + NAV ---------- */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1200;background:linear-gradient(90deg,var(--emerald-deep),var(--emerald),var(--gold));box-shadow:0 0 12px rgba(47,158,99,.7)}
+  #nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1100;width:calc(100% - 30px);max-width:var(--maxw)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 10px 9px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 14px 40px -18px rgba(0,0,0,.7);transition:background .4s var(--ease)}
+  #nav.scrolled .nav-inner{background:rgba(15,18,14,.86)}
+  .brand{display:flex;align-items:center;gap:11px;white-space:nowrap}
+  .brand .mark{width:36px;height:44px;border:2px solid var(--emerald);border-bottom:none;border-radius:18px 18px 0 0;display:grid;place-items:center;flex:0 0 auto;color:var(--gold);font-family:var(--font-cn);font-weight:900;font-size:15px;padding-top:4px}
+  .brand .stack{display:flex;flex-direction:column;line-height:1.15}
+  .brand .cn{font-family:var(--font-cn);font-weight:900;font-size:1.02rem}
+  .brand .en{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--emerald-soft);font-weight:800}
+  .verified{display:inline-flex;align-items:center;gap:.45em;padding:5px 11px;border-radius:999px;background:rgba(47,158,99,.14);border:1px solid rgba(47,158,99,.4);color:var(--emerald-soft);font-size:.68rem;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+  .verified i{color:var(--emerald);font-size:.8em}
+  .nav-links{display:flex;align-items:center;gap:2px}
+  .nav-links a{position:relative;padding:9px 12px;border-radius:999px;font-size:.86rem;font-weight:500;color:var(--cream-dim);transition:color .25s}
+  .nav-links a:hover{color:var(--cream)}
+  .nav-links a.active{color:var(--cream)}
+  .nav-links a.active::after{content:'';position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--gold)}
+  .nav-links a.home-link{color:var(--gold);font-weight:700}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .lang{display:flex;padding:3px;border-radius:999px;background:rgba(243,239,228,.07);border:1px solid var(--line)}
+  .lang button{border:none;background:transparent;color:var(--cream-dim);font-weight:700;font-size:.74rem;padding:6px 10px;border-radius:999px;cursor:pointer;font-family:var(--font-cn);transition:.25s}
+  .lang button.active{background:var(--cream);color:#131511}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer;border:none;font-family:var(--font-body);font-weight:700;letter-spacing:.01em;border-radius:999px;position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease),filter .3s,border-color .3s,color .3s}
+  .btn-primary{background:linear-gradient(180deg,var(--amber),var(--gold));color:#241703;padding:13px 24px;font-size:.92rem;box-shadow:var(--glow-gold)}
+  .btn-primary:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.05)}
+  .btn-emerald{background:linear-gradient(180deg,var(--emerald),var(--emerald-deep));color:#eafff2;padding:13px 24px;font-size:.92rem;box-shadow:var(--glow)}
+  .btn-emerald:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.07)}
+  .btn-ghost{background:rgba(243,239,228,.04);color:var(--cream);border:1.5px solid var(--line-strong);padding:13px 24px;font-size:.92rem}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--amber);transform:translateY(-2px)}
+  .btn-sm{padding:10px 18px;font-size:.84rem}
+  .btn-lg{padding:16px 30px;font-size:1rem}
+  .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.4);animation:rip .6s ease-out;pointer-events:none}
+  @keyframes rip{to{transform:scale(3);opacity:0}}
+  .hamburger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(243,239,228,.05);color:var(--cream);cursor:pointer;font-size:16px}
+  #mobileMenu{position:fixed;inset:0;z-index:1090;background:rgba(10,13,10,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+  #mobileMenu.open{opacity:1;visibility:visible}
+  #mobileMenu a{font-family:var(--font-display);font-size:1.6rem;font-weight:500;color:var(--cream);padding:11px 20px;opacity:0;transform:translateY(14px);transition:opacity .4s var(--ease),transform .4s var(--ease),color .2s}
+  #mobileMenu.open a{opacity:1;transform:none}
+  #mobileMenu a:hover{color:var(--amber)}
+  #mobileMenu .m-close{position:absolute;top:24px;right:24px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:20px;cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+  .hero-bg{position:absolute;inset:-8%;z-index:-3;background:url('assets/images/lz-storefront.jpg') center 60%/cover no-repeat;filter:saturate(1.05) brightness(.66);transform:scale(1.1);animation:kb 26s ease-in-out infinite alternate;will-change:transform}
+  @keyframes kb{0%{transform:scale(1.1) translate(0,0)}100%{transform:scale(1.2) translate(-1.5%,-1.8%)}}
+  .hero-tint{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(13,16,12,.9) 0%,rgba(13,16,12,.62) 44%,rgba(13,16,12,.24) 100%),linear-gradient(180deg,rgba(13,16,12,.5) 0%,rgba(13,16,12,.28) 40%,rgba(13,16,12,.94) 100%)}
+  .hero-steam{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .steam{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle,rgba(243,239,228,.28),transparent 70%);filter:blur(4px);opacity:0;animation:srise linear infinite}
+  @keyframes srise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.5}100%{opacity:0;transform:translateY(-75vh) scale(1.8)}}
+  .hero-inner{padding:150px 0 80px;max-width:780px}
+  .hero .verified{margin-bottom:18px}
+  .hero-cn{font-family:var(--font-cn);font-weight:900;font-size:clamp(1.3rem,3.6vw,2rem);color:var(--emerald-soft);letter-spacing:.14em;margin-bottom:8px}
+  .hero h1{margin-bottom:18px;text-shadow:0 10px 44px rgba(0,0,0,.55)}
+  .hero h1 .gold{color:var(--amber);font-style:italic}
+  .hero-sub{font-size:clamp(1.02rem,2vw,1.28rem);color:var(--cream-dim);max-width:540px;margin-bottom:30px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px;margin-bottom:30px}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:10px}
+  .hbadge{display:inline-flex;align-items:center;gap:.55em;padding:8px 14px;border-radius:999px;background:rgba(18,22,17,.55);border:1px solid var(--line);backdrop-filter:blur(8px);font-size:.8rem;font-weight:600;color:var(--cream-dim)}
+  .hbadge i{color:var(--emerald-soft)}
+  .scrollcue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--cream-faint);font-size:.64rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700}
+  .mouse{width:24px;height:38px;border:2px solid var(--cream-faint);border-radius:14px;position:relative}
+  .mouse::before{content:'';position:absolute;top:7px;left:50%;transform:translateX(-50%);width:4px;height:7px;border-radius:2px;background:var(--gold);animation:wheel 1.6s var(--ease) infinite}
+  @keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+  /* ---------- STRIP ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);overflow:hidden;padding:15px 0}
+  .strip-track{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:marq 30s linear infinite;align-items:center}
+  .strip:hover .strip-track{animation-play-state:paused}
+  .strip span{display:inline-flex;align-items:center;gap:44px;font-family:var(--font-display);font-style:italic;font-size:1.1rem;color:var(--cream-faint)}
+  .strip i{color:var(--emerald);font-size:.65em;font-style:normal}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* ---------- SHELLS ---------- */
+  .band{padding:clamp(72px,10vw,124px) 0}
+  .sec-head{max-width:680px;margin-bottom:clamp(38px,5vw,58px)}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head .eyebrow{margin-bottom:16px}
+  .sec-head p{margin-top:16px;font-size:1.05rem;color:var(--cream-dim)}
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal[data-d="1"]{transition-delay:.08s}.reveal[data-d="2"]{transition-delay:.16s}.reveal[data-d="3"]{transition-delay:.24s}.reveal[data-d="4"]{transition-delay:.32s}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--bg-2)}
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,60px);align-items:center}
+  .about-copy p{color:var(--cream-dim);margin-bottom:16px;font-size:1.03rem}
+  .about-copy .lead{font-family:var(--font-display);font-size:clamp(1.3rem,2.6vw,1.7rem);font-style:italic;color:var(--cream);line-height:1.4}
+  .about-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 6px;list-style:none}
+  .about-list li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.93rem}
+  .about-list i{color:var(--emerald);width:24px;height:24px;display:grid;place-items:center;background:rgba(47,158,99,.14);border-radius:50%;font-size:.7rem;flex:0 0 auto}
+  .about-media{position:relative}
+  .about-media .frame{border-radius:24px 24px 160px 160px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .about-media .frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/4.6}
+  .about-media .halal{position:absolute;top:18px;left:-12px;background:var(--emerald-deep);color:#eafff2;border-radius:14px;padding:12px 18px;box-shadow:var(--shadow);transform:rotate(-3deg);text-align:center}
+  .about-media .halal .cn{font-family:var(--font-cn);font-weight:900;font-size:1.15rem;display:block}
+  .about-media .halal small{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800;opacity:.85}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(42px,6vw,64px)}
+  .stat{text-align:center;padding:26px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(243,239,228,.05),rgba(243,239,228,.02));border:1px solid var(--line)}
+  .stat .num{font-family:var(--font-display);font-weight:600;font-size:clamp(1.9rem,4.2vw,2.7rem);color:var(--amber);line-height:1}
+  .stat .lbl{margin-top:8px;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cream-faint)}
+
+  /* ---------- CRAFT ---------- */
+  .craft{position:relative;overflow:hidden;isolation:isolate;padding:clamp(90px,13vw,160px) 0}
+  .craft-bg{position:absolute;inset:-8%;z-index:-2;background:url('assets/images/lz-dish-noodles.jpg') center/cover;transform:scale(1.12);filter:brightness(.5) saturate(1.1);will-change:transform}
+  .craft-tint{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,16,12,.9),rgba(13,16,12,.55) 60%,rgba(13,16,12,.35))}
+  .craft-inner{max-width:620px}
+  .craft h2{margin:14px 0 18px}
+  .craft p{color:var(--cream-dim);font-size:1.05rem;margin-bottom:16px}
+  .craft .steps-mini{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .craft .steps-mini span{padding:9px 15px;border-radius:999px;background:rgba(18,22,17,.6);border:1px solid var(--line);font-weight:600;font-size:.84rem}
+  .craft .steps-mini i{color:var(--gold);margin-right:6px}
+
+  /* ---------- DISHES ---------- */
+  .dish-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+  .dish{position:relative;border-radius:22px;overflow:hidden;background:var(--bg-3);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .5s;display:flex;flex-direction:column}
+  .dish:hover{transform:translateY(-8px);border-color:rgba(217,164,65,.45);box-shadow:0 44px 90px -40px rgba(217,164,65,.35)}
+  .dish.photo{grid-column:span 3}
+  .dish.iconic{grid-column:span 2}
+  .dish-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+  .dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+  .dish:hover .dish-img img{transform:scale(1.07)}
+  .dish-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(15,18,14,.8))}
+  .badge{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:.4em;padding:6px 12px;border-radius:999px;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(180deg,var(--amber),var(--gold));color:#241703;box-shadow:0 6px 18px rgba(217,164,65,.5)}
+  .badge.halalb{background:var(--emerald-deep);color:#eafff2}
+  .dish-body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .dish-body h3{font-family:var(--font-body);font-weight:800;font-size:1.2rem;letter-spacing:-.01em}
+  .dish-body .cn{font-family:var(--font-cn);font-weight:700;color:var(--amber);font-size:.9rem;margin:2px 0 8px}
+  .dish-body p{font-size:.9rem;color:var(--cream-dim);flex:1}
+  .dish .ic-lg{height:120px;display:grid;place-items:center;font-size:44px;color:var(--emerald-soft);background:radial-gradient(60% 80% at 50% 30%,rgba(47,158,99,.16),transparent);border-bottom:1px solid var(--line)}
+  .dish.iconic:hover .ic-lg{color:var(--amber)}
+
+  /* ---------- MENU ---------- */
+  .menu{background:var(--bg-2)}
+  .menu-note-top{display:inline-flex;align-items:center;gap:.6em;margin-top:14px;padding:10px 16px;border-radius:12px;background:rgba(217,164,65,.08);border:1px solid rgba(217,164,65,.3);color:var(--amber);font-size:.86rem;font-weight:600}
+  .menu-list{max-width:860px;margin:0 auto}
+  .acc{border:1px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden;background:linear-gradient(180deg,rgba(243,239,228,.045),rgba(243,239,228,.015))}
+  .acc-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;background:transparent;border:none;cursor:pointer;text-align:left;font-family:inherit;color:var(--cream)}
+  .acc-head .t{display:flex;align-items:center;gap:14px}
+  .acc-head .t .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:17px;background:linear-gradient(180deg,rgba(47,158,99,.25),rgba(28,107,67,.18));color:var(--emerald-soft);border:1px solid rgba(47,158,99,.3);flex:0 0 auto}
+  .acc-head h3{font-family:var(--font-body);font-weight:800;font-size:1.1rem}
+  .acc-head .cnl{font-family:var(--font-cn);font-weight:700;color:var(--emerald-soft);font-size:.84rem}
+  .acc-head .chev{color:var(--gold);transition:transform .4s var(--ease);font-size:15px}
+  .acc.open .acc-head .chev{transform:rotate(180deg)}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+  .acc-body-inner{padding:0 22px 10px}
+  .m-item{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px dashed var(--line)}
+  .m-item .mi-name{font-weight:700;color:var(--cream)}
+  .m-item .mi-name .cn{font-family:var(--font-cn);font-weight:700;color:var(--cream-faint);font-size:.86rem;margin-left:8px}
+  .m-item .dots{flex:1;border-bottom:1px dotted rgba(243,239,228,.25);transform:translateY(-4px);min-width:20px}
+  .m-item .mi-tag{font-size:.76rem;font-weight:700;color:var(--emerald-soft);white-space:nowrap}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{columns:3;column-gap:16px}
+  .gallery figure{break-inside:avoid;margin:0 0 16px;border-radius:18px;overflow:hidden;position:relative;cursor:pointer;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .gallery img{width:100%;transition:transform .7s var(--ease);will-change:transform}
+  .gallery figure::after{content:'\f00e';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;background:linear-gradient(180deg,rgba(13,16,12,.1),rgba(13,16,12,.5));opacity:0;transition:opacity .4s}
+  .gallery figure:hover img{transform:scale(1.07)}
+  .gallery figure:hover::after{opacity:1}
+  #lightbox{position:fixed;inset:0;z-index:1500;background:rgba(8,11,8,.95);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s}
+  #lightbox.open{opacity:1;visibility:visible}
+  #lightbox img{max-width:90vw;max-height:82vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.96);transition:transform .4s var(--ease)}
+  #lightbox.open img{transform:scale(1)}
+  .lb-btn{position:absolute;background:rgba(243,239,228,.1);border:1px solid var(--line);color:var(--cream);width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:18px;display:grid;place-items:center;transition:background .25s,transform .25s}
+  .lb-btn:hover{background:var(--gold);color:#241703;transform:scale(1.08)}
+  .lb-close{top:24px;right:24px}
+  .lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:20px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--cream-dim);font-size:.82rem;font-weight:700;letter-spacing:.16em}
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp{position:relative;overflow:hidden;isolation:isolate;padding:clamp(90px,13vw,160px) 0}
+  .exp-bg{position:absolute;inset:-8%;z-index:-2;background:url('assets/images/lz-interior.jpg') center/cover;transform:scale(1.1);filter:brightness(.45);will-change:transform}
+  .exp-tint{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,16,12,.82),rgba(13,16,12,.6))}
+  .exp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:clamp(30px,5vw,48px)}
+  .exp-card{padding:24px 18px;border-radius:18px;background:rgba(18,22,17,.62);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:center;transition:transform .4s var(--ease),border-color .4s}
+  .exp-card:hover{transform:translateY(-6px);border-color:rgba(47,158,99,.45)}
+  .exp-card i{font-size:24px;color:var(--emerald-soft);margin-bottom:12px}
+  .exp-card h3{font-family:var(--font-body);font-weight:800;font-size:.98rem;margin-bottom:4px}
+  .exp-card p{font-size:.8rem;color:var(--cream-dim)}
+
+  /* ---------- REVIEWS ---------- */
+  .rev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .rev{background:linear-gradient(180deg,rgba(243,239,228,.05),rgba(243,239,228,.02));border:1px solid var(--line);border-radius:18px;padding:24px 22px;transition:transform .45s var(--ease),border-color .45s}
+  .rev:hover{transform:translateY(-6px);border-color:rgba(217,164,65,.4)}
+  .rev .stars{color:var(--amber);font-size:.9rem;margin-bottom:12px;letter-spacing:2px}
+  .rev p{font-size:.96rem;color:var(--cream);line-height:1.5;margin-bottom:16px;font-family:var(--font-display);font-style:italic}
+  .rev .who{display:flex;align-items:center;gap:10px}
+  .rev .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#eafff2;background:linear-gradient(180deg,var(--emerald),var(--emerald-deep));flex:0 0 auto}
+  .rev .who b{font-size:.9rem}
+  .rev .who small{display:block;color:var(--cream-faint);font-size:.74rem}
+  .rev-cta{margin-top:30px;text-align:center;padding:32px;border:1.5px dashed var(--line-strong);border-radius:22px;background:rgba(47,158,99,.05)}
+  .rev-cta h3{font-family:var(--font-display);font-size:1.5rem;margin-bottom:8px}
+  .rev-cta p{color:var(--cream-dim);margin-bottom:18px}
+
+  /* ---------- VISIT ---------- */
+  .visit{background:var(--bg-2)}
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+  .vcard{background:linear-gradient(180deg,rgba(243,239,228,.05),rgba(243,239,228,.02));border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+  .vcard h3{font-family:var(--font-body);font-weight:800;font-size:1.25rem;margin-bottom:6px}
+  .status{display:inline-flex;align-items:center;gap:.5em;padding:7px 14px;border-radius:999px;background:rgba(124,201,160,.13);border:1px solid rgba(124,201,160,.4);color:var(--emerald-soft);font-weight:800;font-size:.82rem;margin-bottom:18px;align-self:flex-start}
+  .status .pulse{width:9px;height:9px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(47,158,99,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,158,99,.6)}70%{box-shadow:0 0 0 10px rgba(47,158,99,0)}100%{box-shadow:0 0 0 0 rgba(47,158,99,0)}}
+  .hours-row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:.94rem}
+  .hours-row span:first-child{color:var(--cream-dim)}
+  .hours-row b{color:var(--cream)}
+  .hours-note{margin-top:14px;font-size:.8rem;color:var(--cream-faint)}
+  .map-card{border-radius:22px;overflow:hidden;border:1px solid var(--line);position:relative;min-height:300px;background:url('assets/images/lz-storefront.jpg') center 55%/cover;display:flex;align-items:flex-end;cursor:pointer}
+  .map-card .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,16,12,.12),rgba(13,16,12,.86))}
+  .map-dir{position:absolute;top:20px;right:20px;z-index:3;display:inline-flex;align-items:center;gap:.5em;padding:9px 15px;border-radius:999px;background:rgba(13,16,12,.6);border:1px solid var(--line);color:var(--cream);font-weight:700;font-size:.82rem;backdrop-filter:blur(6px);cursor:pointer}
+  .map-dir:hover{background:var(--gold);color:#241703;border-color:var(--gold)}
+  .map-card .info{position:relative;z-index:2;padding:24px;width:100%}
+  .map-card .info .tag{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--emerald-soft);font-weight:800}
+  .map-card .info h4{font-family:var(--font-body);font-weight:800;font-size:1.2rem;margin:6px 0 4px}
+  .map-card .info p{color:var(--cream-dim);font-size:.9rem}
+  .cc-link{display:inline-flex;align-items:center;gap:.4em;margin-top:8px;font-size:.82rem;font-weight:800;color:var(--amber)}
+  .seating{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+  .seat-card{display:flex;gap:14px;align-items:flex-start;padding:22px;border-radius:18px;background:linear-gradient(180deg,rgba(243,239,228,.05),rgba(243,239,228,.02));border:1px solid var(--line)}
+  .seat-card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:rgba(47,158,99,.14);color:var(--emerald-soft);border:1px solid rgba(47,158,99,.3);flex:0 0 auto}
+  .seat-card h4{font-size:1rem;font-weight:800;margin-bottom:3px}
+  .seat-card p{font-size:.86rem;color:var(--cream-dim)}
+
+  /* ---------- PAY ---------- */
+  .pay{position:relative;isolation:isolate;overflow:hidden}
+  .pay-glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 45% at 50% 20%,rgba(22,119,255,.13),transparent 62%)}
+  .pay-card{max-width:520px;margin:0 auto;text-align:center;padding:clamp(30px,5vw,46px);border-radius:26px;background:var(--glass);border:1px solid var(--line-strong);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+  .pay-card .alipay-mark{display:inline-flex;align-items:center;gap:.5em;padding:8px 16px;border-radius:999px;background:#1677ff;color:#fff;font-weight:800;font-size:.86rem;margin-bottom:20px}
+  .pay-card h3{font-size:1.9rem;margin-bottom:8px}
+  .pay-card>p{color:var(--cream-dim);font-size:.94rem;margin-bottom:24px}
+  .qr-shell{width:min(250px,70vw);margin:0 auto 18px;padding:16px;border-radius:20px;background:#fff;box-shadow:0 18px 50px -18px rgba(22,119,255,.45)}
+  .qr-shell svg{width:100%;height:auto;display:block;border-radius:8px}
+  .qr-note{font-size:.78rem;color:var(--cream-faint);font-style:italic}
+  #payFab{position:fixed;right:18px;bottom:18px;z-index:1080;display:inline-flex;align-items:center;gap:.55em;padding:14px 20px;border-radius:999px;background:#1677ff;color:#fff;font-weight:800;font-size:.9rem;border:none;cursor:pointer;box-shadow:0 16px 40px -12px rgba(22,119,255,.65);transition:transform .3s var(--ease),box-shadow .3s;opacity:0;visibility:hidden}
+  #payFab.show{opacity:1;visibility:visible}
+  #payFab:hover{transform:translateY(-3px) scale(1.03)}
+
+  /* ---------- STREETLY BAND / SISTERS ---------- */
+  .sisters{background:var(--bg-2)}
+  .sister-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .sister{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:20px;background:linear-gradient(180deg,rgba(243,239,228,.05),rgba(243,239,228,.02));border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .45s var(--ease),border-color .45s}
+  .sister:hover{transform:translateY(-6px);border-color:rgba(217,164,65,.45)}
+  .sister .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:rgba(217,164,65,.13);color:var(--amber);border:1px solid rgba(217,164,65,.3)}
+  .sister h3{font-family:var(--font-body);font-weight:800;font-size:1.08rem}
+  .sister h3 .cn{display:block;font-family:var(--font-cn);font-size:.86rem;color:var(--emerald-soft);font-weight:700;margin-top:2px}
+  .sister p{font-size:.88rem;color:var(--cream-dim);flex:1}
+  .sister .go{display:inline-flex;align-items:center;gap:.5em;font-weight:800;font-size:.82rem;color:var(--amber)}
+  .sister:hover .go i{transform:translateX(4px)}
+  .sister .go i{transition:transform .3s}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#0e110d;border-top:1px solid var(--line);padding:clamp(56px,8vw,80px) 0 36px}
+  .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;margin-bottom:40px}
+  .foot-brand{max-width:340px}
+  .foot-brand .brand{margin-bottom:14px}
+  .foot-brand p{color:var(--cream-dim);font-size:.92rem}
+  .foot-brand .verified{margin-top:14px}
+  .foot-nav{display:flex;flex-wrap:wrap;gap:30px}
+  .foot-col h5{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-faint);margin-bottom:14px;font-weight:800}
+  .foot-col a,.foot-col p{display:block;color:var(--cream-dim);font-size:.9rem;margin-bottom:10px;transition:color .2s}
+  .foot-col a:hover{color:var(--amber)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--cream-faint);font-size:.82rem}
+
+  /* ---------- MODAL (review) ---------- */
+  .modal{position:fixed;inset:0;z-index:1600;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,11,8,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease)}
+  .modal.open{opacity:1;visibility:visible}
+  .modal-card{width:100%;max-width:460px;max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,var(--bg-3),#141812);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow);transform:translateY(18px) scale(.98);transition:transform .4s var(--ease)}
+  .modal.open .modal-card{transform:none}
+  .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .modal-head h3{font-size:1.5rem}
+  .modal-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--cream);font-size:16px;cursor:pointer;flex:0 0 auto;transition:.2s}
+  .modal-close:hover{background:var(--emerald);color:#eafff2;border-color:var(--emerald)}
+  .modal-sub{color:var(--cream-dim);font-size:.92rem;margin-bottom:22px}
+  .m-field{margin-bottom:14px}
+  .m-field label{display:block;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cream-faint);margin-bottom:7px}
+  .m-field input,.m-field textarea{width:100%;background:rgba(243,239,228,.05);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--cream);font-family:var(--font-body);font-size:.95rem;transition:border-color .25s,background .25s}
+  .m-field textarea{resize:vertical;min-height:96px}
+  .m-field input:focus,.m-field textarea:focus{outline:none;border-color:var(--emerald);background:rgba(47,158,99,.06)}
+  .stars-input{display:flex;gap:8px;font-size:1.9rem;margin:4px 0}
+  .stars-input i{cursor:pointer;color:rgba(243,239,228,.22);transition:transform .15s,color .15s}
+  .stars-input i.on{color:var(--amber)}
+  .stars-input i:hover{transform:scale(1.15)}
+  .modal .btn{width:100%;margin-top:6px}
+  .m-success{display:none;text-align:center;padding:10px 0}
+  .m-success.show{display:block;animation:mpop .45s var(--ease)}
+  @keyframes mpop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  .m-success .tick{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;background:linear-gradient(180deg,var(--emerald),var(--emerald-deep));color:#eafff2;font-size:24px}
+  .m-success h4{font-size:1.25rem;margin-bottom:6px;font-family:var(--font-body);font-weight:800}
+  .m-success p{color:var(--cream-dim);font-size:.92rem;margin-bottom:16px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1000px){
+    .dish.photo,.dish.iconic{grid-column:span 3}
+    .exp-grid{grid-template-columns:repeat(3,1fr)}
+    .rev-grid,.sister-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery{columns:2}
+    .about-grid,.visit-grid{grid-template-columns:1fr}
+    .about-media{max-width:420px;margin:0 auto}
+    .nav-links{display:none}
+    .hamburger{display:grid;place-items:center}
+  }
+  @media (max-width:640px){
+    .dish.photo,.dish.iconic{grid-column:span 6}
+    .exp-grid,.rev-grid,.sister-grid,.seating,.about-list{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .gallery{columns:1}
+    .nav-right .nav-cta{display:none}
+    .brand .en{display:none}
+    .nav-inner .verified{display:none}
+    .hero-inner{padding-top:140px}
+  }
+  @media (max-width:380px){.lang{display:none}}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader" aria-hidden="true">
+  <div class="pl-arch"></div>
+  <div class="pl-name cn">兰州正宗牛肉面</div>
+  <div class="pl-sub">Hand-Pulled · Halal · Honest</div>
+</div>
+
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav id="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="Lanzhou Beef Noodles home">
+      <span class="mark">面</span>
+      <span class="stack">
+        <span class="cn">兰州正宗牛肉面</span>
+        <span class="en">Lanzhou Beef Noodles</span>
+      </span>
+    </a>
+    <span class="verified"><i class="fa-solid fa-circle-check"></i> <span data-en="Verified by Streetly" data-zh="Streetly 认证商家">Verified by Streetly</span></span>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" class="home-link" aria-label="Back to Streetly"><i class="fa-solid fa-arrow-left"></i> Streetly</a>
+      <a href="#about" data-en="About" data-zh="关于">About</a>
+      <a href="#dishes" data-en="Dishes" data-zh="招牌">Dishes</a>
+      <a href="#menu" data-en="Menu" data-zh="菜单">Menu</a>
+      <a href="#gallery" data-en="Gallery" data-zh="相册">Gallery</a>
+      <a href="#reviews" data-en="Reviews" data-zh="评价">Reviews</a>
+      <a href="#visit" data-en="Visit" data-zh="到店">Visit</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="zh" class="cn">中文</button>
+      </div>
+      <a href="#visit" class="btn btn-primary btn-sm nav-cta" data-en="Visit Us" data-zh="到店品尝">Visit Us</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" aria-hidden="true">
+  <button class="m-close" id="mClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  <a href="../index.html" style="color:var(--amber)"><i class="fa-solid fa-arrow-left"></i> Streetly</a>
+  <a href="#about" data-en="About" data-zh="关于">About</a>
+  <a href="#dishes" data-en="Dishes" data-zh="招牌">Dishes</a>
+  <a href="#menu" data-en="Menu" data-zh="菜单">Menu</a>
+  <a href="#gallery" data-en="Gallery" data-zh="相册">Gallery</a>
+  <a href="#reviews" data-en="Reviews" data-zh="评价">Reviews</a>
+  <a href="#visit" data-en="Visit" data-zh="到店">Visit</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-tint"></div>
+  <div class="hero-steam" id="heroSteam" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <span class="verified reveal"><i class="fa-solid fa-circle-check"></i> <span data-en="Verified by Streetly" data-zh="Streetly 认证商家">Verified by Streetly</span></span>
+    <div class="hero-cn reveal" data-d="1">兰州正宗牛肉面 · 清真</div>
+    <h1 class="display reveal" data-d="1">
+      <span data-en="Hand-pulled." data-zh="手工拉面。">Hand-pulled.</span><br>
+      <span class="gold" data-en="Slow-simmered." data-zh="慢火熬汤。">Slow-simmered.</span>
+    </h1>
+    <p class="hero-sub reveal" data-d="2" data-en="Authentic Lanzhou halal beef noodles — pulled by hand to order, served in a beef-bone broth that simmers all day. The honest taste of China's Northwest, in Shanghai." data-zh="正宗兰州清真牛肉面——现点现拉，牛骨清汤全天慢熬。中国西北的实在味道，就在上海。">Authentic Lanzhou halal beef noodles — pulled by hand to order, served in a beef-bone broth that simmers all day. The honest taste of China's Northwest, in Shanghai.</p>
+    <div class="hero-cta reveal" data-d="3">
+      <a href="#menu" class="btn btn-primary btn-lg"><i class="fa-solid fa-book-open"></i> <span data-en="Explore Menu" data-zh="查看菜单">Explore Menu</span></a>
+      <a href="#visit" class="btn btn-ghost btn-lg"><i class="fa-solid fa-location-dot"></i> <span data-en="Visit Us" data-zh="到店品尝">Visit Us</span></a>
+    </div>
+    <div class="hero-badges reveal" data-d="4">
+      <span class="hbadge"><i class="fa-solid fa-moon"></i> <span data-en="Halal certified · 清真" data-zh="清真认证">Halal certified · 清真</span></span>
+      <span class="hbadge"><i class="fa-solid fa-hands"></i> <span data-en="Noodles pulled to order" data-zh="现点现拉">Noodles pulled to order</span></span>
+      <span class="hbadge"><i class="fa-solid fa-fire-burner"></i> <span data-en="Broth simmered daily" data-zh="每日现熬牛骨汤">Broth simmered daily</span></span>
+    </div>
+  </div>
+  <a href="#about" class="scrollcue" aria-label="Scroll down"><span class="mouse"></span><span data-en="Scroll" data-zh="向下滑">Scroll</span></a>
+</header>
+
+<!-- STRIP -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>牛骨纯汤 <i class="fa-solid fa-circle"></i> Pure beef-bone broth <i class="fa-solid fa-circle"></i> 手工拉面 <i class="fa-solid fa-circle"></i> Hand-pulled noodles <i class="fa-solid fa-circle"></i> 真材实料 <i class="fa-solid fa-circle"></i> Honest ingredients <i class="fa-solid fa-circle"></i> 味美健康 <i class="fa-solid fa-circle"></i> Wholesome & delicious <i class="fa-solid fa-circle"></i>&nbsp;</span>
+    <span>牛骨纯汤 <i class="fa-solid fa-circle"></i> Pure beef-bone broth <i class="fa-solid fa-circle"></i> 手工拉面 <i class="fa-solid fa-circle"></i> Hand-pulled noodles <i class="fa-solid fa-circle"></i> 真材实料 <i class="fa-solid fa-circle"></i> Honest ingredients <i class="fa-solid fa-circle"></i> 味美健康 <i class="fa-solid fa-circle"></i> Wholesome & delicious <i class="fa-solid fa-circle"></i>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="band about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="eyebrow reveal"><i class="fa-solid fa-seedling"></i> <span data-en="Our Story" data-zh="我们的故事">Our Story</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="The Northwest, served in a bowl" data-zh="一碗面里的大西北">The Northwest, served in a bowl</h2>
+      <p class="lead reveal" data-d="1" data-en="In Lanzhou, a bowl of beef noodles is not fast food — it is a craft passed from master to apprentice." data-zh="在兰州，一碗牛肉面从来不是快餐——而是师徒相传的手艺。">In Lanzhou, a bowl of beef noodles is not fast food — it is a craft passed from master to apprentice.</p>
+      <p class="reveal" data-d="2" data-en="Our kitchen follows the old way: beef bones simmered from early morning into a clear, deeply savoury broth; dough kneaded, rested and pulled by hand the moment you order; radish, chilli oil, garlic sprouts and coriander layered just so. Everything is halal-certified and made fresh — nothing sits, nothing is shortcut." data-zh="我们的后厨遵循老规矩：牛骨清晨下锅，慢熬成一锅清亮鲜香的汤；面团反复揉醒，客人下单才现场拉制；白萝卜、辣椒油、蒜苗、香菜层层铺好。全店清真认证，一切现做——不隔夜，不偷工。">Our kitchen follows the old way: beef bones simmered from early morning into a clear, deeply savoury broth; dough kneaded, rested and pulled by hand the moment you order; radish, chilli oil, garlic sprouts and coriander layered just so. Everything is halal-certified and made fresh — nothing sits, nothing is shortcut.</p>
+      <ul class="about-list reveal" data-d="2">
+        <li><i class="fa-solid fa-check"></i> <span data-en="Authentic Lanzhou recipe" data-zh="正宗兰州配方">Authentic Lanzhou recipe</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-en="Noodles pulled by hand" data-zh="手工现拉面条">Noodles pulled by hand</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-en="Halal-certified ingredients" data-zh="清真认证食材">Halal-certified ingredients</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-en="Slow-cooked beef broth" data-zh="慢熬牛骨清汤">Slow-cooked beef broth</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-en="Fresh vegetables daily" data-zh="每日新鲜蔬菜">Fresh vegetables daily</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-en="Traditional methods" data-zh="传统制作工艺">Traditional methods</span></li>
+      </ul>
+    </div>
+    <div class="about-media reveal" data-d="2">
+      <div class="frame"><img src="assets/images/lz-poster.jpg" alt="Signature poster: grilled lamb skewers and Lanzhou beef noodles" loading="lazy" /></div>
+      <div class="halal"><span class="cn">清真</span><small>Halal</small></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="num" data-count="12" data-suffix="h">0</div><div class="lbl" data-en="Broth simmered daily" data-zh="每日熬汤时长">Broth simmered daily</div></div>
+      <div class="stat reveal" data-d="1"><div class="num" data-count="60" data-suffix="+">0</div><div class="lbl" data-en="Dishes on the board" data-zh="菜单品类">Dishes on the board</div></div>
+      <div class="stat reveal" data-d="2"><div class="num" data-count="100" data-suffix="%">0</div><div class="lbl" data-en="Halal · 清真" data-zh="清真认证">Halal · 清真</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CRAFT -->
+<section class="craft" id="craft">
+  <div class="craft-bg" id="craftBg"></div>
+  <div class="craft-tint"></div>
+  <div class="wrap craft-inner">
+    <span class="eyebrow reveal"><i class="fa-solid fa-hands"></i> <span data-en="The Craft" data-zh="手艺">The Craft</span></span>
+    <h2 class="display reveal" data-d="1" style="font-size:clamp(2rem,5.4vw,3.7rem)" data-en="Pulled by hand, the moment you order" data-zh="现点现拉，一气呵成">Pulled by hand, the moment you order</h2>
+    <p class="reveal" data-d="2" data-en="Watch the dough stretch, fold and divide — from one lump into ribbons of noodle in under a minute. Thin as a thread or wide as a belt: tell us how you like them." data-zh="看面团在师傅手中抻开、对折、分股——不到一分钟，一块面变成千丝万缕。细如发丝，宽如皮带：想吃哪种，告诉我们。">Watch the dough stretch, fold and divide — from one lump into ribbons of noodle in under a minute. Thin as a thread or wide as a belt: tell us how you like them.</p>
+    <div class="steps-mini reveal" data-d="3">
+      <span><i class="fa-solid fa-wheat-awn"></i> <span data-en="Knead & rest" data-zh="揉面醒面">Knead & rest</span></span>
+      <span><i class="fa-solid fa-hands"></i> <span data-en="Pull to order" data-zh="现场拉制">Pull to order</span></span>
+      <span><i class="fa-solid fa-fire-burner"></i> <span data-en="90-second boil" data-zh="九十秒出锅">90-second boil</span></span>
+      <span><i class="fa-solid fa-bowl-food"></i> <span data-en="Broth, beef, chilli oil" data-zh="清汤牛肉辣子">Broth, beef, chilli oil</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE DISHES -->
+<section class="band" id="dishes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><i class="fa-solid fa-star"></i> <span data-en="Signature Dishes" data-zh="招牌菜">Signature Dishes</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="What the regulars order" data-zh="老客都点这几样">What the regulars order</h2>
+    </div>
+    <div class="dish-grid">
+      <article class="dish photo reveal">
+        <div class="dish-img">
+          <span class="badge"><i class="fa-solid fa-crown"></i> <span data-en="House signature" data-zh="镇店招牌">House signature</span></span>
+          <img src="assets/images/lz-dish-noodles.jpg" alt="Signature Lanzhou beef noodles with chilli oil and greens" loading="lazy" />
+        </div>
+        <div class="dish-body">
+          <h3 data-en="Lanzhou Beef Noodles" data-zh="兰州牛肉拉面">Lanzhou Beef Noodles</h3>
+          <div class="cn">招牌牛肉拉面</div>
+          <p data-en="Clear beef broth, hand-pulled noodles, tender beef, radish, chilli oil, garlic sprouts — the classic 'one clear, two white, three red, four green'." data-zh="一清二白三红四绿：清汤、白萝卜、红辣子、绿蒜苗，配手工拉面与酥烂牛肉。">Clear beef broth, hand-pulled noodles, tender beef, radish, chilli oil, garlic sprouts — the classic "one clear, two white, three red, four green".</p>
+        </div>
+      </article>
+      <article class="dish photo reveal" data-d="1">
+        <div class="dish-img">
+          <span class="badge halalb"><i class="fa-solid fa-fire"></i> <span data-en="Charcoal grilled" data-zh="炭火现烤">Charcoal grilled</span></span>
+          <img src="assets/images/lz-dish-skewers.jpg" alt="Grilled lamb skewers dusted with cumin" loading="lazy" />
+        </div>
+        <div class="dish-body">
+          <h3 data-en="Grilled Lamb Skewers" data-zh="烤羊肉串">Grilled Lamb Skewers</h3>
+          <div class="cn">羊肉串 · 鲜香味美</div>
+          <p data-en="Fresh lamb grilled over charcoal and showered in cumin and chilli — order by the handful, they disappear fast." data-zh="新鲜羊肉炭火现烤，孜然辣面豪爽一撒——建议按把点，上桌就抢光。">Fresh lamb grilled over charcoal and showered in cumin and chilli — order by the handful, they disappear fast.</p>
+        </div>
+      </article>
+      <article class="dish iconic reveal">
+        <div class="ic-lg"><i class="fa-solid fa-mug-hot"></i></div>
+        <div class="dish-body">
+          <h3 data-en="Handmade Beef Soup" data-zh="牛肉汤">Handmade Beef Soup</h3>
+          <div class="cn">牛骨纯汤</div>
+          <p data-en="The soul of the house — beef bones simmered for hours until the broth turns clear and deep." data-zh="镇店之魂——牛骨慢熬数小时，汤色清亮，滋味醇厚。">The soul of the house — beef bones simmered for hours until the broth turns clear and deep.</p>
+        </div>
+      </article>
+      <article class="dish iconic reveal" data-d="1">
+        <div class="ic-lg"><i class="fa-solid fa-circle-half-stroke"></i></div>
+        <div class="dish-body">
+          <h3 data-en="Handmade Dumplings" data-zh="手工水饺">Handmade Dumplings</h3>
+          <div class="cn">水饺 · 现包现煮</div>
+          <p data-en="Folded fresh through the day, boiled to order — juicy beef filling in a tender wrapper." data-zh="全天现包，下锅现煮——牛肉馅鲜嫩多汁，皮薄劲道。">Folded fresh through the day, boiled to order — juicy beef filling in a tender wrapper.</p>
+        </div>
+      </article>
+      <article class="dish iconic reveal" data-d="2">
+        <div class="ic-lg"><i class="fa-solid fa-pepper-hot"></i></div>
+        <div class="dish-body">
+          <h3 data-en="Stir-fried Beef Dishes" data-zh="小炒牛肉">Stir-fried Beef Dishes</h3>
+          <div class="cn">孜然牛肉 · 葱爆羊肉</div>
+          <p data-en="Wok-fired cumin beef, scallion lamb and Xinjiang big-plate chicken — big flavours over rice or noodles." data-zh="孜然牛肉、葱爆羊肉、新疆大盘鸡——大火爆炒，配饭配面都香。">Wok-fired cumin beef, scallion lamb and Xinjiang big-plate chicken — big flavours over rice or noodles.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="band menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow reveal"><i class="fa-solid fa-book-open"></i> <span data-en="The Menu" data-zh="菜单">The Menu</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Straight from the board" data-zh="菜单墙上的味道">Straight from the board</h2>
+      <p class="reveal" data-d="2" data-en="Dishes from the restaurant's own menu wall. Portions are generous and prices are honest — ask at the counter." data-zh="以下菜品来自店内菜单墙。分量实在、价格公道——详情请到柜台咨询。">Dishes from the restaurant's own menu wall. Portions are generous and prices are honest — ask at the counter.</p>
+    </div>
+    <div class="menu-list">
+
+      <div class="acc open">
+        <button class="acc-head" aria-expanded="true">
+          <span class="t"><span class="ico"><i class="fa-solid fa-bowl-food"></i></span><span><h3 data-en="Signature Noodles" data-zh="招牌面食">Signature Noodles</h3><span class="cnl">牛肉面系列</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body"><div class="acc-body-inner">
+          <div class="m-item"><span class="mi-name">Beef Lamian <span class="cn">牛肉拉面</span></span><span class="dots"></span><span class="mi-tag" data-en="House classic" data-zh="镇店经典">House classic</span></div>
+          <div class="m-item"><span class="mi-name">Knife-Cut Beef Noodles <span class="cn">牛肉刀削面</span></span><span class="dots"></span><span class="mi-tag" data-en="Chewy & thick" data-zh="厚实劲道">Chewy & thick</span></div>
+          <div class="m-item"><span class="mi-name">Braised Beef Noodles <span class="cn">红烧牛肉面</span></span><span class="dots"></span><span class="mi-tag" data-en="Rich broth" data-zh="浓汤">Rich broth</span></div>
+          <div class="m-item"><span class="mi-name">Dry-Mixed Beef Noodles <span class="cn">牛肉干拌面</span></span><span class="dots"></span><span class="mi-tag" data-en="No soup, all sauce" data-zh="拌足酱香">No soup, all sauce</span></div>
+          <div class="m-item"><span class="mi-name">Cold Beef Noodles <span class="cn">牛肉凉面</span></span><span class="dots"></span><span class="mi-tag" data-en="Summer favourite" data-zh="夏日最爱">Summer favourite</span></div>
+          <div class="m-item"><span class="mi-name">Stir-Fried Lamian <span class="cn">牛肉炒拉面</span></span><span class="dots"></span><span class="mi-tag" data-en="Wok-fired" data-zh="大火爆炒">Wok-fired</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" aria-expanded="false">
+          <span class="t"><span class="ico"><i class="fa-solid fa-bowl-rice"></i></span><span><h3 data-en="Rice Dishes" data-zh="盖浇饭">Rice Dishes</h3><span class="cnl">盖浇饭系列</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body"><div class="acc-body-inner">
+          <div class="m-item"><span class="mi-name">Cumin Beef on Rice <span class="cn">孜然牛肉盖饭</span></span><span class="dots"></span><span class="mi-tag" data-en="Best seller" data-zh="人气之选">Best seller</span></div>
+          <div class="m-item"><span class="mi-name">Braised Beef on Rice <span class="cn">红烧牛肉盖饭</span></span><span class="dots"></span><span class="mi-tag" data-en="Comfort bowl" data-zh="下饭神器">Comfort bowl</span></div>
+          <div class="m-item"><span class="mi-name">Onion Beef on Rice <span class="cn">洋葱炒牛肉盖饭</span></span><span class="dots"></span><span class="mi-tag" data-en="Sweet & savoury" data-zh="鲜甜咸香">Sweet & savoury</span></div>
+          <div class="m-item"><span class="mi-name">Potato Beef on Rice <span class="cn">土豆牛肉盖饭</span></span><span class="dots"></span><span class="mi-tag" data-en="Hearty" data-zh="扎实管饱">Hearty</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" aria-expanded="false">
+          <span class="t"><span class="ico"><i class="fa-solid fa-fire"></i></span><span><h3 data-en="Stir-fried Specialties" data-zh="小炒精选">Stir-fried Specialties</h3><span class="cnl">大盘鸡 · 小炒</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body"><div class="acc-body-inner">
+          <div class="m-item"><span class="mi-name">Xinjiang Big-Plate Chicken <span class="cn">新疆大盘鸡</span></span><span class="dots"></span><span class="mi-tag" data-en="For sharing" data-zh="适合分享">For sharing</span></div>
+          <div class="m-item"><span class="mi-name">Cumin Beef <span class="cn">孜然牛肉</span></span><span class="dots"></span><span class="mi-tag" data-en="Northwest classic" data-zh="西北经典">Northwest classic</span></div>
+          <div class="m-item"><span class="mi-name">Scallion-Seared Lamb <span class="cn">葱爆羊肉</span></span><span class="dots"></span><span class="mi-tag" data-en="Wok aroma" data-zh="锅气十足">Wok aroma</span></div>
+          <div class="m-item"><span class="mi-name">Braised Chicken Chunks <span class="cn">红烧鸡块</span></span><span class="dots"></span><span class="mi-tag" data-en="Slow braised" data-zh="慢火红烧">Slow braised</span></div>
+          <div class="m-item"><span class="mi-name">Green-Pepper Shredded Beef <span class="cn">青椒牛肉丝</span></span><span class="dots"></span><span class="mi-tag" data-en="Light & fresh" data-zh="清爽小炒">Light & fresh</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" aria-expanded="false">
+          <span class="t"><span class="ico"><i class="fa-solid fa-mug-hot"></i></span><span><h3 data-en="Soups" data-zh="汤品">Soups</h3><span class="cnl">牛骨纯汤</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body"><div class="acc-body-inner">
+          <div class="m-item"><span class="mi-name">Clear Beef-Bone Soup <span class="cn">牛骨清汤</span></span><span class="dots"></span><span class="mi-tag" data-en="Simmered daily" data-zh="每日现熬">Simmered daily</span></div>
+          <div class="m-item"><span class="mi-name">Beef Stew Slices <span class="cn">牛肉烩面片</span></span><span class="dots"></span><span class="mi-tag" data-en="Warming" data-zh="暖胃">Warming</span></div>
+          <div class="m-item"><span class="mi-name">Hot & Sour Soup <span class="cn">酸辣汤</span></span><span class="dots"></span><span class="mi-tag" data-en="Tangy kick" data-zh="酸辣开胃">Tangy kick</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" aria-expanded="false">
+          <span class="t"><span class="ico"><i class="fa-solid fa-circle-half-stroke"></i></span><span><h3 data-en="Dumplings" data-zh="水饺">Dumplings</h3><span class="cnl">手工现包</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body"><div class="acc-body-inner">
+          <div class="m-item"><span class="mi-name">Beef Dumplings <span class="cn">牛肉水饺</span></span><span class="dots"></span><span class="mi-tag" data-en="Handmade daily" data-zh="每日手工">Handmade daily</span></div>
+          <div class="m-item"><span class="mi-name">Lamb & Onion Dumplings <span class="cn">羊肉洋葱水饺</span></span><span class="dots"></span><span class="mi-tag" data-en="Juicy" data-zh="鲜嫩多汁">Juicy</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" aria-expanded="false">
+          <span class="t"><span class="ico"><i class="fa-solid fa-utensils"></i></span><span><h3 data-en="Skewers" data-zh="烤串">Skewers</h3><span class="cnl">左手撸串</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body"><div class="acc-body-inner">
+          <div class="m-item"><span class="mi-name">Lamb Skewers <span class="cn">羊肉串</span></span><span class="dots"></span><span class="mi-tag" data-en="Charcoal & cumin" data-zh="炭火孜然">Charcoal & cumin</span></div>
+          <div class="m-item"><span class="mi-name">Beef Skewers <span class="cn">牛肉串</span></span><span class="dots"></span><span class="mi-tag" data-en="Juicy bites" data-zh="鲜嫩入味">Juicy bites</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" aria-expanded="false">
+          <span class="t"><span class="ico"><i class="fa-solid fa-plate-wheat"></i></span><span><h3 data-en="Side Dishes" data-zh="小菜">Side Dishes</h3><span class="cnl">凉菜 · 主食</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body"><div class="acc-body-inner">
+          <div class="m-item"><span class="mi-name">Rou Jia Mo (Meat Bun) <span class="cn">肉夹馍</span></span><span class="dots"></span><span class="mi-tag" data-en="Northwest sandwich" data-zh="西北汉堡">Northwest sandwich</span></div>
+          <div class="m-item"><span class="mi-name">Hot & Sour Cabbage <span class="cn">酸辣白菜</span></span><span class="dots"></span><span class="mi-tag" data-en="Crunchy" data-zh="爽脆开胃">Crunchy</span></div>
+          <div class="m-item"><span class="mi-name">Hand-Torn Lamb <span class="cn">手抓羊肉</span></span><span class="dots"></span><span class="mi-tag" data-en="Weekend special" data-zh="周末限定">Weekend special</span></div>
+        </div></div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" aria-expanded="false">
+          <span class="t"><span class="ico"><i class="fa-solid fa-glass-water"></i></span><span><h3 data-en="Drinks" data-zh="饮品">Drinks</h3><span class="cnl">热茶 · 冷饮</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body"><div class="acc-body-inner">
+          <div class="m-item"><span class="mi-name">Eight-Treasure Tea <span class="cn">八宝茶</span></span><span class="dots"></span><span class="mi-tag" data-en="House pour" data-zh="免费续水">House pour</span></div>
+          <div class="m-item"><span class="mi-name">Soft Drinks & Cold Bottles <span class="cn">汽水 / 瓶装饮料</span></span><span class="dots"></span><span class="mi-tag" data-en="From the fridge" data-zh="冰柜自选">From the fridge</span></div>
+        </div></div>
+      </div>
+
+    </div>
+    <div style="text-align:center" class="reveal"><span class="menu-note-top"><i class="fa-solid fa-circle-info"></i> <span data-en="Full menu with prices on the board in-store — over 60 dishes." data-zh="店内菜单墙含全部价格——共 60 余种菜品。">Full menu with prices on the board in-store — over 60 dishes.</span></span></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="band" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><i class="fa-solid fa-camera"></i> <span data-en="Gallery" data-zh="相册">Gallery</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Around the restaurant" data-zh="店里店外">Around the restaurant</h2>
+      <p class="reveal" data-d="2" data-en="Tap any photo to view it full-screen." data-zh="点击任意照片查看大图。">Tap any photo to view it full-screen.</p>
+    </div>
+    <div class="gallery reveal" id="gallery-grid">
+      <figure><img src="assets/images/lz-storefront.jpg" alt="Green halal-arch storefront with outdoor seating" loading="lazy" /></figure>
+      <figure><img src="assets/images/lz-poster.jpg" alt="Signature poster with lamb skewers and beef noodles" loading="lazy" /></figure>
+      <figure><img src="assets/images/lz-interior.jpg" alt="Warm wooden dining tables inside the restaurant" loading="lazy" /></figure>
+      <figure><img src="assets/images/lz-dish-skewers.jpg" alt="Cumin lamb skewers" loading="lazy" /></figure>
+      <figure><img src="assets/images/lz-menuboard.jpg" alt="Backlit menu wall with over sixty dishes" loading="lazy" /></figure>
+      <figure><img src="assets/images/lz-dish-noodles.jpg" alt="Signature beef noodle bowl" loading="lazy" /></figure>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp" id="experience">
+  <div class="exp-bg" id="expBg"></div>
+  <div class="exp-tint"></div>
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow reveal"><i class="fa-solid fa-chair"></i> <span data-en="Dining Experience" data-zh="用餐体验">Dining Experience</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Sit down, slow down" data-zh="坐下来，慢慢吃">Sit down, slow down</h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal"><i class="fa-solid fa-chair"></i><h3 data-en="Spacious seating" data-zh="宽敞座位">Spacious seating</h3><p data-en="Warm wooden tables, indoors & out" data-zh="室内外温暖木桌">Warm wooden tables, indoors & out</p></div>
+      <div class="exp-card reveal" data-d="1"><i class="fa-solid fa-bolt"></i><h3 data-en="Freshly prepared" data-zh="现点现做">Freshly prepared</h3><p data-en="Cooked when you order, never before" data-zh="下单才做，绝不预制">Cooked when you order, never before</p></div>
+      <div class="exp-card reveal" data-d="2"><i class="fa-solid fa-hands"></i><h3 data-en="Handmade noodles" data-zh="手工拉面">Handmade noodles</h3><p data-en="Pulled in the open kitchen" data-zh="明档现场拉制">Pulled in the open kitchen</p></div>
+      <div class="exp-card reveal" data-d="3"><i class="fa-solid fa-moon"></i><h3 data-en="Halal cuisine" data-zh="清真餐饮">Halal cuisine</h3><p data-en="Certified 清真 kitchen" data-zh="清真认证后厨">Certified 清真 kitchen</p></div>
+      <div class="exp-card reveal" data-d="4"><i class="fa-solid fa-mountain-sun"></i><h3 data-en="Northwest flavours" data-zh="西北风味">Northwest flavours</h3><p data-en="Authentic taste of Lanzhou & Xinjiang" data-zh="兰州与新疆的地道味">Authentic taste of Lanzhou & Xinjiang</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="band" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><i class="fa-solid fa-comment-dots"></i> <span data-en="Customer Reviews" data-zh="顾客评价">Customer Reviews</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Word on the street" data-zh="街坊口碑">Word on the street</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal"><div class="stars">★★★★★</div><p data-en="&ldquo;The broth alone is worth the trip — clear, rich and deeply comforting.&rdquo;" data-zh="&ldquo;光是那口汤就值得专程来——清亮、醇厚、暖到心里。&rdquo;">&ldquo;The broth alone is worth the trip — clear, rich and deeply comforting.&rdquo;</p><div class="who"><span class="av">J</span><div><b>Jia L.</b><small data-en="Local regular" data-zh="本地常客">Local regular</small></div></div></div>
+      <div class="rev reveal" data-d="1"><div class="stars">★★★★★</div><p data-en="&ldquo;Watching the noodles being pulled fresh is half the experience.&rdquo;" data-zh="&ldquo;看师傅现场拉面，本身就是一半的体验。&rdquo;">&ldquo;Watching the noodles being pulled fresh is half the experience.&rdquo;</p><div class="who"><span class="av">O</span><div><b>Omar R.</b><small data-en="Visitor" data-zh="游客">Visitor</small></div></div></div>
+      <div class="rev reveal" data-d="2"><div class="stars">★★★★★</div><p data-en="&ldquo;Proper halal food in Shanghai — generous portions, honest prices.&rdquo;" data-zh="&ldquo;在上海吃到正经清真菜——分量足，价格实在。&rdquo;">&ldquo;Proper halal food in Shanghai — generous portions, honest prices.&rdquo;</p><div class="who"><span class="av">A</span><div><b>Aisha K.</b><small data-en="First-time guest" data-zh="初次光顾">First-time guest</small></div></div></div>
+      <div class="rev reveal" data-d="3"><div class="stars">★★★★★</div><p data-en="&ldquo;The cumin lamb skewers taste like a night market in Urumqi.&rdquo;" data-zh="&ldquo;孜然羊肉串一口回到乌鲁木齐的夜市。&rdquo;">&ldquo;The cumin lamb skewers taste like a night market in Urumqi.&rdquo;</p><div class="who"><span class="av">M</span><div><b>Marco T.</b><small data-en="Food traveller" data-zh="觅食旅人">Food traveller</small></div></div></div>
+    </div>
+    <div class="rev-cta reveal">
+      <h3 data-en="Tasted the Northwest?" data-zh="尝过大西北的味道了吗？">Tasted the Northwest?</h3>
+      <p data-en="Leave your first online review and help more people find real Lanzhou noodles." data-zh="留下你的第一条线上评价，让更多人找到真正的兰州味。">Leave your first online review and help more people find real Lanzhou noodles.</p>
+      <a href="#" data-review class="btn btn-emerald"><i class="fa-solid fa-pen"></i> <span data-en="Write a Review" data-zh="写评价">Write a Review</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="band visit" id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><i class="fa-solid fa-location-dot"></i> <span data-en="Visit Us" data-zh="到店品尝">Visit Us</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Pull up a stool" data-zh="来，坐下吃面">Pull up a stool</h2>
+    </div>
+    <div class="visit-grid">
+      <div class="vcard reveal">
+        <span class="status"><span class="pulse"></span> <span data-en="Open Every Day" data-zh="每天营业">Open Every Day</span></span>
+        <h3 data-en="Opening Hours" data-zh="营业时间">Opening Hours</h3>
+        <div class="hours-row"><span data-en="Monday – Sunday" data-zh="周一至周日">Monday – Sunday</span><b data-en="Open daily" data-zh="每天营业">Open daily</b></div>
+        <div class="hours-row"><span data-en="Fresh noodles" data-zh="现拉面点">Fresh noodles</span><b data-en="All day" data-zh="全天供应">All day</b></div>
+        <div class="hours-row"><span data-en="Skewers" data-zh="烤串">Skewers</span><b data-en="From late afternoon" data-zh="傍晚起供应">From late afternoon</b></div>
+        <p class="hours-note" data-en="Exact opening & closing times being confirmed — drop by or check Amap." data-zh="具体营业时间正在确认中——欢迎直接到店或查看高德地图。">Exact opening & closing times being confirmed — drop by or check Amap.</p>
+      </div>
+      <div class="map-card reveal" data-d="1" data-directions role="button" tabindex="0" aria-label="Open location in Amap">
+        <div class="ov"></div>
+        <button class="map-dir" type="button"><i class="fa-solid fa-diamond-turn-right"></i> <span data-en="Directions" data-zh="导航">Directions</span></button>
+        <div class="info">
+          <span class="tag" data-en="Find Us" data-zh="找到我们">Find Us</span>
+          <h4 data-en="Lanzhou Authentic Beef Noodles" data-zh="兰州正宗牛肉面">Lanzhou Authentic Beef Noodles</h4>
+          <p data-en="Shanghai — exact address coming soon" data-zh="上海市——详细地址即将公布">Shanghai — exact address coming soon</p>
+          <span class="cc-link"><span data-en="Open in Amap" data-zh="在高德地图打开">Open in Amap</span> <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="seating">
+      <div class="seat-card reveal">
+        <span class="ic"><i class="fa-solid fa-store"></i></span>
+        <div><h4 data-en="Indoor dining" data-zh="室内用餐">Indoor dining</h4><p data-en="Warm wood tables under the big backlit menu wall — comfortable in any season." data-zh="温暖木桌配巨幅菜单墙——四季舒适。">Warm wood tables under the big backlit menu wall — comfortable in any season.</p></div>
+      </div>
+      <div class="seat-card reveal" data-d="1">
+        <span class="ic"><i class="fa-solid fa-umbrella-beach"></i></span>
+        <div><h4 data-en="Outdoor seating" data-zh="户外座位">Outdoor seating</h4><p data-en="Street-side tables under the green awning — perfect for skewers on a warm evening." data-zh="绿棚下的街边座位——温热的傍晚，最适合撸串。">Street-side tables under the green awning — perfect for skewers on a warm evening.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAY -->
+<section class="band pay" id="pay">
+  <div class="pay-glow"></div>
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow reveal"><i class="fa-solid fa-qrcode"></i> <span data-en="Payment" data-zh="支付">Payment</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Connect &amp; Pay" data-zh="联系与支付">Connect &amp; Pay</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;max-width:1000px;margin:0 auto">
+    <div class="pay-card reveal" style="margin:0">
+      <span class="alipay-mark" style="background:#09b83e"><i class="fa-brands fa-weixin"></i> WeChat · 微信</span>
+      <h3 data-en="Connect on WeChat" data-zh="微信联系">Connect on WeChat</h3>
+      <p data-en="Scan to add us on WeChat — ask a question or book ahead." data-zh="扫码添加微信——咨询或提前订座。">Scan to add us on WeChat — ask a question or book ahead.</p>
+      <div class="qr-shell" style="box-shadow:0 18px 50px -18px rgba(9,184,62,.5)" aria-label="WeChat QR placeholder"><svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect width="29" height="29" fill="#ffffff"/>
+          <g fill="#09b83e">
+            <rect x="1" y="1" width="7" height="7"/><rect x="21" y="1" width="7" height="7"/><rect x="1" y="21" width="7" height="7"/>
+          </g>
+          <g fill="#ffffff">
+            <rect x="2" y="2" width="5" height="5"/><rect x="22" y="2" width="5" height="5"/><rect x="2" y="22" width="5" height="5"/>
+          </g>
+          <g fill="#111">
+            <rect x="3" y="3" width="3" height="3"/><rect x="23" y="3" width="3" height="3"/><rect x="3" y="23" width="3" height="3"/>
+            <rect x="10" y="1" width="1" height="1"/><rect x="12" y="1" width="2" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/>
+            <rect x="9" y="2" width="1" height="2"/><rect x="13" y="2" width="1" height="1"/><rect x="15" y="2" width="2" height="1"/><rect x="18" y="2" width="1" height="2"/>
+            <rect x="10" y="3" width="2" height="1"/><rect x="14" y="3" width="1" height="2"/><rect x="16" y="3" width="1" height="1"/>
+            <rect x="9" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="2"/><rect x="17" y="4" width="2" height="1"/>
+            <rect x="10" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="2"/><rect x="18" y="5" width="1" height="1"/>
+            <rect x="9" y="6" width="2" height="1"/><rect x="12" y="6" width="2" height="1"/><rect x="17" y="6" width="1" height="1"/>
+            <rect x="10" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="16" y="7" width="2" height="1"/>
+            <rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="2" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="8" y="9" width="2" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="14" y="9" width="2" height="1"/><rect x="18" y="9" width="2" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="24" y="9" width="2" height="1"/><rect x="27" y="9" width="1" height="1"/>
+            <rect x="2" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="2"/><rect x="9" y="10" width="1" height="1"/><rect x="11" y="10" width="2" height="1"/><rect x="16" y="10" width="1" height="2"/><rect x="19" y="10" width="1" height="1"/><rect x="22" y="10" width="2" height="1"/><rect x="26" y="10" width="1" height="1"/>
+            <rect x="1" y="11" width="2" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="7" y="11" width="2" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="13" y="11" width="2" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="20" y="11" width="2" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="27" y="11" width="1" height="1"/>
+            <rect x="3" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="14" y="12" width="3" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="25" y="12" width="2" height="1"/>
+            <rect x="1" y="13" width="1" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="17" y="13" width="2" height="1"/><rect x="21" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="26" y="13" width="1" height="1"/>
+            <rect x="2" y="14" width="2" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="13" y="14" width="2" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="19" y="14" width="2" height="1"/><rect x="23" y="14" width="2" height="1"/><rect x="27" y="14" width="1" height="1"/>
+            <rect x="1" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="8" y="15" width="2" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="25" y="15" width="2" height="1"/>
+            <rect x="3" y="16" width="1" height="1"/><rect x="6" y="16" width="2" height="1"/><rect x="10" y="16" width="2" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="15" y="16" width="2" height="1"/><rect x="18" y="16" width="1" height="1"/><rect x="21" y="16" width="2" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/>
+            <rect x="1" y="17" width="2" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="12" y="17" width="2" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/>
+            <rect x="2" y="18" width="1" height="1"/><rect x="5" y="18" width="2" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="14" y="18" width="2" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="20" y="18" width="2" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="26" y="18" width="2" height="1"/>
+            <rect x="1" y="19" width="1" height="1"/><rect x="3" y="19" width="2" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="9" y="19" width="2" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="18" y="19" width="2" height="1"/><rect x="21" y="19" width="1" height="1"/><rect x="24" y="19" width="2" height="1"/><rect x="27" y="19" width="1" height="1"/>
+            <rect x="10" y="21" width="1" height="1"/><rect x="12" y="21" width="2" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="26" y="21" width="1" height="1"/>
+            <rect x="9" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="16" y="22" width="2" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="22" y="22" width="2" height="1"/><rect x="25" y="22" width="1" height="1"/>
+            <rect x="10" y="23" width="2" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="26" y="23" width="2" height="1"/>
+            <rect x="9" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="14" y="24" width="2" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="19" y="24" width="2" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="25" y="24" width="1" height="1"/>
+            <rect x="10" y="25" width="1" height="1"/><rect x="13" y="25" width="2" height="1"/><rect x="16" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="21" y="25" width="2" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/>
+            <rect x="9" y="26" width="2" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="15" y="26" width="2" height="1"/><rect x="19" y="26" width="1" height="1"/><rect x="22" y="26" width="1" height="1"/><rect x="25" y="26" width="2" height="1"/>
+            <rect x="10" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="18" y="27" width="2" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="26" y="27" width="1" height="1"/>
+          </g>
+        </svg></div>
+      <p class="qr-note" data-en="Placeholder QR — replace with the restaurant's WeChat code." data-zh="示例二维码——将替换为餐厅官方微信码。">Placeholder QR — replace with the restaurant's WeChat code.</p>
+      <p class="qr-note" style="margin-top:10px;font-style:normal;font-weight:700;color:#7cc9a0" data-en="WeChat ID: coming soon" data-zh="微信号：即将公布">WeChat ID: coming soon</p>
+    </div>
+    <div class="pay-card reveal" data-d="1" style="margin:0">
+      <span class="alipay-mark"><i class="fa-brands fa-alipay"></i> Alipay · 支付宝</span>
+      <h3 data-en="Pay in seconds" data-zh="几秒完成支付">Pay in seconds</h3>
+      <p data-en="Open Alipay, tap Scan, and point your camera at the code below." data-zh="打开支付宝，点击“扫一扫”，对准下方二维码即可。">Open Alipay, tap Scan, and point your camera at the code below.</p>
+      <div class="qr-shell" aria-label="Alipay QR code placeholder">
+        <svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+          <rect width="29" height="29" fill="#ffffff"/>
+          <g fill="#1677ff">
+            <rect x="1" y="1" width="7" height="7"/><rect x="21" y="1" width="7" height="7"/><rect x="1" y="21" width="7" height="7"/>
+          </g>
+          <g fill="#ffffff">
+            <rect x="2" y="2" width="5" height="5"/><rect x="22" y="2" width="5" height="5"/><rect x="2" y="22" width="5" height="5"/>
+          </g>
+          <g fill="#111">
+            <rect x="3" y="3" width="3" height="3"/><rect x="23" y="3" width="3" height="3"/><rect x="3" y="23" width="3" height="3"/>
+            <rect x="10" y="1" width="1" height="1"/><rect x="12" y="1" width="2" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/>
+            <rect x="9" y="2" width="1" height="2"/><rect x="13" y="2" width="1" height="1"/><rect x="15" y="2" width="2" height="1"/><rect x="18" y="2" width="1" height="2"/>
+            <rect x="10" y="3" width="2" height="1"/><rect x="14" y="3" width="1" height="2"/><rect x="16" y="3" width="1" height="1"/>
+            <rect x="9" y="4" width="1" height="1"/><rect x="11" y="4" width="1" height="2"/><rect x="17" y="4" width="2" height="1"/>
+            <rect x="10" y="5" width="1" height="1"/><rect x="13" y="5" width="1" height="1"/><rect x="15" y="5" width="1" height="2"/><rect x="18" y="5" width="1" height="1"/>
+            <rect x="9" y="6" width="2" height="1"/><rect x="12" y="6" width="2" height="1"/><rect x="17" y="6" width="1" height="1"/>
+            <rect x="10" y="7" width="1" height="1"/><rect x="14" y="7" width="1" height="1"/><rect x="16" y="7" width="2" height="1"/>
+            <rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="2" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="8" y="9" width="2" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="14" y="9" width="2" height="1"/><rect x="18" y="9" width="2" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="24" y="9" width="2" height="1"/><rect x="27" y="9" width="1" height="1"/>
+            <rect x="2" y="10" width="1" height="1"/><rect x="5" y="10" width="1" height="2"/><rect x="9" y="10" width="1" height="1"/><rect x="11" y="10" width="2" height="1"/><rect x="16" y="10" width="1" height="2"/><rect x="19" y="10" width="1" height="1"/><rect x="22" y="10" width="2" height="1"/><rect x="26" y="10" width="1" height="1"/>
+            <rect x="1" y="11" width="2" height="1"/><rect x="4" y="11" width="1" height="1"/><rect x="7" y="11" width="2" height="1"/><rect x="10" y="11" width="1" height="1"/><rect x="13" y="11" width="2" height="1"/><rect x="18" y="11" width="1" height="1"/><rect x="20" y="11" width="2" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="27" y="11" width="1" height="1"/>
+            <rect x="3" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="11" y="12" width="1" height="1"/><rect x="14" y="12" width="3" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="25" y="12" width="2" height="1"/>
+            <rect x="1" y="13" width="1" height="1"/><rect x="4" y="13" width="2" height="1"/><rect x="9" y="13" width="2" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="15" y="13" width="1" height="1"/><rect x="17" y="13" width="2" height="1"/><rect x="21" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="26" y="13" width="1" height="1"/>
+            <rect x="2" y="14" width="2" height="1"/><rect x="7" y="14" width="1" height="1"/><rect x="10" y="14" width="1" height="1"/><rect x="13" y="14" width="2" height="1"/><rect x="16" y="14" width="1" height="1"/><rect x="19" y="14" width="2" height="1"/><rect x="23" y="14" width="2" height="1"/><rect x="27" y="14" width="1" height="1"/>
+            <rect x="1" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="8" y="15" width="2" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="17" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="22" y="15" width="1" height="1"/><rect x="25" y="15" width="2" height="1"/>
+            <rect x="3" y="16" width="1" height="1"/><rect x="6" y="16" width="2" height="1"/><rect x="10" y="16" width="2" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="15" y="16" width="2" height="1"/><rect x="18" y="16" width="1" height="1"/><rect x="21" y="16" width="2" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="27" y="16" width="1" height="1"/>
+            <rect x="1" y="17" width="2" height="1"/><rect x="4" y="17" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="12" y="17" width="2" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="19" y="17" width="1" height="1"/><rect x="22" y="17" width="1" height="1"/><rect x="25" y="17" width="1" height="1"/>
+            <rect x="2" y="18" width="1" height="1"/><rect x="5" y="18" width="2" height="1"/><rect x="8" y="18" width="1" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="14" y="18" width="2" height="1"/><rect x="17" y="18" width="1" height="1"/><rect x="20" y="18" width="2" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="26" y="18" width="2" height="1"/>
+            <rect x="1" y="19" width="1" height="1"/><rect x="3" y="19" width="2" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="9" y="19" width="2" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="15" y="19" width="1" height="1"/><rect x="18" y="19" width="2" height="1"/><rect x="21" y="19" width="1" height="1"/><rect x="24" y="19" width="2" height="1"/><rect x="27" y="19" width="1" height="1"/>
+            <rect x="10" y="21" width="1" height="1"/><rect x="12" y="21" width="2" height="1"/><rect x="15" y="21" width="1" height="1"/><rect x="18" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="26" y="21" width="1" height="1"/>
+            <rect x="9" y="22" width="1" height="1"/><rect x="11" y="22" width="1" height="1"/><rect x="14" y="22" width="1" height="1"/><rect x="16" y="22" width="2" height="1"/><rect x="19" y="22" width="1" height="1"/><rect x="22" y="22" width="2" height="1"/><rect x="25" y="22" width="1" height="1"/>
+            <rect x="10" y="23" width="2" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="26" y="23" width="2" height="1"/>
+            <rect x="9" y="24" width="1" height="1"/><rect x="12" y="24" width="1" height="1"/><rect x="14" y="24" width="2" height="1"/><rect x="17" y="24" width="1" height="1"/><rect x="19" y="24" width="2" height="1"/><rect x="23" y="24" width="1" height="1"/><rect x="25" y="24" width="1" height="1"/>
+            <rect x="10" y="25" width="1" height="1"/><rect x="13" y="25" width="2" height="1"/><rect x="16" y="25" width="1" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="21" y="25" width="2" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/>
+            <rect x="9" y="26" width="2" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="15" y="26" width="2" height="1"/><rect x="19" y="26" width="1" height="1"/><rect x="22" y="26" width="1" height="1"/><rect x="25" y="26" width="2" height="1"/>
+            <rect x="10" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="18" y="27" width="2" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="26" y="27" width="1" height="1"/>
+          </g>
+        </svg>
+      </div>
+      <p class="qr-note" data-en="Placeholder QR — will be replaced with the restaurant's official Alipay code." data-zh="示例二维码——将替换为餐厅官方支付宝收款码。">Placeholder QR — will be replaced with the restaurant's official Alipay code.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SISTERS / STREETLY -->
+<section class="band sisters" id="family">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow reveal"><i class="fa-solid fa-store"></i> <span data-en="Discover on Streetly" data-zh="在 Streetly 上发现">Discover on Streetly</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="More local favourites" data-zh="更多街坊好味">More local favourites</h2>
+      <p class="reveal" data-d="2" data-en="Lanzhou Beef Noodles is featured on Streetly, the platform bringing Shanghai's independent vendors online." data-zh="兰州正宗牛肉面入驻于 Streetly——帮助上海独立小店走向线上的平台。">Lanzhou Beef Noodles is featured on Streetly, the platform bringing Shanghai's independent vendors online.</p>
+    </div>
+    <div class="sister-grid">
+      <a class="sister reveal" href="../panda-sugarcane/index.html">
+        <div class="ic"><i class="fa-solid fa-mug-hot"></i></div>
+        <h3>Panda Sugarcane <span class="cn">熊猫喜蔗</span></h3>
+        <p data-en="Freshly pressed sugarcane juice, squeezed to order at the night market." data-zh="现榨甘蔗汁，夜市现点现榨。">Freshly pressed sugarcane juice, squeezed to order at the night market.</p>
+        <span class="go"><span data-en="Visit site" data-zh="访问网站">Visit site</span> <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a class="sister reveal" data-d="1" href="../lili-old-shanghai/index.html">
+        <div class="ic"><i class="fa-solid fa-bowl-food"></i></div>
+        <h3>Hu Xiang Ji · LILI <span class="cn">莉莉老上海汤包</span></h3>
+        <p data-en="Handmade Shanghai soup dumplings, freshly steamed to order." data-zh="手工现包的老上海汤包，现点现蒸。">Handmade Shanghai soup dumplings, freshly steamed to order.</p>
+        <span class="go"><span data-en="Visit site" data-zh="访问网站">Visit site</span> <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a class="sister reveal" data-d="2" href="../linyu-fried-chicken/index.html">
+        <div class="ic"><i class="fa-solid fa-drumstick-bite"></i></div>
+        <h3>Lin Yu Fried Chicken <span class="cn">临榆炸鸡腿</span></h3>
+        <p data-en="Golden, crispy, freshly-fried Chinese street-food chicken." data-zh="金黄酥脆、现炸出锅的中式街头炸鸡。">Golden, crispy, freshly-fried Chinese street-food chicken.</p>
+        <span class="go"><span data-en="Visit site" data-zh="访问网站">Visit site</span> <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:34px">
+      <a class="btn btn-ghost" href="../index.html"><i class="fa-solid fa-arrow-left"></i> <span data-en="Back to Streetly" data-zh="返回 Streetly">Back to Streetly</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#home">
+          <span class="mark">面</span>
+          <span class="stack">
+            <span class="cn">兰州正宗牛肉面</span>
+            <span class="en">Lanzhou Beef Noodles</span>
+          </span>
+        </a>
+        <p data-en="Hand-pulled halal beef noodles, slow-simmered broth and charcoal skewers — the honest taste of China's Northwest, in Shanghai." data-zh="手工拉面、慢熬清汤、炭火烤串——中国西北的实在味道，就在上海。">Hand-pulled halal beef noodles, slow-simmered broth and charcoal skewers — the honest taste of China's Northwest, in Shanghai.</p>
+        <span class="verified"><i class="fa-solid fa-circle-check"></i> <span data-en="Streetly Verified Vendor" data-zh="Streetly 认证商家">Streetly Verified Vendor</span></span>
+      </div>
+      <div class="foot-nav">
+        <div class="foot-col">
+          <h5 data-en="Explore" data-zh="浏览">Explore</h5>
+          <a href="#about" data-en="About" data-zh="关于">About</a>
+          <a href="#menu" data-en="Menu" data-zh="菜单">Menu</a>
+          <a href="#gallery" data-en="Gallery" data-zh="相册">Gallery</a>
+          <a href="#pay" data-en="Scan to Pay" data-zh="扫码支付">Scan to Pay</a>
+        </div>
+        <div class="foot-col">
+          <h5>Streetly</h5>
+          <a href="../index.html" data-en="Streetly home" data-zh="Streetly 首页">Streetly home</a>
+          <a href="../panda-sugarcane/index.html">Panda Sugarcane</a>
+          <a href="../lili-old-shanghai/index.html">LILI Soup Dumplings</a>
+          <a href="../linyu-fried-chicken/index.html">Lin Yu Fried Chicken</a>
+          <a href="../jiangxi-mama/index.html">Jiangxi Mama’s Kitchen</a>
+        </div>
+        <div class="foot-col">
+          <h5 data-en="Visit" data-zh="到店">Visit</h5>
+          <p data-en="Shanghai · address coming soon" data-zh="上海 · 详细地址即将公布">Shanghai · address coming soon</p>
+          <a href="#" data-directions data-en="Open in Amap" data-zh="在高德地图打开">Open in Amap</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-en="© 2026 Lanzhou Authentic Beef Noodles · A Streetly verified vendor." data-zh="© 2026 兰州正宗牛肉面 · Streetly 认证商家。">© 2026 Lanzhou Authentic Beef Noodles · A Streetly verified vendor.</span>
+      <span class="cn">兰州正宗牛肉面 · 清真</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING PAY BUTTON -->
+<button id="topFab" aria-label="Back to top" style="position:fixed;right:18px;bottom:76px;z-index:1080;width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(24,28,22,.85);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:15px;cursor:pointer;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);transition:transform .3s,opacity .3s,visibility .3s;opacity:0;visibility:hidden"><i class="fa-solid fa-arrow-up"></i></button>
+<button id="payFab" aria-label="Pay with Alipay"><i class="fa-brands fa-alipay"></i> <span data-en="Pay with Alipay" data-zh="支付宝支付">Pay with Alipay</span></button>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lb-btn lb-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+  <img src="" alt="" id="lb-img" />
+  <button class="lb-btn lb-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="lb-count" id="lb-count"></div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal" id="reviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Write a review">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 data-en="Write a review" data-zh="写评价">Write a review</h3>
+      <button class="modal-close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <p class="modal-sub" data-en="Loved the noodles? Be one of our first online reviewers." data-zh="喜欢这碗面吗？成为我们首批线上评价者。">Loved the noodles? Be one of our first online reviewers.</p>
+    <form id="reviewForm" novalidate>
+      <div class="m-field">
+        <label data-en="Your rating" data-zh="您的评分">Your rating</label>
+        <div class="stars-input" id="starsInput" role="radiogroup" aria-label="Rating">
+          <i class="fa-solid fa-star" data-v="1"></i><i class="fa-solid fa-star" data-v="2"></i><i class="fa-solid fa-star" data-v="3"></i><i class="fa-solid fa-star" data-v="4"></i><i class="fa-solid fa-star" data-v="5"></i>
+        </div>
+      </div>
+      <div class="m-field">
+        <label for="rvName" data-en="Your name" data-zh="您的姓名">Your name</label>
+        <input id="rvName" type="text" required data-en-ph="e.g. Yusuf" data-zh-ph="例如：小马" placeholder="e.g. Yusuf" />
+      </div>
+      <div class="m-field">
+        <label for="rvText" data-en="Your review" data-zh="您的评价">Your review</label>
+        <textarea id="rvText" required data-en-ph="What did you order? How was it?" data-zh-ph="你点了什么？味道如何？" placeholder="What did you order? How was it?"></textarea>
+      </div>
+      <button type="submit" class="btn btn-emerald"><i class="fa-solid fa-paper-plane"></i> <span data-en="Post review" data-zh="发布评价">Post review</span></button>
+    </form>
+    <div class="m-success" id="rvSuccess">
+      <div class="tick"><i class="fa-solid fa-check"></i></div>
+      <h4 data-en="Thanks for your review!" data-zh="感谢您的评价！">Thanks for your review!</h4>
+      <p data-en="It's now live at the top of our reviews." data-zh="它已显示在评价区最上方。">It's now live at the top of our reviews.</p>
+      <button class="btn btn-ghost" data-close data-en="Done" data-zh="完成">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* PRELOADER */
+  window.addEventListener('load', function(){ setTimeout(function(){ document.getElementById('preloader').classList.add('done'); }, 450); });
+  setTimeout(function(){ document.getElementById('preloader').classList.add('done'); }, 3200);
+
+  /* LANGUAGE */
+  var LKEY='lz-lang';
+  function applyLang(lang){
+    document.querySelectorAll('[data-en]').forEach(function(el){ var v=el.getAttribute('data-'+lang); if(v!==null) el.textContent=v; });
+    document.querySelectorAll('[data-en-ph]').forEach(function(el){ var v=el.getAttribute('data-'+lang+'-ph'); if(v!==null) el.setAttribute('placeholder',v); });
+    document.documentElement.lang=(lang==='zh')?'zh-CN':'en';
+    document.querySelectorAll('.lang button').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang')===lang); });
+    try{ localStorage.setItem(LKEY,lang); }catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); }); });
+  var saved='en'; try{ saved=localStorage.getItem(LKEY)||'en'; }catch(e){}
+  applyLang(saved);
+
+  /* PROGRESS + NAV */
+  var nav=document.getElementById('nav'), progress=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement, st=h.scrollTop||document.body.scrollTop, sh=h.scrollHeight-h.clientHeight;
+    progress.style.width=(sh>0?(st/sh)*100:0)+'%';
+    nav.classList.toggle('scrolled', st>30);
+    document.getElementById('payFab').classList.toggle('show', st>500);
+    var tf=document.getElementById('topFab'); if(tf){ tf.style.opacity=(st>900)?'1':'0'; tf.style.visibility=(st>900)?'visible':'hidden'; }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ACTIVE NAV */
+  var navMap={};
+  document.querySelectorAll('#navLinks a[href^="#"]').forEach(function(a){ navMap[a.getAttribute('href').slice(1)]=a; });
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ Object.values(navMap).forEach(function(a){a.classList.remove('active');}); if(navMap[en.target.id]) navMap[en.target.id].classList.add('active'); } });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  ['about','dishes','menu','gallery','reviews','visit'].forEach(function(id){ var el=document.getElementById(id); if(el) obs.observe(el); });
+
+  /* SMOOTH ANCHORS */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id=a.getAttribute('href');
+      if(id.length>1){ var t=document.querySelector(id); if(t){ e.preventDefault(); t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); closeMobile(); } }
+    });
+  });
+
+  /* MOBILE MENU */
+  var mob=document.getElementById('mobileMenu'), ham=document.getElementById('hamburger');
+  function openMobile(){ mob.classList.add('open'); ham.setAttribute('aria-expanded','true'); mob.querySelectorAll('a').forEach(function(l,i){ l.style.transitionDelay=(0.06*i+0.1)+'s'; }); }
+  function closeMobile(){ mob.classList.remove('open'); ham.setAttribute('aria-expanded','false'); }
+  ham.addEventListener('click', openMobile);
+  document.getElementById('mClose').addEventListener('click', closeMobile);
+
+  /* REVEAL */
+  var rev=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); rev.unobserve(en.target); } }); },{threshold:0.14,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ rev.observe(el); });
+
+  /* COUNTERS */
+  function animateCount(el){
+    var target=parseFloat(el.getAttribute('data-count')), suffix=el.getAttribute('data-suffix')||'', dur=1500, start=null;
+    function step(ts){ if(!start)start=ts; var p=Math.min((ts-start)/dur,1), eased=1-Math.pow(1-p,3);
+      el.textContent=Math.floor(target*eased)+suffix;
+      if(p<1) requestAnimationFrame(step); else el.textContent=target+suffix; }
+    requestAnimationFrame(step);
+  }
+  var cObs=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ animateCount(en.target); cObs.unobserve(en.target); } }); },{threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cObs.observe(el); });
+
+  /* ACCORDION */
+  document.querySelectorAll('.acc-head').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var acc=btn.closest('.acc'), body=acc.querySelector('.acc-body'), open=acc.classList.contains('open');
+      document.querySelectorAll('.acc').forEach(function(a){ a.classList.remove('open'); a.querySelector('.acc-body').style.maxHeight=null; a.querySelector('.acc-head').setAttribute('aria-expanded','false'); });
+      if(!open){ acc.classList.add('open'); body.style.maxHeight=body.scrollHeight+'px'; btn.setAttribute('aria-expanded','true'); }
+    });
+  });
+  (function(){ var first=document.querySelector('.acc.open .acc-body'); if(first){ first.style.maxHeight=first.scrollHeight+'px'; }
+    window.addEventListener('resize', function(){ var o=document.querySelector('.acc.open .acc-body'); if(o){ o.style.maxHeight=o.scrollHeight+'px'; } }); })();
+
+  /* PARALLAX + STEAM */
+  var heroBg=document.getElementById('heroBg'), craftBg=document.getElementById('craftBg'), expBg=document.getElementById('expBg');
+  if(!reduce){
+    window.addEventListener('scroll', function(){
+      var y=window.scrollY;
+      if(heroBg && y<window.innerHeight) heroBg.style.transform='scale(1.14) translateY('+(y*0.22)+'px)';
+      [craftBg,expBg].forEach(function(bg){
+        if(!bg) return;
+        var r=bg.parentElement.getBoundingClientRect();
+        if(r.bottom>0 && r.top<window.innerHeight){ var off=(window.innerHeight-r.top)*0.05; bg.style.transform='scale(1.12) translateY('+(-off)+'px)'; }
+      });
+    }, {passive:true});
+    var steam=document.getElementById('heroSteam');
+    if(steam){ for(var i=0;i<14;i++){ var p=document.createElement('span'); p.className='steam'; p.style.left=Math.random()*100+'%'; var d=7+Math.random()*8; p.style.animationDuration=d+'s'; p.style.animationDelay=(-Math.random()*d)+'s'; var s=12+Math.random()*30; p.style.width=s+'px'; p.style.height=s+'px'; steam.appendChild(p); } }
+  }
+
+  /* RIPPLE */
+  document.querySelectorAll('.btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){ var r=document.createElement('span'); r.className='ripple'; var rect=btn.getBoundingClientRect(), size=Math.max(rect.width,rect.height); r.style.width=r.style.height=size+'px'; r.style.left=(e.clientX-rect.left-size/2)+'px'; r.style.top=(e.clientY-rect.top-size/2)+'px'; btn.appendChild(r); setTimeout(function(){ r.remove(); },600); });
+  });
+
+  /* LIGHTBOX */
+  var figs=Array.prototype.slice.call(document.querySelectorAll('#gallery-grid figure img'));
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lb-img'), lbCount=document.getElementById('lb-count'), idx=0;
+  function showLb(i){ idx=(i+figs.length)%figs.length; lbImg.src=figs[idx].src; lbImg.alt=figs[idx].alt; lbCount.textContent=(idx+1)+' / '+figs.length; }
+  function openLb(i){ showLb(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); }
+  function closeLb(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); }
+  figs.forEach(function(img,i){ img.parentElement.addEventListener('click', function(){ openLb(i); }); });
+  lb.querySelector('.lb-close').addEventListener('click', closeLb);
+  lb.querySelector('.lb-next').addEventListener('click', function(){ showLb(idx+1); });
+  lb.querySelector('.lb-prev').addEventListener('click', function(){ showLb(idx-1); });
+  lb.addEventListener('click', function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(!lb.classList.contains('open')) return; if(e.key==='Escape') closeLb(); if(e.key==='ArrowRight') showLb(idx+1); if(e.key==='ArrowLeft') showLb(idx-1); });
+  var tx=0;
+  lb.addEventListener('touchstart', function(e){ tx=e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){ var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>50){ showLb(dx<0?idx+1:idx-1); } }, {passive:true});
+
+  /* PAY FAB */
+  document.getElementById('payFab').addEventListener('click', function(){ document.getElementById('pay').scrollIntoView({behavior:reduce?'auto':'smooth'}); });
+
+  var tfb=document.getElementById('topFab'); if(tfb){ tfb.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); }); }
+  /* DIRECTIONS -> AMAP */
+  var AMAP='https://uri.amap.com/search?keyword='+encodeURIComponent('兰州正宗牛肉面')+'&city='+encodeURIComponent('上海')+'&callnative=1';
+  document.querySelectorAll('[data-directions]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); window.open(AMAP,'_blank','noopener'); }); });
+
+  /* REVIEW MODAL */
+  function openModal(m){ m.classList.add('open'); m.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+  function closeModal(m){ m.classList.remove('open'); m.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  var reviewModal=document.getElementById('reviewModal');
+  document.querySelectorAll('[data-review]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); openModal(reviewModal); }); });
+  document.querySelectorAll('.modal').forEach(function(m){
+    m.addEventListener('click', function(e){ if(e.target===m) closeModal(m); });
+    m.querySelectorAll('[data-close]').forEach(function(c){ c.addEventListener('click', function(){ closeModal(m); }); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') document.querySelectorAll('.modal.open').forEach(closeModal); });
+
+  var rating=5, stars=document.querySelectorAll('#starsInput i');
+  function paint(n){ stars.forEach(function(s){ s.classList.toggle('on', parseInt(s.getAttribute('data-v'),10)<=n); }); }
+  paint(rating);
+  stars.forEach(function(s){
+    s.addEventListener('mouseenter', function(){ paint(parseInt(s.getAttribute('data-v'),10)); });
+    s.addEventListener('mouseleave', function(){ paint(rating); });
+    s.addEventListener('click', function(){ rating=parseInt(s.getAttribute('data-v'),10); paint(rating); });
+  });
+
+  var RKEY='lz-reviews', grid=document.querySelector('.rev-grid');
+  function load(){ try{ return JSON.parse(localStorage.getItem(RKEY))||[]; }catch(e){ return []; } }
+  function guestLabel(){ return document.documentElement.lang==='zh-CN'?'Streetly 顾客':'Streetly guest'; }
+  function makeCard(r){
+    var el=document.createElement('div'); el.className='rev';
+    el.innerHTML='<div class="stars"></div><p></p><div class="who"><span class="av"></span><div><b></b><small></small></div></div>';
+    el.querySelector('.stars').textContent='★★★★★'.slice(0,r.rating);
+    el.querySelector('p').textContent='“'+r.text+'”';
+    el.querySelector('.av').textContent=(r.name||'?').trim().charAt(0).toUpperCase();
+    el.querySelector('b').textContent=r.name;
+    el.querySelector('small').textContent=guestLabel();
+    return el;
+  }
+  if(grid){ load().slice().reverse().forEach(function(r){ grid.insertBefore(makeCard(r), grid.firstChild); }); }
+  var form=document.getElementById('reviewForm'), rvSuccess=document.getElementById('rvSuccess');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name=document.getElementById('rvName'), text=document.getElementById('rvText'), ok=true;
+    [name,text].forEach(function(f){ if(!f.value.trim()){ ok=false; f.style.borderColor='#c0392b'; } else { f.style.borderColor=''; } });
+    if(!ok) return;
+    var r={name:name.value.trim(), text:text.value.trim(), rating:rating};
+    var arr=load(); arr.unshift(r);
+    try{ localStorage.setItem(RKEY, JSON.stringify(arr)); }catch(e2){}
+    if(grid) grid.insertBefore(makeCard(r), grid.firstChild);
+    form.style.display='none'; rvSuccess.classList.add('show');
+    form.reset(); rating=5; paint(rating);
+  });
+})();
+</script>
+</body>
+</html>
