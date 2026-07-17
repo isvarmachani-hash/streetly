@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  /* Portability shim: if served at "/panda-sugarcane" (no trailing slash,
+     e.g. `serve`'s clean-URLs), inject a <base> so relative asset paths resolve
+     against this folder instead of the site root. No-op for file:// or a real
+     trailing slash. */
+  (function () {
+    var p = location.pathname;
+    if (!/\/$/.test(p) && !/\.[a-z0-9]+$/i.test(p)) {
+      document.write('<base href="' + p + '/">');
+    }
+  })();
+</script>
+<title>Panda Sugarcane Juice · 熊猫喜蔗 — Freshly Pressed, Naturally Sweet</title>
+<meta name="description" content="A family-run sugarcane juice stand in Shanghai's night markets. We grow our own cane and press every cup fresh — no added sugar, no shortcuts.">
+<meta name="theme-color" content="#060a08">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ============ RESET & BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{overflow-x:hidden;}
+img{max-width:100%;display:block;}
+button{font:inherit;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
+
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --bg-deep:#060a08;
+  --bg-base:#0a1310;
+  --bg-elevated:#101d17;
+  --surface:rgba(255,255,255,0.045);
+  --surface-strong:rgba(255,255,255,0.09);
+  --border:rgba(255,255,255,0.10);
+  --border-strong:rgba(255,255,255,0.18);
+  --fg:#f4f8f4;
+  --fg-muted:#aebcb4;
+  --fg-faint:#7c8b83;
+  --accent:#5fe083;
+  --accent-2:#2fae5c;
+  --accent-glow:rgba(95,224,131,0.45);
+  --gold:#f2b84f;
+  --gold-glow:rgba(242,184,79,0.4);
+  --danger:#ff6b6b;
+  --radius-sm:12px;
+  --radius-md:20px;
+  --radius-lg:32px;
+  --radius-full:999px;
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --ease-in-out:cubic-bezier(0.65,0,0.35,1);
+  --dur-fast:200ms;
+  --dur-med:450ms;
+  --dur-slow:900ms;
+  --nav-h:76px;
+  --space-1:8px;
+  --space-2:16px;
+  --space-3:24px;
+  --space-4:32px;
+  --space-5:48px;
+  --space-6:64px;
+  --space-7:96px;
+  --space-8:128px;
+  --font-display:'Fraunces','Noto Serif SC',serif;
+  --font-body:'Manrope','Noto Sans SC',sans-serif;
+  --font-zh:'Noto Serif SC',serif;
+  --shadow-soft:0 20px 60px -20px rgba(0,0,0,0.6);
+  --shadow-lift:0 30px 80px -25px rgba(0,0,0,0.7);
+}
+
+body{
+  background:var(--bg-deep);
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  min-height:100vh;
+}
+
+.zh{font-family:var(--font-zh);}
+
+/* Ambient noise/gradient wash behind everything */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(900px 600px at 12% -5%, rgba(95,224,131,0.08), transparent 60%),
+    radial-gradient(700px 500px at 90% 10%, rgba(242,184,79,0.06), transparent 60%),
+    radial-gradient(1000px 700px at 50% 100%, rgba(95,224,131,0.05), transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+main,header,footer{position:relative;z-index:1;}
+
+.container{
+  width:100%;
+  max-width:1240px;
+  margin-inline:auto;
+  padding-inline:var(--space-3);
+}
+@media (min-width:768px){ .container{padding-inline:var(--space-5);} }
+
+section{padding-block:var(--space-7);position:relative;}
+@media (max-width:768px){ section{padding-block:var(--space-6);} }
+
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--accent);
+  margin-bottom:var(--space-2);
+}
+.eyebrow::before{
+  content:'';
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 12px 2px var(--accent-glow);
+}
+
+h1,h2,h3{
+  font-family:var(--font-display);
+  font-weight:600;
+  line-height:1.08;
+  letter-spacing:-0.01em;
+  color:var(--fg);
+}
+h2{font-size:clamp(2rem,4.2vw,3rem);margin-bottom:var(--space-2);}
+h3{font-size:1.3rem;}
+p{color:var(--fg-muted);}
+.section-head{max-width:640px;margin-bottom:var(--space-5);}
+.section-head.center{margin-inline:auto;text-align:center;}
+
+.lede{font-size:clamp(1.05rem,1.3vw,1.2rem);color:var(--fg-muted);}
+
+/* ============ SKIP LINK ============ */
+.skip-link{
+  position:absolute;left:-999px;top:0;
+  background:var(--accent);color:#06120a;
+  padding:10px 18px;border-radius:var(--radius-sm);
+  font-weight:700;z-index:9999;
+}
+.skip-link:focus{left:16px;top:16px;}
+
+/* ============ BUTTONS ============ */
+.btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 30px;
+  border-radius:var(--radius-full);
+  font-weight:700;
+  font-size:0.95rem;
+  border:1px solid transparent;
+  cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background var(--dur-med) var(--ease-out), color var(--dur-fast);
+  white-space:nowrap;
+}
+.btn:active{transform:scale(0.97);}
+.btn-primary{
+  color:#06120a;
+  background:linear-gradient(100deg,var(--accent),#8ef0a6,var(--accent));
+  background-size:220% 100%;
+  background-position:0% 0%;
+  box-shadow:0 0 0 0 var(--accent-glow), var(--shadow-soft);
+}
+.btn-primary:hover{
+  background-position:100% 0%;
+  box-shadow:0 8px 30px -6px var(--accent-glow);
+  transform:translateY(-2px);
+}
+.btn-ghost{
+  color:var(--fg);
+  background:var(--surface);
+  border-color:var(--border-strong);
+  backdrop-filter:blur(12px);
+}
+.btn-ghost:hover{
+  background:var(--surface-strong);
+  border-color:var(--accent);
+  transform:translateY(-2px);
+}
+.btn-sm{padding:10px 20px;font-size:0.85rem;}
+
+/* ============ SCROLL PROGRESS ============ */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--accent-2),var(--accent),var(--gold));
+  z-index:1000;
+  box-shadow:0 0 12px var(--accent-glow);
+  transition:width 80ms linear;
+}
+
+/* ============ PRELOADER ============ */
+.preloader{
+  position:fixed;inset:0;z-index:2000;
+  background:var(--bg-deep);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;
+  transition:opacity 700ms var(--ease-out), visibility 700ms;
+}
+.preloader.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+.preloader-mark{
+  width:64px;height:64px;border-radius:50%;
+  border:2px solid var(--border);
+  border-top-color:var(--accent);
+  animation:spin 900ms linear infinite;
+}
+.preloader-text{font-family:var(--font-display);font-size:1.1rem;color:var(--fg-muted);letter-spacing:0.06em;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ============ CURSOR GLOW (desktop) ============ */
+.cursor-glow{
+  position:fixed;top:0;left:0;width:420px;height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(95,224,131,0.10), transparent 70%);
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:5;
+  will-change:transform;
+  transition:opacity 300ms;
+}
+
+/* ============ FLOATING NAV ============ */
+.nav-wrap{
+  position:fixed;top:18px;left:50%;
+  transform:translateX(-50%);
+  z-index:900;
+  width:calc(100% - 32px);
+  max-width:920px;
+  display:flex;justify-content:center;
+}
+.nav-pill{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:var(--space-3);
+  width:100%;
+  padding:10px 10px 10px 20px;
+  border-radius:var(--radius-full);
+  background:rgba(10,19,16,0.55);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px) saturate(140%);
+  -webkit-backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:0 10px 40px -12px rgba(0,0,0,0.55);
+  transition:background var(--dur-med), border-color var(--dur-med), box-shadow var(--dur-med);
+}
+.nav-wrap.scrolled .nav-pill{
+  background:rgba(8,15,12,0.78);
+  border-color:var(--border-strong);
+}
+.nav-brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font-display);font-weight:700;font-size:1rem;
+  color:var(--fg);
+  flex-shrink:0;
+}
+.nav-brand .panda-dot{
+  width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff, #dfe6e1 40%, #1a2620 41%, #0b120e);
+  border:1px solid var(--border-strong);
+  flex-shrink:0;
+}
+.nav-links{
+  display:flex;align-items:center;gap:2px;
+  position:relative;
+}
+.nav-links a{
+  position:relative;
+  padding:10px 16px;
+  font-size:0.88rem;
+  font-weight:600;
+  color:var(--fg-muted);
+  border-radius:var(--radius-full);
+  transition:color var(--dur-fast) var(--ease-out);
+  white-space:nowrap;
+}
+.nav-links a:hover{color:var(--fg);}
+.nav-links a.active{color:#06120a;}
+.nav-underline{
+  position:absolute;top:0;left:0;height:100%;
+  background:var(--accent);
+  border-radius:var(--radius-full);
+  transition:transform var(--dur-med) var(--ease-out), width var(--dur-med) var(--ease-out);
+  z-index:-1;
+  box-shadow:0 0 20px -2px var(--accent-glow);
+}
+.nav-cta{flex-shrink:0;}
+
+/* Language toggle */
+.lang-toggle{
+  position:relative;
+  display:inline-flex;align-items:center;gap:2px;
+  padding:4px;
+  border-radius:var(--radius-full);
+  background:var(--surface);
+  border:1px solid var(--border);
+  cursor:pointer;
+  flex-shrink:0;
+  transition:border-color var(--dur-fast);
+}
+.lang-toggle:hover{border-color:var(--border-strong);}
+.lang-toggle .lang-opt{
+  position:relative;z-index:1;
+  min-width:34px;text-align:center;
+  padding:6px 10px;
+  font-size:0.78rem;font-weight:700;line-height:1;
+  color:var(--fg-muted);
+  border-radius:var(--radius-full);
+  transition:color var(--dur-med) var(--ease-out);
+}
+.lang-toggle .lang-opt.active{color:#06120a;}
+.lang-slider{
+  position:absolute;top:4px;left:0;height:calc(100% - 8px);
+  border-radius:var(--radius-full);
+  background:var(--accent);
+  box-shadow:0 0 16px -2px var(--accent-glow);
+  transition:transform var(--dur-med) var(--ease-out), width var(--dur-med) var(--ease-out);
+  z-index:0;
+}
+.nav-hamburger{
+  display:none;
+  width:40px;height:40px;border-radius:50%;
+  align-items:center;justify-content:center;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--fg);cursor:pointer;
+  flex-shrink:0;
+}
+@media (max-width:800px){
+  .nav-links{display:none;}
+  .nav-cta{display:none;}
+  .nav-hamburger{display:flex;}
+  .nav-pill{gap:var(--space-2);}
+  .lang-toggle{margin-left:auto;}
+}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:950;
+  background:rgba(6,10,8,0.92);
+  backdrop-filter:blur(16px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  opacity:0;visibility:hidden;
+  transition:opacity var(--dur-med) var(--ease-out), visibility var(--dur-med);
+}
+.mobile-menu.open{opacity:1;visibility:visible;}
+.mobile-menu a{
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  padding:14px 0;
+  color:var(--fg-muted);
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out), color var(--dur-fast);
+}
+.mobile-menu.open a{opacity:1;transform:translateY(0);}
+.mobile-menu a:hover{color:var(--accent);}
+.mobile-menu-close{
+  position:absolute;top:26px;right:26px;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  height:100vh;
+  min-height:640px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  padding-block:0;
+}
+.hero-media{
+  position:absolute;inset:0;z-index:0;
+  overflow:hidden;
+}
+.hero-media img{
+  width:100%;height:100%;object-fit:cover;object-position:center 65%;
+  transform:scale(1.05);
+  animation:kenburns 26s var(--ease-in-out) infinite alternate;
+  filter:saturate(1.05) contrast(1.03);
+}
+@keyframes kenburns{
+  0%{transform:scale(1.05) translate(0,0);}
+  100%{transform:scale(1.18) translate(-1.5%,-2%);}
+}
+.hero-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(180deg, rgba(4,8,6,0.55) 0%, rgba(5,9,7,0.35) 35%, rgba(4,9,7,0.78) 78%, rgba(3,7,5,0.96) 100%),
+    linear-gradient(90deg, rgba(3,7,5,0.55) 0%, rgba(3,7,5,0.05) 45%, rgba(3,7,5,0.35) 100%);
+  transition:opacity 200ms linear;
+}
+.hero-particles{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none;}
+.particle{
+  position:absolute;bottom:-10%;
+  width:4px;height:4px;border-radius:50%;
+  background:var(--accent);
+  opacity:0;
+  box-shadow:0 0 8px 2px var(--accent-glow);
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) translateX(0);opacity:0;}
+  10%{opacity:0.7;}
+  85%{opacity:0.5;}
+  100%{transform:translateY(-115vh) translateX(var(--drift,20px));opacity:0;}
+}
+
+.hero-content{
+  position:relative;z-index:3;
+  width:100%;
+}
+.hero-inner{
+  max-width:760px;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 16px;border-radius:var(--radius-full);
+  background:rgba(255,255,255,0.07);
+  border:1px solid var(--border-strong);
+  backdrop-filter:blur(10px);
+  font-size:0.8rem;font-weight:700;letter-spacing:0.06em;
+  color:var(--fg);
+  margin-bottom:var(--space-3);
+}
+.hero-tag i{color:var(--accent);}
+.hero h1{
+  font-size:clamp(2.6rem,7vw,5.2rem);
+  color:#fff;
+  text-shadow:0 6px 30px rgba(0,0,0,0.4);
+}
+.hero .zh-title{
+  display:block;
+  font-family:var(--font-zh);
+  font-size:clamp(1.4rem,3vw,2rem);
+  color:var(--accent);
+  margin-top:6px;
+  font-weight:600;
+  letter-spacing:0.03em;
+}
+.hero-tagline{
+  margin-top:var(--space-3);
+  font-size:clamp(1.1rem,1.8vw,1.4rem);
+  color:#e7efe9;
+  font-family:var(--font-display);
+  font-weight:500;
+}
+.hero-tagline span{
+  display:block;
+  opacity:0;
+  transform:translateY(16px);
+  animation:lineIn var(--dur-slow) var(--ease-out) forwards;
+}
+.hero-tagline span:nth-child(1){animation-delay:0.5s;}
+.hero-tagline span:nth-child(2){animation-delay:0.75s;}
+.hero-tagline span:nth-child(3){animation-delay:1s;}
+@keyframes lineIn{to{opacity:1;transform:translateY(0);}}
+
+.hero-ctas{
+  display:flex;gap:16px;flex-wrap:wrap;
+  margin-top:var(--space-5);
+}
+
+.hero-chips{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  display:none;
+}
+@media (min-width:1000px){ .hero-chips{display:block;} }
+.hero-chip{
+  position:absolute;
+  display:flex;align-items:center;gap:10px;
+  padding:14px 18px;
+  border-radius:var(--radius-md);
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--border-strong);
+  backdrop-filter:blur(16px) saturate(140%);
+  box-shadow:var(--shadow-soft);
+  font-size:0.85rem;font-weight:700;color:var(--fg);
+  animation:chipFloat 7s ease-in-out infinite;
+}
+.hero-chip i{color:var(--accent);font-size:1rem;}
+.hero-chip.gold i{color:var(--gold);}
+.chip-1{top:16%;right:8%;animation-delay:0s;}
+.chip-2{top:38%;right:2%;animation-delay:1.2s;}
+.chip-3{bottom:20%;right:11%;animation-delay:2.4s;}
+@keyframes chipFloat{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-14px);}
+}
+
+.scroll-cue{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:var(--fg-muted);
+  font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;
+  opacity:0.85;
+}
+.scroll-cue .mouse{
+  width:24px;height:38px;border-radius:14px;
+  border:2px solid var(--border-strong);
+  display:flex;justify-content:center;padding-top:6px;
+}
+.scroll-cue .dot{
+  width:4px;height:8px;border-radius:2px;background:var(--accent);
+  animation:scrollDot 1.8s ease-in-out infinite;
+}
+@keyframes scrollDot{
+  0%{transform:translateY(0);opacity:1;}
+  70%{opacity:0;}
+  100%{transform:translateY(10px);opacity:0;}
+}
+
+/* ============ GLASS CARD BASE ============ */
+.glass{
+  background:var(--surface);
+  border:1px solid var(--border);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border-radius:var(--radius-lg);
+  transition:transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out), border-color var(--dur-med);
+}
+.glass:hover{
+  transform:translateY(-6px);
+  border-color:var(--border-strong);
+  box-shadow:var(--shadow-lift);
+}
+
+/* ============ REVEAL ANIMATION ============ */
+.reveal{
+  opacity:0;
+  transform:translateY(36px);
+  transition:opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
+  will-change:transform,opacity;
+}
+.reveal.is-visible{opacity:1;transform:translateY(0);}
+.reveal-scale{transform:scale(0.92);}
+.reveal-scale.is-visible{transform:scale(1);}
+.stagger > *{transition-delay:calc(var(--i,0) * 90ms);}
+
+/* ============ ABOUT ============ */
+.about-grid{
+  display:grid;grid-template-columns:1fr;gap:var(--space-6);align-items:center;
+}
+@media(min-width:900px){ .about-grid{grid-template-columns:1fr 1fr;} }
+.about-media{
+  position:relative;
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  aspect-ratio:4/3;
+  box-shadow:var(--shadow-lift);
+  border:1px solid var(--border);
+}
+.about-media img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 900ms var(--ease-out);
+}
+.about-media:hover img{transform:scale(1.06);}
+.about-media::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%, rgba(4,8,6,0.55));
+}
+.about-badge{
+  position:absolute;bottom:18px;left:18px;z-index:2;
+  padding:10px 16px;border-radius:var(--radius-full);
+  background:rgba(6,10,8,0.6);border:1px solid var(--border-strong);
+  backdrop-filter:blur(10px);
+  font-size:0.78rem;font-weight:700;
+  display:flex;align-items:center;gap:8px;
+}
+.about-badge i{color:var(--accent);}
+.about-text p + p{margin-top:14px;}
+.stats-row{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-3);
+  margin-top:var(--space-5);
+}
+@media(min-width:520px){ .stats-row{grid-template-columns:repeat(4,1fr);} }
+.stat{
+  padding:var(--space-3) var(--space-2);
+  border-radius:var(--radius-md);
+  background:var(--surface);
+  border:1px solid var(--border);
+  text-align:center;
+}
+.stat .num{
+  font-family:var(--font-display);
+  font-size:clamp(1.7rem,3vw,2.3rem);
+  font-weight:700;color:var(--accent);
+  display:flex;align-items:baseline;justify-content:center;gap:2px;
+}
+.stat .label{font-size:0.78rem;color:var(--fg-muted);margin-top:6px;line-height:1.35;}
+
+/* ============ WHY CHOOSE US ============ */
+.features-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:var(--space-3);
+}
+.feature-card{
+  padding:var(--space-4);
+  position:relative;
+  overflow:hidden;
+}
+.feature-card::before{
+  content:'';position:absolute;top:-40%;right:-40%;width:70%;height:70%;
+  background:radial-gradient(circle, var(--accent-glow), transparent 70%);
+  opacity:0;transition:opacity var(--dur-med) var(--ease-out);
+  pointer-events:none;
+}
+.feature-card:hover::before{opacity:0.5;}
+.feature-icon{
+  width:56px;height:56px;border-radius:16px;
+  background:linear-gradient(145deg, rgba(95,224,131,0.18), rgba(95,224,131,0.04));
+  border:1px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;color:var(--accent);
+  margin-bottom:var(--space-3);
+  transition:transform var(--dur-med) var(--ease-out);
+}
+.feature-card:hover .feature-icon{transform:rotate(-6deg) scale(1.08);}
+.feature-card h3{margin-bottom:8px;font-size:1.15rem;}
+.feature-card p{font-size:0.92rem;}
+
+/* ============ MENU ============ */
+.menu-grid{
+  display:grid;grid-template-columns:1fr;gap:var(--space-4);
+  max-width:760px;margin-inline:auto;
+}
+@media(min-width:640px){ .menu-grid{grid-template-columns:1fr 1fr;} }
+.menu-card{
+  position:relative;
+  padding:var(--space-5) var(--space-4);
+  text-align:center;
+  overflow:visible;
+}
+.menu-card.popular{
+  border-color:var(--gold-glow);
+  background:linear-gradient(165deg, rgba(242,184,79,0.10), rgba(255,255,255,0.03));
+}
+.badge-popular{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(100deg,var(--gold),#ffd98a);
+  color:#241703;font-weight:800;font-size:0.75rem;letter-spacing:0.04em;
+  padding:8px 18px;border-radius:var(--radius-full);
+  box-shadow:0 8px 24px -6px var(--gold-glow);
+  white-space:nowrap;
+  animation:badgePulse 3s ease-in-out infinite;
+}
+@keyframes badgePulse{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.05);}}
+.menu-card .cup-icon{
+  width:64px;height:64px;border-radius:50%;margin-inline:auto;margin-bottom:var(--space-3);
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+  background:rgba(95,224,131,0.12);border:1px solid var(--border-strong);color:var(--accent);
+}
+.menu-card.popular .cup-icon{background:rgba(242,184,79,0.14);color:var(--gold);}
+.menu-card h3{font-size:1.3rem;margin-bottom:4px;}
+.menu-card .price{
+  font-family:var(--font-display);font-weight:700;
+  font-size:2.6rem;color:var(--fg);margin:10px 0;
+}
+.menu-card .price span{font-size:1.1rem;color:var(--fg-muted);font-weight:500;}
+.menu-card p{font-size:0.9rem;}
+.menu-note{
+  text-align:center;color:var(--fg-faint);font-size:0.85rem;margin-top:var(--space-4);
+}
+
+/* ============ OUR STORY ============ */
+.story-wrap{
+  display:grid;grid-template-columns:1fr;gap:var(--space-6);
+}
+@media(min-width:900px){ .story-wrap{grid-template-columns:0.9fr 1.1fr;align-items:center;} }
+.story-media{
+  border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/3;
+  border:1px solid var(--border);box-shadow:var(--shadow-lift);
+}
+.story-media img{width:100%;height:100%;object-fit:cover;}
+.timeline{position:relative;padding-left:32px;}
+.timeline::before{
+  content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--accent),transparent);
+}
+.timeline-item{position:relative;padding-bottom:var(--space-4);}
+.timeline-item:last-child{padding-bottom:0;}
+.timeline-item::before{
+  content:'';position:absolute;left:-32px;top:4px;width:12px;height:12px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px rgba(95,224,131,0.15);
+}
+.timeline-item h3{font-size:1.05rem;margin-bottom:6px;color:var(--fg);}
+.timeline-item p{font-size:0.92rem;}
+
+/* ============ REVIEWS ============ */
+.reviews-marquee{
+  overflow:hidden;
+  margin-top:var(--space-5);
+  mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,black 8%,black 92%,transparent);
+}
+.reviews-track{
+  display:flex;gap:var(--space-3);width:max-content;
+  animation:marquee 34s linear infinite;
+}
+.reviews-marquee:hover .reviews-track{animation-play-state:paused;}
+@keyframes marquee{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+.review-card{
+  width:300px;flex-shrink:0;
+  padding:var(--space-4);
+}
+.stars{color:var(--gold);letter-spacing:2px;margin-bottom:12px;font-size:0.95rem;}
+.review-card p{color:var(--fg);font-size:0.98rem;font-style:italic;}
+.review-name{margin-top:14px;font-size:0.82rem;color:var(--fg-faint);font-weight:700;}
+.review-cta{text-align:center;margin-top:var(--space-5);}
+.review-cta p{font-family:var(--font-display);font-size:1.2rem;color:var(--fg);margin-bottom:var(--space-3);}
+
+/* ============ GALLERY ============ */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:var(--space-2);
+}
+@media(min-width:700px){
+  .gallery-grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;}
+  .g-item.wide{grid-column:span 2;grid-row:span 2;}
+  .g-item.tall{grid-row:span 2;}
+}
+.g-item{
+  position:relative;border-radius:var(--radius-md);overflow:hidden;
+  cursor:pointer;border:1px solid var(--border);
+  aspect-ratio:4/3;
+}
+@media(min-width:700px){ .g-item{aspect-ratio:auto;} }
+.g-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 700ms var(--ease-out), filter 700ms;
+}
+.g-item:hover img{transform:scale(1.1);filter:brightness(1.05);}
+.g-item .g-cap{
+  position:absolute;inset:auto 0 0 0;padding:16px;
+  background:linear-gradient(180deg,transparent,rgba(4,8,6,0.85));
+  color:#fff;font-size:0.85rem;font-weight:700;
+  transform:translateY(8px);opacity:0;
+  transition:transform var(--dur-med) var(--ease-out), opacity var(--dur-med);
+}
+.g-item:hover .g-cap{transform:translateY(0);opacity:1;}
+.g-item .g-zoom{
+  position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;
+  background:rgba(6,10,8,0.55);border:1px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.85rem;
+  opacity:0;transition:opacity var(--dur-med);
+}
+.g-item:hover .g-zoom{opacity:1;}
+.g-item.placeholder{
+  background:var(--surface);
+  border:1px dashed var(--border-strong);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;text-align:center;padding:16px;cursor:default;
+}
+.g-item.placeholder i{font-size:1.6rem;color:var(--fg-faint);}
+.g-item.placeholder span{font-size:0.82rem;color:var(--fg-faint);font-weight:600;}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:1500;
+  background:rgba(3,6,5,0.94);
+  backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;
+  transition:opacity var(--dur-med) var(--ease-out), visibility var(--dur-med);
+}
+.lightbox.open{opacity:1;visibility:visible;}
+.lightbox-inner{
+  max-width:min(92vw,1000px);max-height:82vh;position:relative;
+  display:flex;flex-direction:column;gap:14px;align-items:center;
+}
+.lightbox img{
+  max-width:100%;max-height:68vh;border-radius:var(--radius-md);
+  box-shadow:var(--shadow-lift);
+  transform:scale(0.96);
+  transition:transform var(--dur-med) var(--ease-out);
+}
+.lightbox.open img{transform:scale(1);}
+.lightbox-cap{color:var(--fg-muted);font-size:0.9rem;text-align:center;}
+.lightbox-btn{
+  position:absolute;top:-56px;right:0;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--surface);border:1px solid var(--border-strong);
+  color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.lightbox-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(255,255,255,0.06);border:1px solid var(--border-strong);
+  color:var(--fg);display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background var(--dur-fast);
+}
+.lightbox-nav:hover{background:rgba(255,255,255,0.14);}
+.lightbox-nav.prev{left:-10px;}
+.lightbox-nav.next{right:-10px;}
+@media(max-width:700px){
+  .lightbox-nav{width:38px;height:38px;}
+  .lightbox-nav.prev{left:4px;}
+  .lightbox-nav.next{right:4px;}
+}
+
+/* ============ VISIT US ============ */
+.visit-grid{
+  display:grid;grid-template-columns:1fr;gap:var(--space-3);
+}
+@media(min-width:800px){ .visit-grid{grid-template-columns:1fr 1fr;} }
+.visit-card{padding:var(--space-4);}
+.hours-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid var(--border);
+}
+.hours-row:last-of-type{border-bottom:none;}
+.status-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border-radius:var(--radius-full);
+  background:rgba(95,224,131,0.12);border:1px solid rgba(95,224,131,0.35);
+  font-size:0.82rem;font-weight:700;color:var(--accent);
+  margin-top:var(--space-2);
+}
+.status-pill.closed{
+  background:rgba(255,107,107,0.1);border-color:rgba(255,107,107,0.3);color:var(--danger);
+}
+.status-pill .blip{width:7px;height:7px;border-radius:50%;background:currentColor;animation:blip 1.8s ease-in-out infinite;}
+@keyframes blip{0%,100%{opacity:1;}50%{opacity:0.25;}}
+.map-frame{
+  border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border);
+  margin-top:var(--space-3);aspect-ratio:16/9;position:relative;
+  background:linear-gradient(140deg,#0e1a14,#0a120e);
+  display:flex;align-items:center;justify-content:center;
+}
+.map-frame i{font-size:2rem;color:var(--accent);opacity:0.7;}
+.contact-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:var(--space-3);margin-top:var(--space-5);
+}
+.contact-card{
+  display:block;
+  padding:var(--space-4) var(--space-3);text-align:center;
+}
+a.contact-card{cursor:pointer;}
+.map-frame{cursor:pointer;}
+.map-frame .map-hint{
+  position:absolute;bottom:10px;left:50%;transform:translateX(-50%);
+  font-size:0.72rem;font-weight:700;letter-spacing:0.04em;
+  color:var(--fg-muted);white-space:nowrap;
+}
+.map-frame:hover i{opacity:1;transform:scale(1.08);transition:transform var(--dur-med) var(--ease-out), opacity var(--dur-med);}
+.contact-card i{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(95,224,131,0.12);border:1px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;color:var(--accent);margin-inline:auto;margin-bottom:12px;
+}
+.contact-card h3{font-size:1rem;margin-bottom:4px;}
+.contact-card p{font-size:0.85rem;}
+
+.final-cta{
+  margin-top:var(--space-6);
+  padding:var(--space-6) var(--space-4);
+  border-radius:var(--radius-lg);
+  text-align:center;
+  background:
+    radial-gradient(600px 300px at 50% 0%, rgba(95,224,131,0.14), transparent 70%),
+    linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.final-cta h2{font-size:clamp(1.6rem,3.4vw,2.4rem);margin-bottom:var(--space-3);}
+.final-cta .btn{margin-top:8px;}
+
+/* ============ FOOTER ============ */
+footer{
+  border-top:1px solid var(--border);
+  padding-block:var(--space-5);
+}
+.footer-inner{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+}
+.footer-brand{
+  font-family:var(--font-display);font-weight:700;font-size:1.2rem;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;
+}
+@media (max-width:480px){
+  .footer-brand{flex-direction:column;gap:4px;}
+}
+.footer-tag{color:var(--accent);font-size:0.85rem;font-weight:700;letter-spacing:0.04em;}
+.footer-note{color:var(--fg-faint);font-size:0.8rem;max-width:420px;}
+.footer-links{display:flex;gap:18px;margin-top:8px;}
+.footer-links a{color:var(--fg-faint);font-size:1.1rem;transition:color var(--dur-fast);}
+.footer-links a:hover{color:var(--accent);}
+.footer-copy{color:var(--fg-faint);font-size:0.75rem;margin-top:10px;}
+
+/* ============ SISTER SITES ============ */
+.neighbours{padding-bottom:var(--space-6);}
+.neighbours-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:var(--space-3);
+}
+.neighbour-card{
+  display:block;position:relative;overflow:hidden;
+  padding:var(--space-4);
+}
+.neighbour-card::before{
+  content:'';position:absolute;top:-40%;right:-40%;width:70%;height:70%;
+  background:radial-gradient(circle, var(--accent-glow), transparent 70%);
+  opacity:0;transition:opacity var(--dur-med) var(--ease-out);pointer-events:none;
+}
+.neighbour-card:hover::before{opacity:0.4;}
+.neighbour-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(145deg, rgba(95,224,131,0.18), rgba(95,224,131,0.04));
+  border:1px solid var(--border-strong);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;color:var(--accent);
+  margin-bottom:var(--space-3);
+  transition:transform var(--dur-med) var(--ease-out);
+}
+.neighbour-card:hover .neighbour-icon{transform:rotate(-6deg) scale(1.08);}
+.neighbour-card h3{font-size:1.15rem;margin-bottom:6px;}
+.neighbour-card p{font-size:0.9rem;margin-bottom:var(--space-3);}
+.neighbour-arrow{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--accent);font-weight:700;font-size:0.88rem;
+  transition:gap var(--dur-fast) var(--ease-out);
+}
+.neighbour-card:hover .neighbour-arrow{gap:13px;}
+.neighbour-card .soon{
+  display:inline-block;margin-top:2px;
+  font-size:0.72rem;font-weight:700;letter-spacing:0.04em;
+  color:var(--fg-faint);
+}
+
+/* ============ BACK TO TOP ============ */
+.to-top{
+  position:fixed;bottom:26px;right:26px;z-index:800;
+  width:50px;height:50px;border-radius:50%;
+  background:var(--surface-strong);border:1px solid var(--border-strong);
+  backdrop-filter:blur(14px);
+  color:var(--fg);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  opacity:0;transform:translateY(16px);pointer-events:none;
+  transition:opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out), background var(--dur-fast);
+}
+.to-top.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+.to-top:hover{background:var(--accent);color:#06120a;}
+
+/* ============ MISC ============ */
+.divider{
+  height:1px;width:100%;
+  background:linear-gradient(90deg,transparent,var(--border-strong),transparent);
+  margin-block:0;
+}
+.no-scroll{overflow:hidden;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}
+  .hero-media img{animation:none;}
+  html{scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-mark"></div>
+  <div class="preloader-text">熊猫喜蔗</div>
+</div>
+
+<!-- ============ NAV ============ -->
+<div class="nav-wrap" id="navWrap">
+  <nav class="nav-pill" aria-label="Primary">
+    <a href="#hero" class="nav-brand" aria-label="Panda Sugarcane Juice — home">
+      <span class="panda-dot" aria-hidden="true"></span>
+      <span data-en="Panda Sugarcane" data-zh="熊猫喜蔗">Panda Sugarcane</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <span class="nav-underline" id="navUnderline" aria-hidden="true"></span>
+      <a href="../index.html" style="color:var(--gold);font-weight:600" aria-label="Back to Streetly"><i class="fa-solid fa-arrow-left"></i> Streetly</a>
+      <a href="#about" data-nav data-en="About" data-zh="关于我们">About</a>
+      <a href="#why" data-nav data-en="Why Us" data-zh="为何选择">Why Us</a>
+      <a href="#menu" data-nav data-en="Menu" data-zh="菜单">Menu</a>
+      <a href="#story" data-nav data-en="Story" data-zh="我们的故事">Story</a>
+      <a href="#reviews" data-nav data-en="Reviews" data-zh="顾客评价">Reviews</a>
+      <a href="#gallery" data-nav data-en="Gallery" data-zh="相册">Gallery</a>
+      <a href="#visit" data-nav data-en="Visit" data-zh="到店">Visit</a>
+    </div>
+    <button class="lang-toggle" id="langToggle" aria-label="Switch language / 切换语言">
+      <span class="lang-slider" id="langSlider" aria-hidden="true"></span>
+      <span class="lang-opt" data-lang="en">EN</span>
+      <span class="lang-opt" data-lang="zh">中文</span>
+    </button>
+    <a href="#visit" class="btn btn-primary btn-sm nav-cta" data-en="Visit Today" data-zh="立即到店">Visit Today</a>
+    <button class="nav-hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+  </nav>
+</div>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+  </button>
+  <a href="../index.html" style="color:var(--gold)"><i class="fa-solid fa-arrow-left"></i> Streetly</a>
+  <a href="#about" data-nav-mobile data-en="About" data-zh="关于我们">About</a>
+  <a href="#why" data-nav-mobile data-en="Why Us" data-zh="为何选择">Why Us</a>
+  <a href="#menu" data-nav-mobile data-en="Menu" data-zh="菜单">Menu</a>
+  <a href="#story" data-nav-mobile data-en="Story" data-zh="我们的故事">Story</a>
+  <a href="#reviews" data-nav-mobile data-en="Reviews" data-zh="顾客评价">Reviews</a>
+  <a href="#gallery" data-nav-mobile data-en="Gallery" data-zh="相册">Gallery</a>
+  <a href="#visit" data-nav-mobile data-en="Visit" data-zh="到店">Visit</a>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-media" id="heroMedia">
+      <img src="assets/images/hero-storefront.jpeg" alt="Panda Sugarcane Juice stall lit up at night in a Shanghai night market, with fresh sugarcane stalks on display and staff pressing juice" width="1600" height="1200" fetchpriority="high">
+    </div>
+    <div class="hero-scrim" id="heroScrim"></div>
+    <div class="hero-particles" id="heroParticles" aria-hidden="true"></div>
+
+    <div class="hero-chips" aria-hidden="true">
+      <div class="hero-chip chip-1"><i class="fa-solid fa-seedling"></i> <span data-en="Grown By Us" data-zh="自种甘蔗">Grown By Us</span></div>
+      <div class="hero-chip chip-2 gold"><i class="fa-solid fa-droplet"></i> <span data-en="0g Added Sugar" data-zh="0 添加糖">0g Added Sugar</span></div>
+      <div class="hero-chip chip-3"><i class="fa-solid fa-calendar-check"></i> <span data-en="3 Years Fresh" data-zh="三年鲜榨">3 Years Fresh</span></div>
+    </div>
+
+    <div class="hero-content container">
+      <div class="hero-inner">
+        <span class="hero-tag reveal is-visible"><i class="fa-solid fa-location-dot"></i> <span data-en="Shanghai Night Market Stand" data-zh="上海夜市摊位">Shanghai Night Market Stand</span></span>
+        <h1><span class="brand-main" data-en="Panda Sugarcane Juice" data-zh="熊猫喜蔗">Panda Sugarcane Juice</span><span class="zh-title" data-en="熊猫喜蔗" data-zh="Panda Sugarcane Juice">熊猫喜蔗</span></h1>
+        <p class="hero-tagline">
+          <span data-en="Freshly Pressed." data-zh="现榨现做。">Freshly Pressed.</span>
+          <span data-en="Naturally Sweet." data-zh="自然清甜。">Naturally Sweet.</span>
+          <span data-en="Straight From Our Farm." data-zh="源自自家甘蔗田。">Straight From Our Farm.</span>
+        </p>
+        <div class="hero-ctas">
+          <a href="#visit" class="btn btn-primary" data-en="Visit Today" data-zh="立即到店">Visit Today</a>
+          <a href="#story" class="btn btn-ghost" data-en="Explore Our Story" data-zh="了解我们的故事">Explore Our Story</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span data-en="Scroll" data-zh="向下滑动">Scroll</span>
+      <span class="mouse"><span class="dot"></span></span>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-media reveal reveal-scale">
+          <img src="assets/images/storefront-counter-1.jpeg" alt="Two staff members preparing fresh sugarcane juice at the Panda Sugarcane Juice counter, stalks of sugarcane stacked beside the press" width="1280" height="960" loading="lazy" decoding="async">
+          <div class="about-badge"><i class="fa-solid fa-leaf" aria-hidden="true"></i> <span data-en="Pressed to order, every time" data-zh="每一杯，现点现榨">Pressed to order, every time</span></div>
+        </div>
+        <div class="about-text">
+          <div class="section-head" style="margin-bottom:var(--space-3)">
+            <span class="eyebrow reveal" data-en="About Us" data-zh="关于我们">About Us</span>
+            <h2 class="reveal" data-en="A family stand, doing one thing honestly" data-zh="一家人的小摊，只为把一件事做好">A family stand, doing one thing honestly</h2>
+          </div>
+          <p class="reveal" data-en="For almost three years, Panda Sugarcane Juice has been a quiet fixture of Shanghai's night markets — a small, family-run stand doing one thing and doing it right. While most vendors buy their cane pre-cut from a supplier, we grow our own." data-zh="近三年来，熊猫喜蔗一直是上海夜市里一个安静的存在——一家人经营的小摊，只做一件事，并把它做到极致。大多数摊主从供应商处购买切好的甘蔗，而我们坚持自己种植。">For almost three years, Panda Sugarcane Juice has been a quiet fixture of Shanghai's night markets — a small, family-run stand doing one thing and doing it right. While most vendors buy their cane pre-cut from a supplier, we grow our own.</p>
+          <p class="reveal" data-en="That single decision changes everything. We decide when it's harvested, how it's stored, and exactly how fresh it is by the time it reaches the press. Every cup is pressed to order — no concentrate, no added sugar, no shortcuts. Just cane, water, and a press that's been running every night for years." data-zh="这个决定改变了一切。何时采收、如何存放、送到榨汁机前有多新鲜，全由我们掌控。每一杯都是现点现榨——不用浓缩液，不加糖，绝不走捷径。只有甘蔗、水，以及一台每晚都在运转的榨汁机。">That single decision changes everything. We decide when it's harvested, how it's stored, and exactly how fresh it is by the time it reaches the press. Every cup is pressed to order — no concentrate, no added sugar, no shortcuts. Just cane, water, and a press that's been running every night for years.</p>
+
+          <div class="stats-row">
+            <div class="stat reveal" style="--i:0">
+              <div class="num"><span data-count="3">0</span>+</div>
+              <div class="label" data-en="Years Serving Shanghai" data-zh="年服务上海">Years Serving Shanghai</div>
+            </div>
+            <div class="stat reveal" style="--i:1">
+              <div class="num"><span data-count="100">0</span>%</div>
+              <div class="label" data-en="Home-Grown Sugarcane" data-zh="自种甘蔗">Home-Grown Sugarcane</div>
+            </div>
+            <div class="stat reveal" style="--i:2">
+              <div class="num"><span data-count="0">0</span>g</div>
+              <div class="label" data-en="Added Sugar, Ever" data-zh="从不添加糖">Added Sugar, Ever</div>
+            </div>
+            <div class="stat reveal" style="--i:3">
+              <div class="num"><span data-count="1">0</span></div>
+              <div class="label" data-en="Family Behind It All" data-zh="一家人用心经营">Family Behind It All</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHY CHOOSE US ============ -->
+  <section id="why">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow reveal" data-en="Why Choose Us" data-zh="为何选择我们">Why Choose Us</span>
+        <h2 class="reveal" data-en="Freshness you can actually taste" data-zh="新鲜，喝得出来">Freshness you can actually taste</h2>
+        <p class="lede reveal" data-en="No syrups, no shortcuts — just cane grown, pressed, and served by people who care about it." data-zh="不用糖浆，不走捷径——甘蔗自种、现榨，由真正用心的人递到你手上。">No syrups, no shortcuts — just cane grown, pressed, and served by people who care about it.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card glass reveal" style="--i:0">
+          <div class="feature-icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+          <h3 data-en="We Grow Our Own Sugarcane" data-zh="自家种植甘蔗">We Grow Our Own Sugarcane</h3>
+          <p data-en="Most stands buy their cane. We grow ours, so freshness starts long before it ever reaches the press." data-zh="别家的甘蔗大多靠买，我们自己种——新鲜，从下地那一刻就开始了。">Most stands buy their cane. We grow ours, so freshness starts long before it ever reaches the press.</p>
+        </div>
+        <div class="feature-card glass reveal" style="--i:1">
+          <div class="feature-icon"><i class="fa-solid fa-blender" aria-hidden="true"></i></div>
+          <h3 data-en="Freshly Pressed to Order" data-zh="现点现榨">Freshly Pressed to Order</h3>
+          <p data-en="Nothing sits and waits. Your cup is pressed the moment you order it — cold, sweet, and alive." data-zh="绝不提前备货。你点单的那一刻才现榨——冰凉、清甜、鲜活。">Nothing sits and waits. Your cup is pressed the moment you order it — cold, sweet, and alive.</p>
+        </div>
+        <div class="feature-card glass reveal" style="--i:2">
+          <div class="feature-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></div>
+          <h3 data-en="No Added Sugar" data-zh="不加一勺糖">No Added Sugar</h3>
+          <p data-en="The sweetness is all cane — no syrup, no powder, nothing artificial mixed in." data-zh="甜味全部来自甘蔗本身——没有糖浆、没有糖粉，不掺任何添加。">The sweetness is all cane — no syrup, no powder, nothing artificial mixed in.</p>
+        </div>
+        <div class="feature-card glass reveal" style="--i:3">
+          <div class="feature-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></div>
+          <h3 data-en="Family-Owned, Locally Loved" data-zh="一家经营，街坊都爱">Family-Owned, Locally Loved</h3>
+          <p data-en="Three years in, still run by the same family — one cup, one regular, one night at a time." data-zh="开了三年，依旧是这一家人在忙活——一杯、一位老顾客、一个夜晚地积累。">Three years in, still run by the same family — one cup, one regular, one night at a time.</p>
+        </div>
+        <div class="feature-card glass reveal" style="--i:4">
+          <div class="feature-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+          <h3 data-en="Loved By Our Customers" data-zh="顾客的偏爱">Loved By Our Customers</h3>
+          <p data-en="Word of mouth built this stand. Come see why people keep coming back for more." data-zh="这个小摊是口碑撑起来的。来看看大家为什么一次次回头。">Word of mouth built this stand. Come see why people keep coming back for more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow reveal" data-en="Menu" data-zh="菜单">Menu</span>
+        <h2 class="reveal" data-en="Simple, honest, and priced fairly" data-zh="简单实在，价格公道">Simple, honest, and priced fairly</h2>
+        <p class="lede reveal" data-en="Two sizes. One promise — fresh sugarcane, pressed right in front of you." data-zh="两种杯型，一个承诺——新鲜甘蔗，当面现榨。">Two sizes. One promise — fresh sugarcane, pressed right in front of you.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card glass reveal">
+          <div class="cup-icon"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></div>
+          <h3 data-en="Small Cup" data-zh="小杯">Small Cup</h3>
+          <div class="price">¥20</div>
+          <p data-en="Perfect for a quick, refreshing sip on your way through the market." data-zh="逛夜市路上，来一口清爽解渴刚刚好。">Perfect for a quick, refreshing sip on your way through the market.</p>
+        </div>
+        <div class="menu-card popular glass reveal">
+          <span class="badge-popular" data-en="Most Popular" data-zh="最受欢迎">Most Popular</span>
+          <div class="cup-icon"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></div>
+          <h3 data-en="Large Cup" data-zh="大杯">Large Cup</h3>
+          <div class="price">¥25</div>
+          <p data-en="Extra juice for when one cup just isn't enough. Our regulars' go-to." data-zh="一杯不够喝？加量装，老顾客的心头好。">Extra juice for when one cup just isn't enough. Our regulars' go-to.</p>
+        </div>
+      </div>
+      <p class="menu-note" data-en="Prices may vary slightly with the season and cane yield." data-zh="价格或随季节与甘蔗产量略有浮动。">Prices may vary slightly with the season and cane yield.</p>
+    </div>
+  </section>
+
+  <!-- ============ OUR STORY ============ -->
+  <section id="story">
+    <div class="container">
+      <div class="story-wrap">
+        <div class="story-media reveal reveal-scale">
+          <img src="assets/images/storefront-counter-2.jpeg" alt="Panda Sugarcane Juice stand with staff working behind the green counter, fresh sugarcane stalks stacked nearby" width="1280" height="960" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <span class="eyebrow reveal" data-en="Our Story" data-zh="我们的故事">Our Story</span>
+          <h2 class="reveal" data-en="Three years, one cup at a time" data-zh="三年时光，一杯一杯累积">Three years, one cup at a time</h2>
+          <div class="timeline">
+            <div class="timeline-item reveal" style="--i:0">
+              <h3 data-en="The Beginning" data-zh="一切的开始">The Beginning</h3>
+              <p data-en="It started almost three years ago with a small stand and a simple idea: what if the sugarcane juice at the night market tasted like it was made at home?" data-zh="大约三年前，一切从一个小摊和一个简单的念头开始：如果夜市里的甘蔗汁，喝起来像家里现做的，那会怎样？">It started almost three years ago with a small stand and a simple idea: what if the sugarcane juice at the night market tasted like it was made at home?</p>
+            </div>
+            <div class="timeline-item reveal" style="--i:1">
+              <h3 data-en="Growing Our Own" data-zh="自己种甘蔗">Growing Our Own</h3>
+              <p data-en="Instead of buying cut cane from a supplier, we planted our own. It meant more work — but total control over freshness and taste." data-zh="我们没有向供应商买切好的甘蔗，而是自己种。虽然更辛苦，但新鲜和味道，全都握在自己手里。">Instead of buying cut cane from a supplier, we planted our own. It meant more work — but total control over freshness and taste.</p>
+            </div>
+            <div class="timeline-item reveal" style="--i:2">
+              <h3 data-en="A Family Effort" data-zh="一家人的坚持">A Family Effort</h3>
+              <p data-en="Every night, it's still family running the stand — pressing, pouring, and getting to know the regulars by name." data-zh="每个夜晚，依旧是一家人守着摊子——榨汁、倒杯，把老顾客的名字一个个记在心里。">Every night, it's still family running the stand — pressing, pouring, and getting to know the regulars by name.</p>
+            </div>
+            <div class="timeline-item reveal" style="--i:3">
+              <h3 data-en="Bringing It To the Market" data-zh="带到夜市里">Bringing It To the Market</h3>
+              <p data-en="Today, we're proud to bring genuinely fresh, naturally sweet sugarcane juice to Shanghai's night markets — the way it should be." data-zh="如今，我们很自豪能把真正新鲜、天然清甜的甘蔗汁带到上海的夜市——它本该有的样子。">Today, we're proud to bring genuinely fresh, naturally sweet sugarcane juice to Shanghai's night markets — the way it should be.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow reveal" data-en="Customer Reviews" data-zh="顾客评价">Customer Reviews</span>
+        <h2 class="reveal" data-en="What people are saying" data-zh="大家怎么说">What people are saying</h2>
+      </div>
+    </div>
+    <div class="reviews-marquee reveal">
+      <div class="reviews-track" id="reviewsTrack">
+        <div class="review-card glass">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p data-en="&ldquo;The freshest sugarcane juice I've had in Shanghai.&rdquo;" data-zh="“这是我在上海喝过最新鲜的甘蔗汁。”">"The freshest sugarcane juice I've had in Shanghai."</p>
+          <div class="review-name" data-en="— Night Market Regular" data-zh="— 夜市常客">— Night Market Regular</div>
+        </div>
+        <div class="review-card glass">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p data-en="&ldquo;You can really taste the freshness.&rdquo;" data-zh="“那份新鲜，真的喝得出来。”">"You can really taste the freshness."</p>
+          <div class="review-name" data-en="— First-Time Customer" data-zh="— 第一次光顾">— First-Time Customer</div>
+        </div>
+        <div class="review-card glass">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p data-en="&ldquo;A hidden gem in the night market.&rdquo;" data-zh="“夜市里的隐藏宝藏。”">"A hidden gem in the night market."</p>
+          <div class="review-name" data-en="— Local Visitor" data-zh="— 本地食客">— Local Visitor</div>
+        </div>
+        <div class="review-card glass">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p data-en="&ldquo;The freshest sugarcane juice I've had in Shanghai.&rdquo;" data-zh="“这是我在上海喝过最新鲜的甘蔗汁。”">"The freshest sugarcane juice I've had in Shanghai."</p>
+          <div class="review-name" data-en="— Night Market Regular" data-zh="— 夜市常客">— Night Market Regular</div>
+        </div>
+        <div class="review-card glass">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p data-en="&ldquo;You can really taste the freshness.&rdquo;" data-zh="“那份新鲜，真的喝得出来。”">"You can really taste the freshness."</p>
+          <div class="review-name" data-en="— First-Time Customer" data-zh="— 第一次光顾">— First-Time Customer</div>
+        </div>
+        <div class="review-card glass">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p data-en="&ldquo;A hidden gem in the night market.&rdquo;" data-zh="“夜市里的隐藏宝藏。”">"A hidden gem in the night market."</p>
+          <div class="review-name" data-en="— Local Visitor" data-zh="— 本地食客">— Local Visitor</div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="review-cta">
+        <p data-en="Be one of our first online reviewers." data-zh="成为我们第一批线上评价的人。">Be one of our first online reviewers.</p>
+        <a href="#visit" class="btn btn-ghost btn-sm" data-en="Get In Touch" data-zh="联系我们">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow reveal" data-en="Gallery" data-zh="相册">Gallery</span>
+        <h2 class="reveal" data-en="A look inside our stand" data-zh="走近我们的小摊">A look inside our stand</h2>
+        <p class="lede reveal" data-en="Real photos from our stand in the market — no stock imagery, no filters." data-zh="全是摊位实拍——没有素材图，也没有滤镜。">Real photos from our stand in the market — no stock imagery, no filters.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="g-item wide reveal" data-full="assets/images/hero-storefront.jpeg" data-cap-en="Our stand, lit up for the night" data-cap-zh="夜幕下，亮起灯的小摊" data-cap="Our stand, lit up for the night" tabindex="0" role="button" aria-label="Open image of our stand at night">
+          <img src="assets/images/hero-storefront.jpeg" alt="Panda Sugarcane Juice stall at night, fully lit with green neon signage and fresh cane on display" width="1600" height="1200" loading="lazy" decoding="async">
+          <span class="g-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          <span class="g-cap" data-en="Our Stand at Night" data-zh="夜色中的小摊">Our Stand at Night</span>
+        </div>
+        <div class="g-item reveal" data-full="assets/images/storefront-counter-1.jpeg" data-cap-en="Fresh sugarcane stacked beside the press" data-cap-zh="现榨台边，成捆的新鲜甘蔗" data-cap="Fresh sugarcane stacked beside the press" tabindex="0" role="button" aria-label="Open image of fresh sugarcane at the press">
+          <img src="assets/images/storefront-counter-1.jpeg" alt="Staff pressing fresh sugarcane juice behind the counter, with stalks of sugarcane stacked beside the press" width="1280" height="960" loading="lazy" decoding="async">
+          <span class="g-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          <span class="g-cap" data-en="Fresh Off the Press" data-zh="现榨出杯">Fresh Off the Press</span>
+        </div>
+        <div class="g-item tall reveal" data-full="assets/images/storefront-wide.jpeg" data-cap-en="Our juice stall in the night market" data-cap-zh="夜市里的甘蔗汁摊位" data-cap="Our juice stall in the night market" tabindex="0" role="button" aria-label="Open image of our juice stall in the night market">
+          <img src="assets/images/storefront-wide.jpeg" alt="Wide view of the Panda Sugarcane Juice stall within the Shanghai night market alley" width="1600" height="1200" loading="lazy" decoding="async">
+          <span class="g-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          <span class="g-cap" data-en="Our Juice Stall" data-zh="我们的甘蔗汁摊位">Our Juice Stall</span>
+        </div>
+        <div class="g-item reveal" data-full="assets/images/storefront-counter-2.jpeg" data-cap-en="Stacked sugarcane stalks, ready to press" data-cap-zh="整齐码放、待榨的甘蔗" data-cap="Stacked sugarcane stalks, ready to press" tabindex="0" role="button" aria-label="Open image of stacked sugarcane stalks">
+          <img src="assets/images/storefront-counter-2.jpeg" alt="Panda Sugarcane Juice counter with stacked sugarcane stalks ready to be pressed" width="1280" height="960" loading="lazy" decoding="async">
+          <span class="g-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          <span class="g-cap" data-en="Stacked Sugarcane Stalks" data-zh="成捆的甘蔗">Stacked Sugarcane Stalks</span>
+        </div>
+        <div class="g-item reveal" data-full="assets/images/sign-neon.jpeg" data-cap-en="Our sign — 熊猫喜蔗" data-cap-zh="我们的招牌 · 熊猫喜蔗" data-cap="Our sign — 熊猫喜蔗" tabindex="0" role="button" aria-label="Open image of our sign 熊猫喜蔗">
+          <img src="assets/images/sign-neon.jpeg" alt="Illuminated Panda Sugarcane Juice neon sign reading 熊猫喜蔗 above the stand" width="1280" height="960" loading="lazy" decoding="async">
+          <span class="g-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+          <span class="g-cap" data-en="熊猫喜蔗 — Our Sign" data-zh="熊猫喜蔗 · 招牌">熊猫喜蔗 — Our Sign</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT US ============ -->
+  <section id="visit">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow reveal" data-en="Visit Us" data-zh="到店打卡">Visit Us</span>
+        <h2 class="reveal" data-en="Come say hi" data-zh="欢迎来坐坐">Come say hi</h2>
+      </div>
+
+      <div class="visit-grid">
+        <div class="visit-card glass reveal">
+          <h3><i class="fa-solid fa-clock" aria-hidden="true" style="color:var(--accent);margin-right:8px;"></i><span data-en="Opening Hours" data-zh="营业时间">Opening Hours</span></h3>
+          <div class="hours-row">
+            <span data-en="Every Day" data-zh="每天">Every Day</span>
+            <span style="font-weight:700;" data-en="9:00 AM – 11:00 PM" data-zh="上午 9:00 – 晚上 11:00">9:00 AM – 11:00 PM</span>
+          </div>
+          <div class="status-pill" id="statusPill">
+            <span class="blip"></span>
+            <span id="statusText">Checking hours…</span>
+          </div>
+        </div>
+
+        <div class="visit-card glass reveal">
+          <h3><i class="fa-solid fa-map-pin" aria-hidden="true" style="color:var(--accent);margin-right:8px;"></i><span data-en="Find Us" data-zh="找到我们">Find Us</span></h3>
+          <p data-en="Nanjing Road Pedestrian Street × Wufu Long, Huangpu District — about 20 m northeast of the intersection, Shanghai." data-zh="上海市黄浦区南京路步行街与五福弄交叉口东北约20米。">Nanjing Road Pedestrian Street × Wufu Long, Huangpu District — about 20 m northeast of the intersection, Shanghai.</p>
+          <a class="map-frame" href="https://uri.amap.com/search?keyword=熊猫喜蔗甘蔗汁%20南京路步行街五福弄&city=上海&callnative=1" target="_blank" rel="noopener" aria-label="Open location in Amap / 在高德地图中打开">
+            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+            <span class="map-hint" data-en="Tap to open in Amap 高德" data-zh="点击在高德地图中打开">Tap to open in Amap 高德</span>
+          </a>
+          <a href="https://uri.amap.com/search?keyword=熊猫喜蔗甘蔗汁%20南京路步行街五福弄&city=上海&callnative=1" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-top:var(--space-3);width:100%;">
+            <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> <span data-en="Get Directions" data-zh="导航前往">Get Directions</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card glass reveal" style="--i:0">
+          <i class="fa-brands fa-weixin" aria-hidden="true"></i>
+          <h3 data-en="WeChat" data-zh="微信">WeChat</h3>
+          <p data-en="ID coming soon" data-zh="微信号即将公布">ID coming soon</p>
+        </div>
+        <a class="contact-card glass reveal" style="--i:1" href="tel:+8618933442717" aria-label="Call us at 189 3344 2717">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <h3 data-en="Phone" data-zh="电话">Phone</h3>
+          <p>189 3344 2717</p>
+        </a>
+        <a class="contact-card glass reveal" style="--i:2" href="https://uri.amap.com/search?keyword=熊猫喜蔗甘蔗汁%20南京路步行街五福弄&city=上海&callnative=1" target="_blank" rel="noopener" aria-label="Open location in Amap / 在高德地图中打开">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <h3 data-en="Location" data-zh="位置">Location</h3>
+          <p data-en="Nanjing Rd, Huangpu" data-zh="黄浦区南京路">Nanjing Rd, Huangpu</p>
+        </a>
+      </div>
+
+      <div class="final-cta reveal">
+        <h2 data-en="Come experience naturally sweet sugarcane juice today." data-zh="快来尝尝这天然清甜的甘蔗汁吧。">Come experience naturally sweet sugarcane juice today.</h2>
+        <a href="https://uri.amap.com/search?keyword=熊猫喜蔗甘蔗汁%20南京路步行街五福弄&city=上海&callnative=1" target="_blank" rel="noopener" class="btn btn-primary"><i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i> <span data-en="Visit Today" data-zh="立即到店">Visit Today</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SISTER SITES ============ -->
+  <section id="neighbours" class="neighbours">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow reveal" data-en="Discover on Streetly" data-zh="在 Streetly 上发现">Discover on Streetly</span>
+        <h2 class="reveal" data-en="Explore the rest of the market" data-zh="逛逛夜市里的其他小店">Explore the rest of the market</h2>
+        <p class="lede reveal" data-en="Panda Sugarcane is featured on Streetly, a platform bringing Shanghai's family food stands online. Say hi to our neighbours." data-zh="熊猫喜蔗入驻于 Streetly——一个帮助上海家庭小摊走向线上的平台。也去看看隔壁的邻居吧。">Panda Sugarcane is featured on Streetly, a platform bringing Shanghai's family food stands online. Say hi to our neighbours.</p>
+      </div>
+      <div class="neighbours-grid">
+        <!-- SISTER SITE 1 — Hu Xiang Ji / LILI Old Shanghai Soup Dumplings -->
+        <a class="neighbour-card glass reveal" href="../lili-old-shanghai/index.html" style="--i:0">
+          <div class="neighbour-icon"><i class="fa-solid fa-bowl-food" aria-hidden="true"></i></div>
+          <h3 data-en="Hu Xiang Ji · LILI Old Shanghai" data-zh="沪香记 · 莉莉老上海汤包">Hu Xiang Ji · LILI Old Shanghai</h3>
+          <p data-en="Handmade Shanghai soup dumplings, freshly steamed to order." data-zh="手工现包的老上海汤包，现点现蒸。">Handmade Shanghai soup dumplings, freshly steamed to order.</p>
+          <span class="neighbour-arrow"><span data-en="Visit site" data-zh="访问网站">Visit site</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <!-- SISTER SITE 2 — Lin Yu Fried Chicken -->
+        <a class="neighbour-card glass reveal" href="../linyu-fried-chicken/index.html" style="--i:1">
+          <div class="neighbour-icon"><i class="fa-solid fa-drumstick-bite" aria-hidden="true"></i></div>
+          <h3 data-en="Lin Yu Fried Chicken" data-zh="临榆炸鸡腿">Lin Yu Fried Chicken</h3>
+          <p data-en="Golden, crispy, freshly-fried Chinese street-food chicken." data-zh="金黄酥脆、现炸出锅的中式街头炸鸡。">Golden, crispy, freshly-fried Chinese street-food chicken.</p>
+          <span class="neighbour-arrow"><span data-en="Visit site" data-zh="访问网站">Visit site</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+        <!-- SISTER SITE 3 — Lanzhou Beef Noodles (coming soon) -->
+        <a class="neighbour-card glass reveal" href="../business-four/index.html" style="--i:2">
+          <div class="neighbour-icon"><i class="fa-solid fa-bowl-rice" aria-hidden="true"></i></div>
+          <h3 data-en="Lanzhou Beef Noodles" data-zh="兰州正宗牛肉面">Lanzhou Beef Noodles</h3>
+          <p data-en="Hand-pulled halal Lanzhou beef noodle soup — website launching soon." data-zh="正宗清真兰州手工牛肉面——网站即将上线。">Hand-pulled halal Lanzhou beef noodle soup — website launching soon.</p>
+          <span class="neighbour-arrow"><span data-en="Coming soon" data-zh="敬请期待">Coming soon</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
+      </div>
+      <div class="center reveal" style="margin-top:32px">
+        <a class="btn btn-ghost" href="../index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span data-en="Back to Streetly" data-zh="返回 Streetly">Back to Streetly</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="panda-dot" aria-hidden="true" style="width:26px;height:26px;"></span>
+      Panda Sugarcane Juice <span class="zh" style="color:var(--fg-muted);font-size:0.9em;">熊猫喜蔗</span>
+    </div>
+    <div class="footer-tag" data-en="Fresh · Local · Naturally Sweet" data-zh="新鲜 · 本地 · 天然清甜">Fresh · Local · Naturally Sweet</div>
+    <p class="footer-note" data-en="Designed to help local businesses build a digital presence." data-zh="为帮助本地小店建立线上门面而设计。">Designed to help local businesses build a digital presence.</p>
+    <div class="footer-links">
+      <a href="#hero" aria-label="Back to home / 返回首页"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+      <a href="https://uri.amap.com/search?keyword=熊猫喜蔗甘蔗汁%20南京路步行街五福弄&city=上海&callnative=1" target="_blank" rel="noopener" aria-label="Find us on Amap / 在高德地图中查看"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></a>
+      <a href="tel:+8618933442717" aria-label="Call us / 拨打电话"><i class="fa-solid fa-phone" aria-hidden="true"></i></a>
+    </div>
+    <p class="footer-copy" data-en="© 2026 Panda Sugarcane Juice · 熊猫喜蔗. All rights reserved." data-zh="© 2026 熊猫喜蔗 · Panda Sugarcane Juice. 保留所有权利。">© 2026 Panda Sugarcane Juice · 熊猫喜蔗. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lightbox-inner">
+    <button class="lightbox-btn" id="lightboxClose" aria-label="Close image viewer">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous image">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <img id="lightboxImg" src="" alt="">
+    <button class="lightbox-nav next" id="lightboxNext" aria-label="Next image">
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </button>
+    <p class="lightbox-cap" id="lightboxCap"></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Language (i18n) ---------- */
+  var currentLang = 'en';
+  try { var saved = localStorage.getItem('psj-lang'); if(saved === 'en' || saved === 'zh'){ currentLang = saved; } } catch(e){}
+
+  function updateLangToggle(lang){
+    var toggle = document.getElementById('langToggle');
+    var slider = document.getElementById('langSlider');
+    if(!toggle) return;
+    toggle.querySelectorAll('.lang-opt').forEach(function(o){
+      var on = o.getAttribute('data-lang') === lang;
+      o.classList.toggle('active', on);
+      if(on && slider){
+        slider.style.width = o.offsetWidth + 'px';
+        slider.style.transform = 'translateX(' + o.offsetLeft + 'px)';
+      }
+    });
+  }
+
+  function applyLang(lang){
+    currentLang = (lang === 'zh') ? 'zh' : 'en';
+    document.documentElement.lang = (currentLang === 'zh') ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var val = el.getAttribute('data-' + currentLang);
+      if(val !== null && val !== undefined){ el.textContent = val; }
+    });
+    document.querySelectorAll('.g-item[data-cap-en]').forEach(function(item){
+      var cap = item.getAttribute('data-cap-' + currentLang) || item.getAttribute('data-cap-en');
+      if(cap){ item.setAttribute('data-cap', cap); }
+    });
+    updateLangToggle(currentLang);
+    if(typeof updateStatus === 'function'){ updateStatus(); }
+    if(typeof setActiveNav === 'function'){ setActiveNav(); }
+    try { localStorage.setItem('psj-lang', currentLang); } catch(e){}
+  }
+
+  var langToggleBtn = document.getElementById('langToggle');
+  if(langToggleBtn){
+    langToggleBtn.addEventListener('click', function(e){
+      var opt = e.target.closest('.lang-opt');
+      applyLang(opt ? opt.getAttribute('data-lang') : (currentLang === 'en' ? 'zh' : 'en'));
+    });
+  }
+
+  /* ---------- Preloader ---------- */
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var pl = document.getElementById('preloader');
+      pl.classList.add('hidden');
+    }, 500);
+  });
+
+  /* ---------- Scroll progress bar ---------- */
+  var progressBar = document.getElementById('scrollProgress');
+  var navWrap = document.getElementById('navWrap');
+  var ticking = false;
+
+  function onScroll(){
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+    navWrap.classList.toggle('scrolled', scrollTop > 40);
+
+    var toTopBtn = document.getElementById('toTop');
+    toTopBtn.classList.toggle('show', scrollTop > window.innerHeight * 0.6);
+
+    if(!reduceMotion){
+      var heroEl = document.getElementById('hero');
+      var heroH = heroEl.offsetHeight;
+      var media = document.getElementById('heroMedia');
+      var scrim = document.getElementById('heroScrim');
+      if(scrollTop < heroH){
+        media.style.transform = 'translateY(' + (scrollTop * 0.35) + 'px)';
+        scrim.style.opacity = Math.min(1, 0.9 + (scrollTop / heroH) * 0.4);
+      }
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){
+      requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, {passive:true});
+  onScroll();
+
+  /* ---------- Back to top ---------- */
+  document.getElementById('toTop').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'});
+  });
+
+  /* ---------- Smooth nav scrolling w/ fixed-nav offset ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var id = link.getAttribute('href');
+      if(id.length < 2) return;
+      var target = document.querySelector(id);
+      if(!target) return;
+      e.preventDefault();
+      var offset = 90;
+      var top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({top: top, behavior: reduceMotion ? 'auto' : 'smooth'});
+      closeMobileMenu();
+    });
+  });
+
+  /* ---------- Active nav link + sliding underline ---------- */
+  var navLinksWrap = document.getElementById('navLinks');
+  var underline = document.getElementById('navUnderline');
+  var navAnchors = Array.prototype.slice.call(document.querySelectorAll('[data-nav]'));
+  var sections = navAnchors.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+
+  function moveUnderline(el){
+    if(!el){ underline.style.width = '0px'; return; }
+    var rect = el.getBoundingClientRect();
+    var parentRect = navLinksWrap.getBoundingClientRect();
+    underline.style.width = rect.width + 'px';
+    underline.style.transform = 'translateX(' + (rect.left - parentRect.left) + 'px)';
+  }
+
+  function setActiveNav(){
+    var scrollPos = window.scrollY + window.innerHeight * 0.35;
+    var current = null;
+    sections.forEach(function(sec, i){
+      if(sec && sec.offsetTop <= scrollPos){ current = navAnchors[i]; }
+    });
+    navAnchors.forEach(function(a){ a.classList.remove('active'); });
+    if(current){ current.classList.add('active'); }
+    moveUnderline(current);
+  }
+  window.addEventListener('scroll', function(){ requestAnimationFrame(setActiveNav); }, {passive:true});
+  window.addEventListener('resize', setActiveNav);
+  window.addEventListener('load', setActiveNav);
+
+  /* ---------- Mobile menu ---------- */
+  var mobileMenu = document.getElementById('mobileMenu');
+  var hamburgerBtn = document.getElementById('hamburgerBtn');
+  function openMobileMenu(){
+    mobileMenu.classList.add('open');
+    hamburgerBtn.setAttribute('aria-expanded','true');
+    document.body.classList.add('no-scroll');
+  }
+  function closeMobileMenu(){
+    mobileMenu.classList.remove('open');
+    hamburgerBtn.setAttribute('aria-expanded','false');
+    document.body.classList.remove('no-scroll');
+  }
+  hamburgerBtn.addEventListener('click', openMobileMenu);
+  document.getElementById('mobileMenuClose').addEventListener('click', closeMobileMenu);
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Animated counters ---------- */
+  var counters = document.querySelectorAll('[data-count]');
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var duration = 1400;
+    var start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target);
+      if(progress < 1){ requestAnimationFrame(step); }
+    }
+    if(reduceMotion){ el.textContent = target; return; }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var countIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          animateCount(entry.target);
+          countIo.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.6});
+    counters.forEach(function(el){ countIo.observe(el); });
+  } else {
+    counters.forEach(function(el){ el.textContent = el.getAttribute('data-count'); });
+  }
+
+  /* ---------- Floating particles in hero ---------- */
+  if(!reduceMotion){
+    var particleWrap = document.getElementById('heroParticles');
+    var count = window.innerWidth < 700 ? 10 : 20;
+    for(var i=0;i<count;i++){
+      var p = document.createElement('span');
+      p.className = 'particle';
+      var left = Math.round((i / count) * 100 + (i % 3) * 2);
+      var duration = 9 + (i % 6) * 2;
+      var delay = (i % 10) * -1.3;
+      var drift = ((i % 2 === 0) ? 1 : -1) * (16 + (i % 5) * 6);
+      p.style.left = left + '%';
+      p.style.setProperty('--drift', drift + 'px');
+      p.style.animationDuration = duration + 's';
+      p.style.animationDelay = delay + 's';
+      p.style.width = p.style.height = (2 + (i % 3)) + 'px';
+      particleWrap.appendChild(p);
+    }
+  }
+
+  /* ---------- Cursor glow (desktop, hover-capable only) ---------- */
+  var cursorGlow = document.getElementById('cursorGlow');
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(canHover && !reduceMotion){
+    var cgX = 0, cgY = 0, curX = 0, curY = 0;
+    window.addEventListener('mousemove', function(e){
+      cgX = e.clientX; cgY = e.clientY;
+      cursorGlow.style.opacity = '1';
+    });
+    function raf(){
+      curX += (cgX - curX) * 0.12;
+      curY += (cgY - curY) * 0.12;
+      cursorGlow.style.transform = 'translate(' + curX + 'px,' + curY + 'px) translate(-50%,-50%)';
+      requestAnimationFrame(raf);
+    }
+    raf();
+  } else {
+    cursorGlow.style.display = 'none';
+  }
+
+  /* ---------- Opening hours live status ---------- */
+  function updateStatus(){
+    var statusPill = document.getElementById('statusPill');
+    var statusText = document.getElementById('statusText');
+    if(!statusPill || !statusText) return;
+    var now = new Date();
+    var hour = now.getHours() + now.getMinutes()/60;
+    var isOpen = hour >= 9 && hour < 23;
+    var msg = {
+      open:   { en:'Open now · closes at 11:00 PM', zh:'营业中 · 晚上 11:00 打烊' },
+      closed: { en:'Closed now · opens at 9:00 AM', zh:'已打烊 · 上午 9:00 开门' }
+    };
+    var key = isOpen ? 'open' : 'closed';
+    statusPill.classList.toggle('closed', !isOpen);
+    statusText.textContent = msg[key][currentLang] || msg[key].en;
+  }
+  updateStatus();
+
+  /* ---------- Lightbox / Gallery ---------- */
+  (function(){
+    var items = Array.prototype.slice.call(document.querySelectorAll('.g-item[data-full]'));
+    var lightbox = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightboxImg');
+    var lbCap = document.getElementById('lightboxCap');
+    var currentIndex = 0;
+
+    function openLightbox(index){
+      currentIndex = index;
+      updateLightbox();
+      lightbox.classList.add('open');
+      document.body.classList.add('no-scroll');
+    }
+    function updateLightbox(){
+      var item = items[currentIndex];
+      lbImg.src = item.getAttribute('data-full');
+      var cap = item.getAttribute('data-cap-' + currentLang) || item.getAttribute('data-cap') || '';
+      lbImg.alt = cap;
+      lbCap.textContent = cap;
+    }
+    function closeLightbox(){
+      lightbox.classList.remove('open');
+      document.body.classList.remove('no-scroll');
+    }
+    function next(){ currentIndex = (currentIndex + 1) % items.length; updateLightbox(); }
+    function prev(){ currentIndex = (currentIndex - 1 + items.length) % items.length; updateLightbox(); }
+
+    items.forEach(function(item, i){
+      item.addEventListener('click', function(){ openLightbox(i); });
+      item.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(i); }
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxNext').addEventListener('click', next);
+    document.getElementById('lightboxPrev').addEventListener('click', prev);
+    lightbox.addEventListener('click', function(e){ if(e.target === lightbox){ closeLightbox(); } });
+    document.addEventListener('keydown', function(e){
+      if(!lightbox.classList.contains('open')) return;
+      if(e.key === 'Escape') closeLightbox();
+      if(e.key === 'ArrowRight') next();
+      if(e.key === 'ArrowLeft') prev();
+    });
+
+    var touchStartX = 0;
+    lightbox.addEventListener('touchstart', function(e){ touchStartX = e.changedTouches[0].screenX; }, {passive:true});
+    lightbox.addEventListener('touchend', function(e){
+      var dx = e.changedTouches[0].screenX - touchStartX;
+      if(Math.abs(dx) > 50){ dx < 0 ? next() : prev(); }
+    }, {passive:true});
+  })();
+
+  /* ---------- Keep toggle slider aligned on resize ---------- */
+  window.addEventListener('resize', function(){ updateLangToggle(currentLang); });
+
+  /* ---------- Apply saved / default language on load ---------- */
+  applyLang(currentLang);
+
+})();
+</script>
+</body>
+</html>

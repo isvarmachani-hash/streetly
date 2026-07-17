@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la ~/.claude/skills/ 2>/dev/null || echo \"no skills dir\")",
+      "Bash(gh api *)",
+      "Bash(cd /tmp/uiux-tmp && cat skill.json && echo \"---CLAUDE-PLUGIN---\" && find .claude-plugin -type f | head -20 && echo \"---\" && cat .claude-plugin/*.json 2>/dev/null)",
+      "Bash(rm -rf /tmp/uiux-tmp)",
+      "Bash(npx --yes ui-ux-pro-max-cli init --ai claude --global --force)",
+      "Bash(npm -v)",
+      "Bash(curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh)",
+      "Bash(bash)",
+      "Bash(python3 -)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:4173/linyu-fried-chicken/index.html\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:4173/index.html\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:4173/lili-old-shanghai/index.html\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:4173/business-four/index.html\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" \"http://localhost:4173/linyu-fried-chicken/assets/images/linyu-dish-leg.jpg\")",
+      "Bash(mkdir -p panda-sugarcane)",
+      "Bash(git mv *)",
+      "Bash(mv index.html panda-sugarcane/index.html)",
+      "Bash(mv assets *)",
+      "Bash(mkdir -p assets/images)",
+      "Bash(cp \"panda-sugarcane/assets/images/storefront-wide.jpeg\" assets/images/streetly-hero.jpeg)",
+      "Bash(sips -s format jpeg -s formatOptions 84 -Z 1200 \"New Folder With Items/IMG_9928.HEIC\" --out assets/images/streetly-lanzhou.jpg)",
+      "Bash(grep -oE '\\\\-\\\\-[a-z-]+:#[0-9a-fA-F]{3,6}' panda-sugarcane/index.html)",
+      "Bash(cd \"/Users/isvarmachani/Desktop/Website\" *)"
+    ]
+  }
+}

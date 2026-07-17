@@ -1,0 +1,1473 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>
+  /* Portability shim: if the server serves this page at "/linyu-fried-chicken"
+     (no trailing slash, e.g. `serve`'s clean-URLs), relative asset paths would
+     resolve against the site root and break. Inject a <base> so they resolve
+     against this folder. No-op for file:// (path ends in .html) or a real
+     trailing slash. */
+  (function () {
+    var p = location.pathname;
+    if (!/\/$/.test(p) && !/\.[a-z0-9]+$/i.test(p)) {
+      document.write('<base href="' + p + '/">');
+    }
+  })();
+</script>
+<meta name="description" content="Lin Yu Fried Chicken (临榆炸鸡腿) — golden, crispy, freshly fried Chinese street-food chicken near Tongji University, Shanghai. Signature drumsticks fried fresh in small batches all day." />
+<title>Lin Yu Fried Chicken · 临榆炸鸡腿 — Golden. Crispy. Freshly Fried.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%97%3C/text%3E%3C/svg%3E" />
+
+<style>
+  :root{
+    --bg:#140b06;
+    --bg-2:#1c110a;
+    --charcoal:#241812;
+    --panel:#fbf3e6;
+    --panel-2:#f4e6cf;
+    --orange:#f7941d;
+    --orange-deep:#e8720b;
+    --amber:#ffb53d;
+    --gold:#f2b950;
+    --brown:#7a3e12;
+    --red:#e23127;
+    --pink:#e5327e;
+    --cream:#fbf3e6;
+    --cream-dim:rgba(251,243,230,.72);
+    --cream-faint:rgba(251,243,230,.5);
+    --ink:#1b120b;
+    --ink-soft:#5a4636;
+    --line:rgba(251,243,230,.14);
+    --line-dark:rgba(27,18,11,.12);
+    --shadow:0 30px 70px -30px rgba(0,0,0,.7);
+    --shadow-glow:0 20px 60px -18px rgba(247,148,29,.45);
+    --font-body:'Inter','Noto Sans SC',system-ui,-apple-system,sans-serif;
+    --font-cn:'Noto Sans SC','Inter',sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+    --maxw:1200px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--cream);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  :lang(zh),.cn{font-family:var(--font-cn)}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  section{position:relative}
+  ::selection{background:var(--orange);color:#1b120b}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.6em;
+    font-size:.74rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--amber);
+  }
+  .eyebrow.on-light{color:var(--orange-deep)}
+  .eyebrow i{color:var(--red)}
+  h1,h2,h3{line-height:1.02;font-weight:900;letter-spacing:-.02em}
+  .display{font-size:clamp(2.4rem,7vw,5.4rem);text-transform:uppercase}
+  .section-title{font-size:clamp(2rem,4.6vw,3.4rem);text-transform:uppercase}
+
+  /* ============ PRELOADER ============ */
+  #preloader{
+    position:fixed;inset:0;z-index:2000;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+    background:radial-gradient(120% 90% at 50% 40%,#241812 0%,#140b06 70%);
+    transition:opacity .7s var(--ease),visibility .7s;
+  }
+  #preloader.done{opacity:0;visibility:hidden}
+  .fryer{position:relative;width:120px;height:120px;display:grid;place-items:center}
+  .fryer .drum{font-size:52px;filter:drop-shadow(0 8px 20px rgba(247,148,29,.5));animation:sizzle 1.1s var(--ease) infinite}
+  .fryer .ring{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(247,148,29,.18);border-top-color:var(--orange);animation:spin 1s linear infinite}
+  .fryer .bubble{position:absolute;bottom:14px;width:8px;height:8px;border-radius:50%;background:var(--amber);opacity:0;filter:blur(.3px)}
+  .fryer .bubble:nth-child(3){left:34px;animation:rise 1.5s ease-in infinite}
+  .fryer .bubble:nth-child(4){left:56px;animation:rise 1.5s .5s ease-in infinite}
+  .fryer .bubble:nth-child(5){left:76px;animation:rise 1.5s .9s ease-in infinite}
+  @keyframes sizzle{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}30%{opacity:.9}100%{opacity:0;transform:translateY(-46px) scale(1.1)}}
+  .preload-name{font-family:var(--font-cn);font-weight:900;font-size:1.6rem;letter-spacing:.12em;color:var(--cream)}
+  .preload-sub{font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--amber);font-weight:800}
+
+  /* ============ SCROLL PROGRESS ============ */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1200;
+    background:linear-gradient(90deg,var(--red),var(--orange),var(--amber));box-shadow:0 0 12px rgba(247,148,29,.7)}
+
+  /* ============ NAV ============ */
+  #nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1100;width:calc(100% - 32px);max-width:var(--maxw);
+    transition:top .4s var(--ease)}
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    padding:10px 12px 10px 20px;border-radius:999px;
+    background:rgba(28,17,10,.55);border:1px solid var(--line);
+    backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 14px 40px -18px rgba(0,0,0,.7);
+    transition:background .4s var(--ease),box-shadow .4s var(--ease);
+  }
+  #nav.scrolled .nav-inner{background:rgba(20,11,6,.82);box-shadow:0 18px 50px -20px rgba(0,0,0,.85)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+  .brand .mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+    background:radial-gradient(circle at 35% 30%,var(--pink),#b7215f);color:#fff;font-size:15px;
+    box-shadow:0 4px 14px rgba(229,50,126,.5)}
+  .brand .cn{font-family:var(--font-cn);font-size:1.02rem}
+  .brand .en{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:800;margin-top:1px}
+  .brand .stack{display:flex;flex-direction:column;line-height:1}
+  .nav-links{display:flex;align-items:center;gap:4px}
+  .nav-links a{position:relative;padding:9px 14px;border-radius:999px;font-size:.86rem;font-weight:600;color:var(--cream-dim);
+    transition:color .25s,background .25s}
+  .nav-links a:hover{color:var(--cream)}
+  .nav-links a.active{color:#1b120b;background:linear-gradient(180deg,var(--amber),var(--orange))}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .lang{display:flex;padding:3px;border-radius:999px;background:rgba(251,243,230,.08);border:1px solid var(--line)}
+  .lang button{border:none;background:transparent;color:var(--cream-dim);font-weight:800;font-size:.74rem;
+    padding:6px 10px;border-radius:999px;cursor:pointer;font-family:var(--font-cn);transition:.25s}
+  .lang button.active{background:var(--cream);color:#1b120b}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55em;cursor:pointer;border:none;
+    font-family:var(--font-body);font-weight:800;letter-spacing:.02em;border-radius:999px;
+    position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease),filter .3s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-primary{background:linear-gradient(180deg,var(--amber),var(--orange-deep));color:#231206;
+    padding:12px 22px;font-size:.9rem;box-shadow:var(--shadow-glow)}
+  .btn-primary:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.05)}
+  .btn-ghost{background:transparent;color:var(--cream);border:1.5px solid var(--line);padding:12px 22px;font-size:.9rem}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-2px)}
+  .nav-cta{padding:10px 18px;font-size:.82rem}
+  .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.45);
+    animation:rip .6s ease-out;pointer-events:none}
+  @keyframes rip{to{transform:scale(3);opacity:0}}
+  .hamburger{display:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+    background:rgba(251,243,230,.06);color:var(--cream);cursor:pointer;font-size:16px}
+
+  /* mobile menu */
+  #mobileMenu{position:fixed;inset:0;z-index:1090;background:rgba(15,9,5,.96);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+  #mobileMenu.open{opacity:1;visibility:visible}
+  #mobileMenu a{font-size:1.6rem;font-weight:800;color:var(--cream);padding:12px 20px;
+    opacity:0;transform:translateY(14px);transition:opacity .4s var(--ease),transform .4s var(--ease),color .2s}
+  #mobileMenu.open a{opacity:1;transform:none}
+  #mobileMenu a:hover{color:var(--amber)}
+  #mobileMenu .m-close{position:absolute;top:24px;right:24px;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:transparent;color:var(--cream);font-size:20px;cursor:pointer}
+  #mobileMenu .m-cta{margin-top:14px}
+
+  /* ============ HERO ============ */
+  .hero{min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+  .hero-bg{position:absolute;inset:-6% -6% -6% -6%;z-index:-3;
+    background:url('assets/images/linyu-hero.jpg') center 38%/cover no-repeat;
+    animation:kenburns 22s ease-in-out infinite alternate;will-change:transform}
+  @keyframes kenburns{0%{transform:scale(1.1) translate(0,0)}100%{transform:scale(1.2) translate(-1.5%,-2%)}}
+  .hero-tint{position:absolute;inset:0;z-index:-2;
+    background:
+      linear-gradient(90deg,rgba(11,6,3,.92) 0%,rgba(11,6,3,.66) 42%,rgba(11,6,3,.22) 74%,rgba(11,6,3,.12) 100%),
+      linear-gradient(180deg,rgba(11,6,3,.4) 0%,rgba(11,6,3,.28) 38%,rgba(11,6,3,.94) 100%),
+      radial-gradient(80% 60% at 78% 42%,rgba(247,148,29,.2),transparent 60%)}
+  .hero-heat{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .heat{position:absolute;bottom:-40px;width:14px;height:14px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,210,140,.5),transparent 70%);filter:blur(2px);opacity:0;
+    animation:heatrise linear infinite}
+  @keyframes heatrise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.7}100%{opacity:0;transform:translateY(-70vh) scale(1.6)}}
+  .hero-inner{padding-top:120px;padding-bottom:60px;max-width:900px}
+  .hero .kicker{margin-bottom:20px}
+  .hero-cn{font-family:var(--font-cn);font-weight:900;font-size:clamp(1.4rem,4vw,2.2rem);color:var(--amber);
+    letter-spacing:.06em;margin-bottom:6px}
+  .hero h1{margin-bottom:10px;text-shadow:0 8px 40px rgba(0,0,0,.5)}
+  .hero h1 .l1{display:block;color:var(--cream)}
+  .hero h1 .l2{display:block;background:linear-gradient(180deg,var(--amber),var(--orange-deep));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero-tag{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 30px}
+  .hero-tag span{font-size:clamp(1rem,2.4vw,1.5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+  .hero-tag .dot{color:var(--red)}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+  .hero-cta .btn{padding:15px 28px;font-size:1rem}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:10px}
+  .hbadge{display:inline-flex;align-items:center;gap:.55em;padding:8px 14px;border-radius:999px;
+    background:rgba(28,17,10,.5);border:1px solid var(--line);backdrop-filter:blur(8px);
+    font-size:.8rem;font-weight:700;color:var(--cream-dim)}
+  .hbadge i{color:var(--amber)}
+  .scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--cream-faint);
+    font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700}
+  .mouse{width:24px;height:38px;border:2px solid var(--cream-faint);border-radius:14px;position:relative}
+  .mouse::before{content:'';position:absolute;top:7px;left:50%;transform:translateX(-50%);
+    width:4px;height:7px;border-radius:2px;background:var(--amber);animation:wheel 1.6s var(--ease) infinite}
+  @keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,12px)}}
+
+  /* ============ MARQUEE ============ */
+  .marquee{background:linear-gradient(90deg,var(--red),var(--orange-deep));color:#fff9ef;
+    padding:14px 0;overflow:hidden;border-top:2px solid rgba(0,0,0,.15);border-bottom:2px solid rgba(0,0,0,.15)}
+  .marquee-track{display:flex;gap:26px;white-space:nowrap;width:max-content;animation:marq 26s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee span{font-weight:900;text-transform:uppercase;letter-spacing:.02em;font-size:1.05rem;display:inline-flex;align-items:center;gap:26px}
+  .marquee i{color:var(--gold);font-size:.7em}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* ============ SECTION SHELLS ============ */
+  .band{padding:clamp(70px,10vw,120px) 0}
+  .band-light{background:var(--panel);color:var(--ink)}
+  .band-light .eyebrow{color:var(--orange-deep)}
+  .sec-head{max-width:720px;margin-bottom:clamp(36px,5vw,58px)}
+  .sec-head .eyebrow{margin-bottom:16px}
+  .sec-head p{margin-top:16px;font-size:1.06rem;color:var(--cream-dim)}
+  .band-light .sec-head p{color:var(--ink-soft)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal[data-d="1"]{transition-delay:.08s}
+  .reveal[data-d="2"]{transition-delay:.16s}
+  .reveal[data-d="3"]{transition-delay:.24s}
+  .reveal[data-d="4"]{transition-delay:.32s}
+  .reveal[data-d="5"]{transition-delay:.4s}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important}}
+
+  /* ============ ABOUT ============ */
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,64px);align-items:center}
+  .about-copy h2{margin-bottom:20px}
+  .about-copy p{color:var(--ink-soft);margin-bottom:16px;font-size:1.04rem}
+  .about-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 6px}
+  .about-list li{list-style:none;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);font-size:.94rem}
+  .about-list i{color:var(--orange-deep);width:22px;height:22px;display:grid;place-items:center;
+    background:rgba(247,148,29,.15);border-radius:50%;font-size:.7rem;flex:0 0 auto}
+  .about-media{position:relative}
+  .about-media .frame{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);transform:rotate(-1.4deg)}
+  .about-media .frame img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+  .about-media .pill{position:absolute;left:-14px;bottom:26px;background:#fff;color:var(--ink);
+    border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;
+    transform:rotate(-2deg)}
+  .about-media .pill .big{font-family:var(--font-cn);font-weight:900;font-size:1.5rem;color:var(--orange-deep);line-height:1}
+  .about-media .pill small{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(44px,6vw,70px)}
+  .stat{background:#fff;border:1px solid var(--line-dark);border-radius:18px;padding:26px 20px;text-align:center;
+    box-shadow:0 20px 44px -30px rgba(0,0,0,.45)}
+  .stat .num{font-weight:900;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--orange-deep);line-height:1;letter-spacing:-.02em}
+  .stat .lbl{margin-top:8px;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+
+  /* ============ MENU CARDS ============ */
+  .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .dish{position:relative;border-radius:20px;overflow:hidden;background:var(--charcoal);border:1px solid var(--line);
+    box-shadow:var(--shadow);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+  .dish:hover{transform:translateY(-8px);box-shadow:0 40px 80px -34px rgba(247,148,29,.5)}
+  .dish-img{position:relative;aspect-ratio:4/3;overflow:hidden}
+  .dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+  .dish:hover .dish-img img{transform:scale(1.09)}
+  .dish-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(20,11,6,.82))}
+  .badge{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:.4em;
+    padding:6px 12px;border-radius:999px;font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;
+    background:linear-gradient(180deg,var(--amber),var(--orange-deep));color:#231206;box-shadow:0 6px 18px rgba(232,114,11,.5)}
+  .badge.spicy{background:linear-gradient(180deg,#ff6a3d,var(--red));color:#fff}
+  .dish-price{position:absolute;top:14px;right:14px;z-index:2;font-weight:900;font-size:1rem;color:#231206;
+    background:var(--cream);border-radius:999px;padding:6px 12px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+  .dish-body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 18px 20px}
+  .dish-body h3{font-size:1.16rem;color:var(--cream);margin-bottom:2px}
+  .dish-body .cn{font-family:var(--font-cn);font-weight:700;color:var(--amber);font-size:.9rem;margin-bottom:6px}
+  .dish-body p{font-size:.86rem;color:var(--cream-dim);line-height:1.45}
+
+  /* ============ WHY / FEATURES ============ */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{background:linear-gradient(180deg,rgba(251,243,230,.05),rgba(251,243,230,.02));
+    border:1px solid var(--line);border-radius:20px;padding:28px 24px;transition:transform .45s var(--ease),border-color .45s,background .45s;
+    position:relative;overflow:hidden}
+  .feat::before{content:'';position:absolute;inset:0;background:radial-gradient(80% 60% at 20% 0%,rgba(247,148,29,.16),transparent 60%);
+    opacity:0;transition:opacity .45s}
+  .feat:hover{transform:translateY(-6px);border-color:rgba(247,148,29,.4)}
+  .feat:hover::before{opacity:1}
+  .feat .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:22px;margin-bottom:18px;
+    background:linear-gradient(180deg,rgba(255,181,61,.22),rgba(232,114,11,.14));color:var(--amber);
+    border:1px solid rgba(247,148,29,.25)}
+  .feat h3{font-size:1.14rem;margin-bottom:8px;color:var(--cream)}
+  .feat p{font-size:.92rem;color:var(--cream-dim)}
+
+  /* ============ FULL MENU ACCORDION ============ */
+  .menu-list{max-width:860px;margin:0 auto}
+  .acc{border:1px solid var(--line-dark);border-radius:16px;margin-bottom:14px;overflow:hidden;background:#fff;
+    box-shadow:0 16px 40px -34px rgba(0,0,0,.5)}
+  .acc-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:20px 22px;background:transparent;border:none;cursor:pointer;text-align:left;font-family:inherit}
+  .acc-head .t{display:flex;align-items:center;gap:14px}
+  .acc-head .t .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:16px;
+    background:linear-gradient(180deg,var(--amber),var(--orange-deep));color:#231206;flex:0 0 auto}
+  .acc-head h3{font-size:1.12rem;color:var(--ink)}
+  .acc-head .cn{font-family:var(--font-cn);font-weight:700;color:var(--orange-deep);font-size:.86rem}
+  .acc-head .chev{color:var(--orange-deep);transition:transform .4s var(--ease);font-size:15px}
+  .acc.open .acc-head .chev{transform:rotate(180deg)}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+  .acc-body-inner{padding:0 22px 8px}
+  .m-item{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-top:1px dashed var(--line-dark)}
+  .m-item .mi-name{font-weight:700;color:var(--ink)}
+  .m-item .mi-name .cn{font-family:var(--font-cn);font-weight:700;color:var(--ink-soft);font-size:.86rem;margin-left:8px}
+  .m-item .mi-desc{font-size:.84rem;color:var(--ink-soft);flex:1;min-width:120px}
+  .m-item .dots{flex:1;border-bottom:1px dotted rgba(27,18,11,.25);transform:translateY(-4px);min-width:20px}
+  .m-item .mi-price{font-weight:900;color:var(--orange-deep);white-space:nowrap}
+  .flavor-row{display:flex;flex-wrap:wrap;gap:10px;padding:16px 0 6px}
+  .flavor-row .fl{padding:8px 14px;border-radius:999px;background:rgba(247,148,29,.12);color:var(--brown);
+    font-weight:700;font-size:.86rem;border:1px solid rgba(247,148,29,.28)}
+  .flavor-row .fl .cn{font-family:var(--font-cn);margin-right:6px;color:var(--orange-deep)}
+  .menu-note{text-align:center;margin-top:22px;font-size:.86rem;color:var(--ink-soft)}
+
+  /* ============ GALLERY ============ */
+  .gallery{columns:3;column-gap:16px}
+  .gallery figure{break-inside:avoid;margin:0 0 16px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;
+    box-shadow:var(--shadow)}
+  .gallery img{width:100%;transition:transform .7s var(--ease);will-change:transform}
+  .gallery figure::after{content:'\f00e';font-family:'Font Awesome 6 Free';font-weight:900;
+    position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:22px;
+    background:linear-gradient(180deg,rgba(20,11,6,.1),rgba(20,11,6,.5));opacity:0;transition:opacity .4s}
+  .gallery figure:hover img{transform:scale(1.08)}
+  .gallery figure:hover::after{opacity:1}
+
+  /* lightbox */
+  #lightbox{position:fixed;inset:0;z-index:1500;background:rgba(10,6,3,.95);
+    display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s}
+  #lightbox.open{opacity:1;visibility:visible}
+  #lightbox img{max-width:90vw;max-height:82vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);
+    transform:scale(.96);transition:transform .4s var(--ease)}
+  #lightbox.open img{transform:scale(1)}
+  .lb-btn{position:absolute;background:rgba(251,243,230,.1);border:1px solid var(--line);color:var(--cream);
+    width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:18px;display:grid;place-items:center;
+    transition:background .25s,transform .25s}
+  .lb-btn:hover{background:var(--orange);color:#231206;transform:scale(1.08)}
+  .lb-close{top:24px;right:24px}
+  .lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:20px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--cream-dim);
+    font-size:.82rem;font-weight:700;letter-spacing:.16em}
+
+  /* ============ REVIEWS ============ */
+  .rev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .rev{background:linear-gradient(180deg,rgba(251,243,230,.06),rgba(251,243,230,.02));
+    border:1px solid var(--line);border-radius:18px;padding:24px 22px;transition:transform .45s var(--ease),border-color .45s}
+  .rev:hover{transform:translateY(-6px);border-color:rgba(247,148,29,.4)}
+  .rev .stars{color:var(--amber);font-size:.9rem;margin-bottom:12px;letter-spacing:2px}
+  .rev p{font-size:.98rem;color:var(--cream);line-height:1.5;margin-bottom:16px}
+  .rev .who{display:flex;align-items:center;gap:10px}
+  .rev .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#231206;
+    background:linear-gradient(180deg,var(--amber),var(--orange-deep));flex:0 0 auto}
+  .rev .who b{font-size:.9rem}
+  .rev .who small{display:block;color:var(--cream-faint);font-size:.74rem}
+  .rev-cta{margin-top:30px;text-align:center;padding:30px;border:1.5px dashed var(--line);border-radius:20px;
+    background:rgba(247,148,29,.05)}
+  .rev-cta h3{font-size:1.3rem;margin-bottom:8px;color:var(--cream)}
+  .rev-cta p{color:var(--cream-dim);margin-bottom:18px}
+
+  /* ============ FRESH BATCH ============ */
+  .fresh{position:relative;overflow:hidden;isolation:isolate;padding:clamp(90px,14vw,170px) 0}
+  .fresh-bg{position:absolute;inset:-8%;z-index:-2;
+    background:url('assets/images/linyu-dish-golden.jpg') center/cover;transform:scale(1.1);will-change:transform}
+  .fresh-tint{position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,rgba(15,9,5,.78),rgba(15,9,5,.62)),radial-gradient(70% 60% at 70% 40%,rgba(247,148,29,.25),transparent)}
+  .fresh-inner{max-width:640px}
+  .fresh h2{margin:16px 0 18px}
+  .fresh p{color:var(--cream-dim);font-size:1.06rem;margin-bottom:16px}
+  .fresh .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .fresh .chips span{padding:8px 14px;border-radius:999px;background:rgba(28,17,10,.55);border:1px solid var(--line);
+    font-weight:700;font-size:.84rem;color:var(--cream)}
+  .fresh .chips i{color:var(--amber);margin-right:6px}
+
+  /* ============ VISIT ============ */
+  .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+  .vcard{background:linear-gradient(180deg,rgba(251,243,230,.06),rgba(251,243,230,.02));
+    border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+  .vcard h3{font-size:1.3rem;margin-bottom:6px}
+  .status{display:inline-flex;align-items:center;gap:.5em;padding:7px 14px;border-radius:999px;
+    background:rgba(143,208,120,.14);border:1px solid rgba(143,208,120,.4);color:#a9e08c;
+    font-weight:800;font-size:.82rem;margin-bottom:18px;align-self:flex-start}
+  .status .pulse{width:9px;height:9px;border-radius:50%;background:#8fd076;box-shadow:0 0 0 0 rgba(143,208,120,.6);
+    animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,208,120,.6)}70%{box-shadow:0 0 0 10px rgba(143,208,120,0)}100%{box-shadow:0 0 0 0 rgba(143,208,120,0)}}
+  .hours-row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:.94rem}
+  .hours-row span:first-child{color:var(--cream-dim)}
+  .hours-row b{color:var(--cream)}
+  .hours-note{margin-top:14px;font-size:.8rem;color:var(--cream-faint)}
+  .map-card{border-radius:22px;overflow:hidden;border:1px solid var(--line);position:relative;min-height:280px;
+    background:url('assets/images/linyu-storefront-full.jpg') center/cover;display:flex;align-items:flex-end}
+  .map-card .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,9,5,.15),rgba(15,9,5,.85))}
+  .map-card .info{position:relative;z-index:2;padding:24px;width:100%}
+  .map-card .info .tag{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:800}
+  .map-card .info h4{font-size:1.2rem;margin:6px 0 4px}
+  .map-card .info p{color:var(--cream-dim);font-size:.9rem}
+
+  .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  .ccard{background:linear-gradient(180deg,rgba(251,243,230,.06),rgba(251,243,230,.02));
+    border:1px solid var(--line);border-radius:18px;padding:24px 20px;transition:transform .4s var(--ease),border-color .4s}
+  .ccard:hover{transform:translateY(-5px);border-color:rgba(247,148,29,.4)}
+  .ccard .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:18px;margin-bottom:14px;
+    background:linear-gradient(180deg,rgba(255,181,61,.2),rgba(232,114,11,.12));color:var(--amber);border:1px solid rgba(247,148,29,.25)}
+  .ccard h4{font-size:1rem;margin-bottom:4px}
+  .ccard p{font-size:.88rem;color:var(--cream-dim);word-break:break-word}
+  .ccard .soon{font-size:.72rem;color:var(--cream-faint);font-style:italic}
+
+  .visit-cta{margin-top:34px;text-align:center;padding:clamp(34px,6vw,56px);border-radius:24px;
+    background:linear-gradient(120deg,var(--red),var(--orange-deep));position:relative;overflow:hidden}
+  .visit-cta::after{content:'\f805';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;
+    right:-10px;bottom:-30px;font-size:180px;color:rgba(255,255,255,.08)}
+  .visit-cta h2{color:#fff9ef;position:relative;z-index:2}
+  .visit-cta p{color:rgba(255,249,239,.9);margin:12px 0 22px;position:relative;z-index:2}
+  .visit-cta .btn{position:relative;z-index:2}
+  .visit-cta .btn-primary{background:#fff9ef;color:var(--red)}
+  .visit-cta .btn-ghost{border-color:rgba(255,255,255,.6);color:#fff9ef}
+
+  /* ============ SISTERS ============ */
+  .sisters .sec-head{margin-left:auto;margin-right:auto;text-align:center}
+  .sister-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .sister{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:20px;
+    background:linear-gradient(180deg,rgba(251,243,230,.05),rgba(251,243,230,.02));border:1px solid var(--line);
+    position:relative;overflow:hidden;transition:transform .45s var(--ease),border-color .45s}
+  .sister::before{content:'';position:absolute;inset:0;background:radial-gradient(70% 60% at 30% 0%,rgba(247,148,29,.14),transparent 60%);opacity:0;transition:opacity .45s}
+  .sister:hover{transform:translateY(-6px);border-color:rgba(247,148,29,.4)}
+  .sister:hover::before{opacity:1}
+  .sister .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:20px;
+    background:linear-gradient(180deg,rgba(255,181,61,.2),rgba(232,114,11,.12));color:var(--amber);border:1px solid rgba(247,148,29,.25)}
+  .sister h3{font-size:1.1rem;color:var(--cream)}
+  .sister h3 .cn{display:block;font-family:var(--font-cn);font-size:.86rem;color:var(--amber);font-weight:700;margin-top:2px}
+  .sister p{font-size:.88rem;color:var(--cream-dim);flex:1}
+  .sister .go{display:inline-flex;align-items:center;gap:.5em;font-weight:800;font-size:.82rem;color:var(--amber)}
+  .sister:hover .go i{transform:translateX(4px)}
+  .sister .go i{transition:transform .3s}
+  .sister.soon{opacity:.85}
+  .sister.soon .tag{position:absolute;top:16px;right:16px;font-size:.62rem;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--cream-faint);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--bg-2);padding:clamp(56px,8vw,84px) 0 40px;border-top:1px solid var(--line)}
+  .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:flex-start;margin-bottom:40px}
+  .foot-brand{max-width:360px}
+  .foot-brand .logo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .foot-brand .logo .mark{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,var(--pink),#b7215f);color:#fff;font-size:18px}
+  .foot-brand .logo .cn{font-family:var(--font-cn);font-weight:900;font-size:1.3rem}
+  .foot-brand .logo .en{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:800}
+  .foot-brand p{color:var(--cream-dim);font-size:.92rem}
+  .foot-tag{display:inline-flex;gap:8px;margin-top:14px;font-weight:900;text-transform:uppercase;font-size:.82rem;color:var(--amber);letter-spacing:.06em}
+  .foot-nav{display:flex;flex-wrap:wrap;gap:26px}
+  .foot-col h5{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-faint);margin-bottom:14px;font-weight:800}
+  .foot-col a,.foot-col p{display:block;color:var(--cream-dim);font-size:.9rem;margin-bottom:9px;transition:color .2s}
+  .foot-col a:hover{color:var(--amber)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
+    color:var(--cream-faint);font-size:.82rem}
+  .foot-bottom .socials{display:flex;gap:10px}
+  .foot-bottom .socials a{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--cream-dim);transition:.25s}
+  .foot-bottom .socials a:hover{background:var(--orange);color:#231206;border-color:var(--orange)}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1000px){
+    .menu-grid,.feat-grid,.rev-grid,.contact-grid,.sister-grid{grid-template-columns:repeat(2,1fr)}
+    .gallery{columns:2}
+    .about-grid,.visit-grid{grid-template-columns:1fr}
+    .about-media{max-width:440px;margin:0 auto}
+  }
+  @media (max-width:720px){
+    .nav-links{display:none}
+    .hamburger{display:grid;place-items:center}
+    .nav-cta{display:none}
+    .stats{grid-template-columns:1fr;gap:12px}
+    .menu-grid,.feat-grid,.rev-grid,.contact-grid,.sister-grid{grid-template-columns:1fr}
+    .gallery{columns:1}
+    .about-list{grid-template-columns:1fr}
+    .hero-inner{padding-top:130px}
+    .brand .en{display:none}
+  }
+  @media (max-width:400px){
+    .lang{display:none}
+  }
+</style>
+
+<!-- ===================== PRELOADER ===================== -->
+<div id="preloader" aria-hidden="true">
+  <div class="fryer">
+    <div class="ring"></div>
+    <div class="drum">🍗</div>
+    <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+  </div>
+  <div class="preload-name cn">临榆炸鸡腿</div>
+  <div class="preload-sub">Golden · Crispy · Fresh</div>
+</div>
+
+<div id="progress"></div>
+
+<!-- ===================== NAV ===================== -->
+<nav id="nav" aria-label="Primary">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="Lin Yu Fried Chicken home">
+      <span class="mark"><i class="fa-solid fa-drumstick-bite"></i></span>
+      <span class="stack">
+        <span class="cn">临榆炸鸡腿</span>
+        <span class="en">Lin Yu Fried Chicken</span>
+      </span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="../index.html" style="color:var(--amber);font-weight:700" aria-label="Back to Streetly"><i class="fa-solid fa-arrow-left"></i> Streetly</a>
+      <a href="#home" data-en="Home" data-zh="首页">Home</a>
+      <a href="#about" data-en="About" data-zh="关于">About</a>
+      <a href="#menu" data-en="Menu" data-zh="菜单">Menu</a>
+      <a href="#gallery" data-en="Gallery" data-zh="相册">Gallery</a>
+      <a href="#reviews" data-en="Reviews" data-zh="评价">Reviews</a>
+      <a href="#visit" data-en="Visit" data-zh="到店">Visit</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button data-lang="en" class="active">EN</button>
+        <button data-lang="zh" class="cn">中文</button>
+      </div>
+      <a href="#" data-order class="btn btn-primary nav-cta" data-en="Order Now" data-zh="立即下单">Order Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- mobile menu -->
+<div id="mobileMenu" aria-hidden="true">
+  <button class="m-close" id="mClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+  <a href="../index.html" style="color:var(--amber)"><i class="fa-solid fa-arrow-left"></i> Streetly</a>
+  <a href="#home" data-en="Home" data-zh="首页">Home</a>
+  <a href="#about" data-en="About" data-zh="关于">About</a>
+  <a href="#menu" data-en="Menu" data-zh="菜单">Menu</a>
+  <a href="#gallery" data-en="Gallery" data-zh="相册">Gallery</a>
+  <a href="#reviews" data-en="Reviews" data-zh="评价">Reviews</a>
+  <a href="#visit" data-en="Visit" data-zh="到店">Visit</a>
+  <a href="#" data-order class="btn btn-primary m-cta" data-en="Order Now" data-zh="立即下单">Order Now</a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-tint"></div>
+  <div class="hero-heat" id="heroHeat" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow kicker reveal"><i class="fa-solid fa-fire"></i> <span data-en="Authentic Shanghai Street Food" data-zh="正宗上海街头美食">Authentic Shanghai Street Food</span></span>
+    <div class="hero-cn reveal" data-d="1">临榆炸鸡腿</div>
+    <h1 class="display reveal" data-d="1">
+      <span class="l1" data-en="Lin Yu" data-zh="临榆">Lin Yu</span>
+      <span class="l2" data-en="Fried Chicken" data-zh="炸鸡腿">Fried Chicken</span>
+    </h1>
+    <div class="hero-tag reveal" data-d="2">
+      <span data-en="Golden." data-zh="金黄。">Golden.</span><span class="dot">•</span>
+      <span data-en="Crispy." data-zh="酥脆。">Crispy.</span><span class="dot">•</span>
+      <span data-en="Freshly Fried." data-zh="现炸出锅。">Freshly Fried.</span>
+    </div>
+    <div class="hero-cta reveal" data-d="3">
+      <a href="#" data-order class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> <span data-en="Order Now" data-zh="立即下单">Order Now</span></a>
+      <a href="#menu" class="btn btn-ghost"><i class="fa-solid fa-utensils"></i> <span data-en="Explore Our Menu" data-zh="查看菜单">Explore Our Menu</span></a>
+    </div>
+    <div class="hero-badges reveal" data-d="4">
+      <span class="hbadge"><i class="fa-solid fa-award"></i> <span data-en="Heritage frying craft" data-zh="非遗炸制技艺">Heritage frying craft</span></span>
+      <span class="hbadge"><i class="fa-solid fa-store"></i> <span data-en="6,500+ stores nationwide" data-zh="全国门店 6,500+">6,500+ stores nationwide</span></span>
+      <span class="hbadge"><i class="fa-solid fa-location-dot"></i> <span data-en="Tongji University · Shanghai" data-zh="同济大学店 · 上海">Tongji University · Shanghai</span></span>
+    </div>
+  </div>
+  <a href="#about" class="scrollcue" aria-label="Scroll down">
+    <span class="mouse"></span>
+    <span data-en="Scroll" data-zh="向下滑动">Scroll</span>
+  </a>
+</header>
+
+<!-- ===================== MARQUEE ===================== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Golden <i class="fa-solid fa-drumstick-bite"></i> Crispy <i class="fa-solid fa-fire"></i> Freshly Fried <i class="fa-solid fa-bolt"></i> 临榆炸鸡腿 <i class="fa-solid fa-drumstick-bite"></i> Loved by Locals <i class="fa-solid fa-heart"></i> Fried Fresh All Day <i class="fa-solid fa-fire"></i>&nbsp;</span>
+    <span>Golden <i class="fa-solid fa-drumstick-bite"></i> Crispy <i class="fa-solid fa-fire"></i> Freshly Fried <i class="fa-solid fa-bolt"></i> 临榆炸鸡腿 <i class="fa-solid fa-drumstick-bite"></i> Loved by Locals <i class="fa-solid fa-heart"></i> Fried Fresh All Day <i class="fa-solid fa-fire"></i>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="band band-light" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="eyebrow on-light reveal"><i class="fa-solid fa-drumstick-bite"></i> <span data-en="Our Story" data-zh="我们的故事">Our Story</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Shanghai's crispiest craving" data-zh="上海最酥脆的诱惑">Shanghai's crispiest craving</h2>
+      <p class="reveal" data-d="1" data-en="Lin Yu Fried Chicken has become a go-to for students, night-owls and locals chasing that perfect crunch. Every drumstick is fried fresh in small batches throughout the day — never sitting, never soggy, always golden." data-zh="临榆炸鸡腿早已成为学生、夜归人和街坊邻里心中的那一口酥脆。每一只鸡腿都全天现炸、小批量出锅——不隔夜、不回软，永远金黄酥脆。">
+        Lin Yu Fried Chicken has become a go-to for students, night-owls and locals chasing that perfect crunch. Every drumstick is fried fresh in small batches throughout the day — never sitting, never soggy, always golden.
+      </p>
+      <p class="reveal" data-d="2" data-en="A thin, shatter-crisp coating gives way to juicy, tender meat inside — the signature that has made the recipe a recognised piece of regional frying heritage, now served fast from a bright little window near Tongji University." data-zh="薄如纸的脆皮一咬即碎，里面是多汁鲜嫩的鸡肉——正是这份招牌让它成为区级非遗炸制技艺，如今在同济大学旁那扇明亮的小窗口，快速出餐。">
+        A thin, shatter-crisp coating gives way to juicy, tender meat inside — the signature that has made the recipe a recognised piece of regional frying heritage, now served fast from a bright little window near Tongji University.
+      </p>
+      <ul class="about-list reveal" data-d="2">
+        <li><i class="fa-solid fa-check"></i> <span data-en="Fried fresh in small batches" data-zh="小批量现炸">Fried fresh in small batches</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-en="Crispy golden coating" data-zh="金黄酥脆外皮">Crispy golden coating</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-en="Juicy, tender meat" data-zh="鲜嫩多汁鸡肉">Juicy, tender meat</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-en="Traditional heritage recipe" data-zh="传统非遗配方">Traditional heritage recipe</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-en="Fast, friendly service" data-zh="快速热情出餐">Fast, friendly service</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-en="Loved by students & locals" data-zh="学生街坊都爱">Loved by students & locals</span></li>
+      </ul>
+    </div>
+    <div class="about-media reveal" data-d="2">
+      <div class="frame"><img src="assets/images/linyu-sign.jpg" alt="Lin Yu Fried Chicken glowing orange storefront sign" loading="lazy" /></div>
+      <div class="pill">
+        <div>
+          <div class="big cn">3.1亿+</div>
+        </div>
+        <div>
+          <small data-en="Signature drumsticks" data-zh="招牌炸鸡腿">Signature drumsticks</small>
+          <small data-en="sold every year" data-zh="每年售出">sold every year</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat reveal"><div class="num" data-count="6500" data-suffix="+">0</div><div class="lbl" data-en="Stores nationwide" data-zh="全国门店">Stores nationwide</div></div>
+      <div class="stat reveal" data-d="1"><div class="num" data-count="310" data-suffix="M+">0</div><div class="lbl" data-en="Drumsticks sold / year" data-zh="每年售出鸡腿">Drumsticks sold / year</div></div>
+      <div class="stat reveal" data-d="2"><div class="num" data-count="5" data-suffix="">0</div><div class="lbl" data-en="Signature flavours" data-zh="招牌口味">Signature flavours</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SIGNATURE MENU ===================== -->
+<section class="band" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><i class="fa-solid fa-star"></i> <span data-en="Signature Menu" data-zh="招牌菜单">Signature Menu</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Fried to order, gone in minutes" data-zh="现点现炸，分分钟卖光">Fried to order, gone in minutes</h2>
+      <p class="reveal" data-d="2" data-en="The line-up locals queue for — golden, glistening and impossibly crunchy. Tap any dish to feel the crunch." data-zh="街坊排队只为这几样——金黄油亮、酥到不行。每一样都值得一试。">The line-up locals queue for — golden, glistening and impossibly crunchy.</p>
+    </div>
+    <div class="menu-grid">
+
+      <article class="dish reveal">
+        <div class="dish-img">
+          <span class="badge"><i class="fa-solid fa-crown"></i> Best Seller</span>
+          <span class="dish-price">¥16</span>
+          <img src="assets/images/linyu-dish-leg.jpg" alt="Signature fried chicken leg, golden and crispy" loading="lazy" />
+        </div>
+        <div class="dish-body">
+          <h3 data-en="Signature Fried Chicken Leg" data-zh="招牌炸鸡腿">Signature Fried Chicken Leg</h3>
+          <div class="cn">招牌炸鸡腿</div>
+          <p data-en="The one that built the brand — thin, shatter-crisp skin, juicy all the way through." data-zh="成就品牌的那一只——薄脆外皮，鲜嫩多汁到底。">The one that built the brand — thin, shatter-crisp skin, juicy all the way through.</p>
+        </div>
+      </article>
+
+      <article class="dish reveal" data-d="1">
+        <div class="dish-img">
+          <span class="badge"><i class="fa-solid fa-crown"></i> Best Seller</span>
+          <span class="dish-price">¥15</span>
+          <img src="assets/images/linyu-dish-drumstick.jpg" alt="Crispy pistol drumsticks fresh from the fryer" loading="lazy" />
+        </div>
+        <div class="dish-body">
+          <h3 data-en="Crispy Pistol Drumstick" data-zh="脆皮手枪腿">Crispy Pistol Drumstick</h3>
+          <div class="cn">临榆脆皮手枪腿</div>
+          <p data-en="A whole boned drumstick with a handle — crunchy outside, hot and tender inside." data-zh="整只去骨手枪腿，一手拿着吃——外酥里嫩，热气腾腾。">A whole boned drumstick with a handle — crunchy outside, hot and tender inside.</p>
+        </div>
+      </article>
+
+      <article class="dish reveal" data-d="2">
+        <div class="dish-img">
+          <span class="dish-price">¥6</span>
+          <img src="assets/images/linyu-dish-wings.jpg" alt="Golden crispy chicken wings" loading="lazy" />
+        </div>
+        <div class="dish-body">
+          <h3 data-en="Golden Chicken Wings" data-zh="黄金鸡翅中">Golden Chicken Wings</h3>
+          <div class="cn">黄金鸡翅中</div>
+          <p data-en="Mid-joint wings fried to a deep gold — snackable, shareable, addictive." data-zh="金黄酥脆的翅中——越吃越上瘾，最适合分享。">Mid-joint wings fried to a deep gold — snackable, shareable, addictive.</p>
+        </div>
+      </article>
+
+      <article class="dish reveal">
+        <div class="dish-img">
+          <span class="dish-price">¥14</span>
+          <img src="assets/images/linyu-dish-golden.jpg" alt="Golden fried chicken strips" loading="lazy" />
+        </div>
+        <div class="dish-body">
+          <h3 data-en="Golden Chicken Strips" data-zh="黄金鸡肉条">Golden Chicken Strips</h3>
+          <div class="cn">黄金鸡肉条</div>
+          <p data-en="Tender boneless strips in a crisp golden crumb — easy to eat, hard to stop." data-zh="去骨鸡柳裹上金黄脆衣——好入口，停不下来。">Tender boneless strips in a crisp golden crumb — easy to eat, hard to stop.</p>
+        </div>
+      </article>
+
+      <article class="dish reveal" data-d="1">
+        <div class="dish-img">
+          <span class="badge spicy"><i class="fa-solid fa-pepper-hot"></i> Spicy</span>
+          <span class="dish-price">¥12.5</span>
+          <img src="assets/images/linyu-dish-spicy.jpg" alt="Sichuan spicy fried chicken" loading="lazy" />
+        </div>
+        <div class="dish-body">
+          <h3 data-en="Sichuan Spicy Fried Chicken" data-zh="川香麻辣炸鸡">Sichuan Spicy Fried Chicken</h3>
+          <div class="cn">川香麻辣</div>
+          <p data-en="Tossed in numbing chilli spice — a fiery kick for the bold." data-zh="裹上川香麻辣调味——够劲够爽，辣味爱好者必点。">Tossed in numbing chilli spice — a fiery kick for the bold.</p>
+        </div>
+      </article>
+
+      <article class="dish reveal" data-d="2">
+        <div class="dish-img">
+          <span class="dish-price">¥11</span>
+          <img src="assets/images/linyu-dish-strips.jpg" alt="Golden crispy chicken cartilage" loading="lazy" />
+        </div>
+        <div class="dish-body">
+          <h3 data-en="Golden Chicken Cartilage" data-zh="黄金鸡叉骨">Golden Chicken Cartilage</h3>
+          <div class="cn">黄金鸡叉骨</div>
+          <p data-en="Crunchy little wishbones with a satisfying bite — a night-market classic." data-zh="嘎嘣脆的鸡叉骨——越嚼越香，夜市经典。">Crunchy little wishbones with a satisfying bite — a night-market classic.</p>
+        </div>
+      </article>
+
+    </div>
+    <div style="text-align:center;margin-top:34px" class="reveal">
+      <a href="#fullmenu" class="btn btn-ghost"><span data-en="See the full menu & prices" data-zh="查看完整菜单和价格">See the full menu & prices</span> <i class="fa-solid fa-arrow-down"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY LOVE US ===================== -->
+<section class="band" id="why" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><i class="fa-solid fa-heart"></i> <span data-en="Why People Love Us" data-zh="为什么爱我们">Why People Love Us</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Six reasons the line never stops" data-zh="排队不停的六个理由">Six reasons the line never stops</h2>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="ic"><i class="fa-solid fa-fire"></i></div><h3 data-en="Fried Fresh Every Day" data-zh="每天现炸">Fried Fresh Every Day</h3><p data-en="Small batches all day long, so what you get is always hot and just-cooked." data-zh="全天小批量现炸，到手永远是刚出锅的滚烫美味。">Small batches all day long, so what you get is always hot and just-cooked.</p></div>
+      <div class="feat reveal" data-d="1"><div class="ic"><i class="fa-solid fa-drumstick-bite"></i></div><h3 data-en="Crispy Outside, Juicy Inside" data-zh="外酥里嫩">Crispy Outside, Juicy Inside</h3><p data-en="That signature shatter-crisp coating over meat that stays tender and juicy." data-zh="招牌薄脆外皮，包裹鲜嫩多汁的鸡肉。">That signature shatter-crisp coating over meat that stays tender and juicy.</p></div>
+      <div class="feat reveal" data-d="2"><div class="ic"><i class="fa-solid fa-bolt"></i></div><h3 data-en="Fast Service" data-zh="出餐超快">Fast Service</h3><p data-en="Order, grab, go. Perfect between classes or on a late-night run." data-zh="点单、拿走、开吃。课间或深夜宵夜都刚刚好。">Order, grab, go. Perfect between classes or on a late-night run.</p></div>
+      <div class="feat reveal"><div class="ic"><i class="fa-solid fa-bowl-rice"></i></div><h3 data-en="Authentic Chinese Flavour" data-zh="正宗中式风味">Authentic Chinese Flavour</h3><p data-en="From original to cumin, sweet plum, spicy and Sichuan mala — real street-food seasoning." data-zh="原味、孜然、甘梅、香辣到川香麻辣——地道的街头风味。">From original to cumin, sweet plum, spicy and Sichuan mala — real street-food seasoning.</p></div>
+      <div class="feat reveal" data-d="1"><div class="ic"><i class="fa-solid fa-people-group"></i></div><h3 data-en="Local Favourite" data-zh="街坊最爱">Local Favourite</h3><p data-en="A neighbourhood staple near Tongji University, loved by students and residents alike." data-zh="同济大学旁的街坊食堂，学生居民都爱。">A neighbourhood staple near Tongji University, loved by students and residents alike.</p></div>
+      <div class="feat reveal" data-d="2"><div class="ic"><i class="fa-solid fa-star"></i></div><h3 data-en="Thousands of Happy Customers" data-zh="无数回头客">Thousands of Happy Customers</h3><p data-en="Part of a beloved brand with 6,500+ stores and hundreds of millions served." data-zh="隶属拥有 6,500+ 门店、售出数亿份的人气品牌。">Part of a beloved brand with 6,500+ stores and hundreds of millions served.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FULL MENU ===================== -->
+<section class="band band-light" id="fullmenu">
+  <div class="wrap">
+    <div class="sec-head" style="margin-left:auto;margin-right:auto;text-align:center">
+      <span class="eyebrow on-light reveal"><i class="fa-solid fa-list"></i> <span data-en="The Full Menu" data-zh="完整菜单">The Full Menu</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Everything on the board" data-zh="菜单全览">Everything on the board</h2>
+      <p class="reveal" data-d="2" data-en="Real prices, straight from the shop window. Pick your piece, pick your flavour." data-zh="真实价格，直接来自店面菜单。选好部位，再选口味。">Real prices, straight from the shop window. Pick your piece, pick your flavour.</p>
+    </div>
+    <div class="menu-list">
+
+      <div class="acc open">
+        <button class="acc-head" aria-expanded="true">
+          <span class="t"><span class="ico"><i class="fa-solid fa-crown"></i></span><span><h3 data-en="Signatures" data-zh="招牌系列">Signatures</h3><span class="cn">招牌热卖</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="m-item"><span class="mi-name">Signature Fried Chicken Leg <span class="cn">招牌炸鸡腿</span></span><span class="dots"></span><span class="mi-price">¥16</span></div>
+            <div class="m-item"><span class="mi-name">Crispy Pistol Drumstick <span class="cn">临榆脆皮手枪腿</span></span><span class="dots"></span><span class="mi-price">¥15</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" aria-expanded="false">
+          <span class="t"><span class="ico"><i class="fa-solid fa-drumstick-bite"></i></span><span><h3 data-en="Golden Series" data-zh="黄金系列">Golden Series</h3><span class="cn">黄金系列</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="m-item"><span class="mi-name">Golden Chicken Strips <span class="cn">黄金鸡肉条</span></span><span class="dots"></span><span class="mi-price">¥14</span></div>
+            <div class="m-item"><span class="mi-name">Golden Crispy Bone Chicken <span class="cn">黄金香骨鸡</span></span><span class="dots"></span><span class="mi-price">¥12.5</span></div>
+            <div class="m-item"><span class="mi-name">Golden Chicken Cartilage <span class="cn">黄金鸡叉骨</span></span><span class="dots"></span><span class="mi-price">¥11</span></div>
+            <div class="m-item"><span class="mi-name">Golden Chicken Wings <span class="cn">黄金鸡翅中</span></span><span class="dots"></span><span class="mi-price">¥6</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" aria-expanded="false">
+          <span class="t"><span class="ico"><i class="fa-solid fa-bowl-food"></i></span><span><h3 data-en="Sides & Snacks" data-zh="小食">Sides & Snacks</h3><span class="cn">人气小食</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="m-item"><span class="mi-name">Sweet Plum Sweet-Potato Fries <span class="cn">甘梅地瓜条</span></span><span class="dots"></span><span class="mi-price">¥10</span></div>
+            <div class="m-item"><span class="mi-name">Tofu-Skin Chicken Roll <span class="cn">豆皮鸡肉卷</span></span><span class="dots"></span><span class="mi-price">¥12.5</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" aria-expanded="false">
+          <span class="t"><span class="ico"><i class="fa-solid fa-pepper-hot"></i></span><span><h3 data-en="Choose Your Flavour" data-zh="选口味">Choose Your Flavour</h3><span class="cn">口味任选</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="flavor-row">
+              <span class="fl"><span class="cn">原味</span> Original</span>
+              <span class="fl"><span class="cn">孜然</span> Cumin</span>
+              <span class="fl"><span class="cn">甘梅</span> Sweet Plum</span>
+              <span class="fl"><span class="cn">香辣</span> Spicy</span>
+              <span class="fl"><span class="cn">川香麻辣</span> Sichuan Mala</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc">
+        <button class="acc-head" aria-expanded="false">
+          <span class="t"><span class="ico"><i class="fa-solid fa-mug-hot"></i></span><span><h3 data-en="Drinks" data-zh="饮品">Drinks</h3><span class="cn">饮品</span></span></span>
+          <i class="fa-solid fa-chevron-down chev"></i>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="m-item"><span class="mi-name">Soft Drinks & Cold Bottles <span class="cn">汽水 / 瓶装饮料</span></span><span class="dots"></span><span class="mi-price soon" style="color:var(--ink-soft);font-style:italic;font-weight:600" data-en="Ask in store" data-zh="到店询问">Ask in store</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <p class="menu-note reveal" data-en="Prices shown are from the shop's display board and may vary. Full drink list confirmed soon." data-zh="以上价格来自店面菜单，可能会有调整。完整饮品列表即将更新。">Prices shown are from the shop's display board and may vary. Full drink list confirmed soon.</p>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section class="band" id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><i class="fa-solid fa-camera"></i> <span data-en="Gallery" data-zh="相册">Gallery</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Straight from the fryer" data-zh="锅气十足">Straight from the fryer</h2>
+      <p class="reveal" data-d="2" data-en="Tap any photo to view it full-screen." data-zh="点击任意照片查看大图。">Tap any photo to view it full-screen.</p>
+    </div>
+    <div class="gallery reveal" id="gallery-grid">
+      <figure><img src="assets/images/linyu-hero.jpg" alt="Lin Yu Fried Chicken glowing storefront at night" loading="lazy" /></figure>
+      <figure><img src="assets/images/linyu-dish-drumstick.jpg" alt="Fresh fried drumsticks with tongs" loading="lazy" /></figure>
+      <figure><img src="assets/images/linyu-storefront-full.jpg" alt="Full Lin Yu storefront with menu boards" loading="lazy" /></figure>
+      <figure><img src="assets/images/linyu-dish-golden.jpg" alt="Pile of golden fried chicken" loading="lazy" /></figure>
+      <figure><img src="assets/images/linyu-window.jpg" alt="Order window with best-seller menu board" loading="lazy" /></figure>
+      <figure><img src="assets/images/linyu-dish-spicy.jpg" alt="Spicy fried chicken on the rack" loading="lazy" /></figure>
+      <figure><img src="assets/images/linyu-sign.jpg" alt="Lin Yu Fried Chicken orange sign close-up" loading="lazy" /></figure>
+      <figure><img src="assets/images/linyu-case1.jpg" alt="Warm-lit display case full of fried chicken" loading="lazy" /></figure>
+      <figure><img src="assets/images/linyu-dish-wings.jpg" alt="Golden crispy chicken wings" loading="lazy" /></figure>
+      <figure><img src="assets/images/linyu-window2.jpg" alt="Storefront window with digital menu" loading="lazy" /></figure>
+      <figure><img src="assets/images/linyu-lightbox.jpg" alt="Signature drumstick lightbox poster" loading="lazy" /></figure>
+      <figure><img src="assets/images/linyu-case3.jpg" alt="Chef serving fried chicken under heat lamps" loading="lazy" /></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REVIEWS ===================== -->
+<section class="band" id="reviews" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><i class="fa-solid fa-comment-dots"></i> <span data-en="Customer Reviews" data-zh="顾客评价">Customer Reviews</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Loved by Shanghai" data-zh="上海人都爱">Loved by Shanghai</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal"><div class="stars">★★★★★</div><p data-en="&ldquo;The crispiest fried chicken I've had in Shanghai.&rdquo;" data-zh="&ldquo;我在上海吃过最酥脆的炸鸡。&rdquo;">&ldquo;The crispiest fried chicken I've had in Shanghai.&rdquo;</p><div class="who"><span class="av">L</span><div><b data-en="Lena W." data-zh="Lena W.">Lena W.</b><small data-en="Student" data-zh="学生">Student</small></div></div></div>
+      <div class="rev reveal" data-d="1"><div class="stars">★★★★★</div><p data-en="&ldquo;Perfectly seasoned and incredibly juicy.&rdquo;" data-zh="&ldquo;调味恰到好处，鸡肉超级多汁。&rdquo;">&ldquo;Perfectly seasoned and incredibly juicy.&rdquo;</p><div class="who"><span class="av">K</span><div><b data-en="Kai Z." data-zh="Kai Z.">Kai Z.</b><small data-en="Local resident" data-zh="本地居民">Local resident</small></div></div></div>
+      <div class="rev reveal" data-d="2"><div class="stars">★★★★★</div><p data-en="&ldquo;My favourite late-night snack, hands down.&rdquo;" data-zh="&ldquo;这就是我心中的深夜宵夜第一名。&rdquo;">&ldquo;My favourite late-night snack, hands down.&rdquo;</p><div class="who"><span class="av">M</span><div><b data-en="Ming H." data-zh="Ming H.">Ming H.</b><small data-en="Regular" data-zh="常客">Regular</small></div></div></div>
+      <div class="rev reveal" data-d="3"><div class="stars">★★★★★</div><p data-en="&ldquo;You can't visit Shanghai without trying this.&rdquo;" data-zh="&ldquo;来上海不吃这个，等于白来。&rdquo;">&ldquo;You can't visit Shanghai without trying this.&rdquo;</p><div class="who"><span class="av">S</span><div><b data-en="Sara P." data-zh="Sara P.">Sara P.</b><small data-en="Visitor" data-zh="游客">Visitor</small></div></div></div>
+    </div>
+    <div class="rev-cta reveal">
+      <h3 data-en="Been to Lin Yu?" data-zh="来过临榆吗？">Been to Lin Yu?</h3>
+      <p data-en="Leave your first online review and help more people discover us." data-zh="留下你的第一条评价，让更多人发现我们。">Leave your first online review and help more people discover us.</p>
+      <a href="#" data-review class="btn btn-primary"><i class="fa-solid fa-pen"></i> <span data-en="Write a Review" data-zh="写评价">Write a Review</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FRESH BATCH ===================== -->
+<section class="fresh" id="fresh">
+  <div class="fresh-bg" id="freshBg"></div>
+  <div class="fresh-tint"></div>
+  <div class="wrap fresh-inner">
+    <span class="eyebrow reveal"><i class="fa-solid fa-fire"></i> <span data-en="Fresh Every Batch" data-zh="锅锅现炸">Fresh Every Batch</span></span>
+    <h2 class="display reveal" data-d="1" style="font-size:clamp(2rem,5.5vw,3.8rem)" data-en="Hear that crunch?" data-zh="听见那一声脆响了吗？">Hear that crunch?</h2>
+    <p class="reveal" data-d="2" data-en="It starts with clean, hot oil and carefully prepared chicken, hand-battered and dropped to order. You watch it bubble to a deep, even gold — the aroma pulling you in from down the street." data-zh="一切从干净滚烫的热油和精心处理的鸡肉开始，现裹现炸、现点现做。看着它在油锅里翻滚成均匀的金黄，那股香气能把整条街的人都勾过来。">
+      It starts with clean, hot oil and carefully prepared chicken, hand-battered and dropped to order. You watch it bubble to a deep, even gold — the aroma pulling you in from down the street.
+    </p>
+    <p class="reveal" data-d="2" data-en="Lift it out, let it hiss, take that first bite — the coating shatters, the steam rises, the meat is hot and juicy. That's the Lin Yu moment, and it happens all day, every day." data-zh="出锅、沥油、咬下第一口——脆皮碎裂，热气升腾，鸡肉滚烫多汁。这就是临榆的那一刻，全天不间断，每天都在上演。">
+      Lift it out, let it hiss, take that first bite — the coating shatters, the steam rises, the meat is hot and juicy. That's the Lin Yu moment, and it happens all day, every day.
+    </p>
+    <div class="chips reveal" data-d="3">
+      <span><i class="fa-solid fa-droplet"></i> <span data-en="Fresh, clean oil" data-zh="干净鲜油">Fresh, clean oil</span></span>
+      <span><i class="fa-solid fa-hand-sparkles"></i> <span data-en="Careful prep" data-zh="精心制作">Careful prep</span></span>
+      <span><i class="fa-solid fa-drumstick-bite"></i> <span data-en="Perfect crunch" data-zh="完美酥脆">Perfect crunch</span></span>
+      <span><i class="fa-solid fa-wind"></i> <span data-en="Rich aroma" data-zh="浓郁香气">Rich aroma</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VISIT ===================== -->
+<section class="band" id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><i class="fa-solid fa-location-dot"></i> <span data-en="Visit Us" data-zh="到店品尝">Visit Us</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Come get it while it's hot" data-zh="趁热来一口">Come get it while it's hot</h2>
+    </div>
+
+    <div class="visit-grid">
+      <div class="vcard reveal">
+        <span class="status"><span class="pulse"></span> <span data-en="Open Every Day" data-zh="每天营业">Open Every Day</span></span>
+        <h3 data-en="Opening Hours" data-zh="营业时间">Opening Hours</h3>
+        <div class="hours-row"><span data-en="Monday – Sunday" data-zh="周一至周日">Monday – Sunday</span><b data-en="Open daily" data-zh="每天营业">Open daily</b></div>
+        <div class="hours-row"><span data-en="Fresh batches" data-zh="现炸时段">Fresh batches</span><b data-en="All day long" data-zh="全天不停">All day long</b></div>
+        <p class="hours-note" data-en="Exact opening & closing times are being confirmed — call ahead to check tonight's hours." data-zh="具体营业与打烊时间正在确认中——可提前致电咨询当日营业时间。">Exact opening & closing times are being confirmed — call ahead to check tonight's hours.</p>
+      </div>
+      <div class="map-card reveal" data-d="1" data-directions role="button" tabindex="0" aria-label="Open location in Amap">
+        <div class="ov"></div>
+        <button class="map-dir" type="button"><i class="fa-solid fa-diamond-turn-right"></i> <span data-en="Directions" data-zh="导航">Directions</span></button>
+        <div class="info">
+          <span class="tag" data-en="Find Us" data-zh="找到我们">Find Us</span>
+          <h4 data-en="Lin Yu Fried Chicken · Tongji University" data-zh="临榆炸鸡腿 · 同济大学店">Lin Yu Fried Chicken · Tongji University</h4>
+          <p data-en="Near Tongji University, Yangpu District, Shanghai" data-zh="上海市杨浦区 · 同济大学附近">Near Tongji University, Yangpu District, Shanghai</p>
+          <span class="cc-link"><span data-en="Open in Amap" data-zh="在高德地图打开">Open in Amap</span> <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="ccard reveal" data-directions role="button" tabindex="0">
+        <div class="ic"><i class="fa-solid fa-location-dot"></i></div>
+        <h4 data-en="Address" data-zh="地址">Address</h4>
+        <p data-en="Near Tongji University, Yangpu District, Shanghai" data-zh="上海市杨浦区同济大学附近">Near Tongji University, Yangpu District, Shanghai</p>
+        <span class="cc-link"><span data-en="Open in Amap" data-zh="在高德地图打开">Open in Amap</span> <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+      <div class="ccard reveal" data-d="1">
+        <div class="ic"><i class="fa-solid fa-phone"></i></div>
+        <h4 data-en="Phone" data-zh="电话">Phone</h4>
+        <p><a href="tel:4006586528">400-658-6528</a></p>
+        <p class="soon" data-en="Brand hotline" data-zh="品牌热线">Brand hotline</p>
+      </div>
+      <div class="ccard reveal" data-d="2" data-order role="button" tabindex="0">
+        <div class="ic"><i class="fa-brands fa-weixin"></i></div>
+        <h4 data-en="WeChat" data-zh="微信">WeChat</h4>
+        <p data-en="Order or message us on WeChat." data-zh="通过微信下单或联系我们。">Order or message us on WeChat.</p>
+        <span class="cc-link"><span data-en="Order on WeChat" data-zh="微信下单">Order on WeChat</span> <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+      <div class="ccard reveal" data-d="3" data-order role="button" tabindex="0">
+        <div class="ic"><i class="fa-solid fa-motorcycle"></i></div>
+        <h4 data-en="Delivery" data-zh="外卖">Delivery</h4>
+        <p data-en="Available for takeaway & delivery" data-zh="支持外带与外卖">Available for takeaway & delivery</p>
+        <span class="cc-link"><span data-en="Order delivery" data-zh="外卖下单">Order delivery</span> <i class="fa-solid fa-arrow-right"></i></span>
+      </div>
+    </div>
+
+    <div class="visit-cta reveal">
+      <h2 class="section-title" data-en="Crispy is calling." data-zh="酥脆在召唤。">Crispy is calling.</h2>
+      <p data-en="Swing by the window near Tongji University and grab a golden, freshly-fried drumstick." data-zh="来同济大学旁的小窗口，带走一只金黄现炸的招牌鸡腿吧。">Swing by the window near Tongji University and grab a golden, freshly-fried drumstick.</p>
+      <a href="#" data-order class="btn btn-primary"><i class="fa-solid fa-bag-shopping"></i> <span data-en="Order Now" data-zh="立即下单">Order Now</span></a>
+      <a href="#menu" class="btn btn-ghost"><span data-en="View Menu" data-zh="查看菜单">View Menu</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SISTER SITES ===================== -->
+<section class="band sisters" id="family" style="background:var(--bg-2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><i class="fa-solid fa-store"></i> <span data-en="Discover on Streetly" data-zh="在 Streetly 上发现">Discover on Streetly</span></span>
+      <h2 class="section-title reveal" data-d="1" data-en="Taste the whole street" data-zh="逛遍整条街">Taste the whole street</h2>
+      <p class="reveal" data-d="2" data-en="Lin Yu is featured on Streetly, the platform bringing Shanghai's beloved night-market vendors online. Visit our neighbours:" data-zh="临榆入驻于 Streetly——帮助上海人气夜市摊主走向线上的平台。看看我们的邻居：">Lin Yu is featured on Streetly, the platform bringing Shanghai's beloved night-market vendors online. Visit our neighbours:</p>
+    </div>
+    <div class="sister-grid">
+      <a class="sister reveal" href="../panda-sugarcane/index.html">
+        <div class="ic"><i class="fa-solid fa-mug-hot"></i></div>
+        <h3>Panda Sugarcane <span class="cn">熊猫喜蔗</span></h3>
+        <p data-en="Freshly pressed sugarcane juice, squeezed to order at the night market." data-zh="现榨甘蔗汁，夜市现点现榨。">Freshly pressed sugarcane juice, squeezed to order at the night market.</p>
+        <span class="go"><span data-en="Visit site" data-zh="访问网站">Visit site</span> <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a class="sister reveal" data-d="1" href="../lili-old-shanghai/index.html">
+        <div class="ic"><i class="fa-solid fa-bowl-food"></i></div>
+        <h3>Hu Xiang Ji · LILI <span class="cn">莉莉老上海汤包</span></h3>
+        <p data-en="Handmade Shanghai soup dumplings, freshly steamed to order." data-zh="手工现包的老上海汤包，现点现蒸。">Handmade Shanghai soup dumplings, freshly steamed to order.</p>
+        <span class="go"><span data-en="Visit site" data-zh="访问网站">Visit site</span> <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a class="sister soon reveal" data-d="2" href="../business-four/index.html">
+        <span class="tag" data-en="Coming soon" data-zh="即将上线">Coming soon</span>
+        <div class="ic"><i class="fa-solid fa-bowl-rice"></i></div>
+        <h3>Lanzhou Beef Noodles <span class="cn">兰州正宗牛肉面</span></h3>
+        <p data-en="Hand-pulled halal Lanzhou beef noodle soup — website launching soon." data-zh="正宗清真兰州手工牛肉面——网站即将上线。">Hand-pulled halal Lanzhou beef noodle soup — website launching soon.</p>
+        <span class="go"><span data-en="Coming soon" data-zh="敬请期待">Coming soon</span> <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:34px">
+      <a class="btn btn-ghost" href="../index.html"><i class="fa-solid fa-arrow-left"></i> <span data-en="Back to Streetly" data-zh="返回 Streetly">Back to Streetly</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo">
+          <span class="mark"><i class="fa-solid fa-drumstick-bite"></i></span>
+          <div>
+            <div class="cn">临榆炸鸡腿</div>
+            <div class="en">Lin Yu Fried Chicken</div>
+          </div>
+        </div>
+        <p data-en="Golden, crispy, freshly-fried Chinese street-food chicken — a beloved neighbourhood shop near Tongji University, Shanghai." data-zh="金黄酥脆、现炸出锅的中式街头炸鸡——上海同济大学旁深受喜爱的街坊小店。">Golden, crispy, freshly-fried Chinese street-food chicken — a beloved neighbourhood shop near Tongji University, Shanghai.</p>
+        <div class="foot-tag">Golden • Crispy • Fresh</div>
+      </div>
+      <div class="foot-nav">
+        <div class="foot-col">
+          <h5 data-en="Explore" data-zh="浏览">Explore</h5>
+          <a href="#about" data-en="About" data-zh="关于">About</a>
+          <a href="#menu" data-en="Menu" data-zh="菜单">Menu</a>
+          <a href="#gallery" data-en="Gallery" data-zh="相册">Gallery</a>
+          <a href="#reviews" data-en="Reviews" data-zh="评价">Reviews</a>
+        </div>
+        <div class="foot-col">
+          <h5 data-en="Visit" data-zh="到店">Visit</h5>
+          <p data-en="Near Tongji University" data-zh="同济大学附近">Near Tongji University</p>
+          <p data-en="Yangpu District, Shanghai" data-zh="上海市杨浦区">Yangpu District, Shanghai</p>
+          <a href="tel:4006586528">400-658-6528</a>
+        </div>
+        <div class="foot-col">
+          <h5 data-en="Streetly" data-zh="Streetly">Streetly</h5>
+          <a href="../index.html" data-en="Streetly home" data-zh="Streetly 首页">Streetly home</a>
+          <a href="../panda-sugarcane/index.html">Panda Sugarcane</a>
+          <a href="../lili-old-shanghai/index.html">LILI Soup Dumplings</a>
+          <a href="../business-four/index.html" data-en="Lanzhou Beef Noodles" data-zh="兰州牛肉面">Lanzhou Beef Noodles</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-en="© 2026 Lin Yu Fried Chicken · Designed to help local businesses build their digital presence." data-zh="© 2026 临榆炸鸡腿 · 助力本地小店建立线上门面。">© 2026 Lin Yu Fried Chicken · Designed to help local businesses build their digital presence.</span>
+      <div class="socials">
+        <a href="#" data-order aria-label="WeChat"><i class="fa-brands fa-weixin"></i></a>
+        <a href="#" aria-label="Weibo"><i class="fa-brands fa-weibo"></i></a>
+        <a href="tel:4006586528" aria-label="Call"><i class="fa-solid fa-phone"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div id="lightbox" aria-hidden="true">
+  <button class="lb-btn lb-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lb-btn lb-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+  <img src="" alt="" id="lb-img" />
+  <button class="lb-btn lb-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+  <div class="lb-count" id="lb-count"></div>
+</div>
+
+<!-- ===================== INTERACTIVE MODALS ===================== -->
+<style>
+  .modal{position:fixed;inset:0;z-index:1600;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:rgba(10,6,3,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    opacity:0;visibility:hidden;transition:opacity .35s var(--ease)}
+  .modal.open{opacity:1;visibility:visible}
+  .modal-card{width:100%;max-width:460px;max-height:90vh;overflow-y:auto;
+    background:linear-gradient(180deg,var(--charcoal),#180d06);border:1px solid var(--line);border-radius:22px;
+    padding:28px;box-shadow:var(--shadow);transform:translateY(18px) scale(.98);transition:transform .4s var(--ease)}
+  .modal.open .modal-card{transform:none}
+  .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .modal-head h3{font-size:1.5rem;color:var(--cream)}
+  .modal-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;
+    color:var(--cream);font-size:16px;cursor:pointer;flex:0 0 auto;transition:.2s}
+  .modal-close:hover{background:var(--red);color:#fff;border-color:var(--red)}
+  .modal-sub{color:var(--cream-dim);font-size:.92rem;margin-bottom:22px}
+  .order-opt{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);
+    background:rgba(251,243,230,.04);margin-bottom:12px;cursor:pointer;transition:.25s;color:var(--cream)}
+  .order-opt:hover{border-color:var(--amber);transform:translateY(-2px);background:rgba(247,148,29,.08)}
+  .order-opt .oi{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+  .order-opt.wechat .oi{background:#09b83e;color:#fff}
+  .order-opt.meituan .oi{background:#ffc300;color:#3d2b00}
+  .order-opt.eleme .oi{background:#0a8bff;color:#fff}
+  .order-opt.call .oi{background:linear-gradient(180deg,var(--amber),var(--orange-deep));color:#231206}
+  .order-opt .ot{flex:1;min-width:0}
+  .order-opt .ot b{display:block;font-size:1rem}
+  .order-opt .ot span{font-size:.82rem;color:var(--cream-dim)}
+  .order-opt .oa{color:var(--cream-faint);font-size:.9rem}
+  .m-field{margin-bottom:14px}
+  .m-field label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cream-faint);margin-bottom:7px}
+  .m-field input,.m-field textarea{width:100%;background:rgba(251,243,230,.05);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;color:var(--cream);font-family:var(--font-body);font-size:.95rem;transition:border-color .25s,background .25s}
+  .m-field textarea{resize:vertical;min-height:96px}
+  .m-field input:focus,.m-field textarea:focus{outline:none;border-color:var(--orange);background:rgba(247,148,29,.06)}
+  .stars-input{display:flex;gap:8px;font-size:1.9rem;margin:4px 0 4px}
+  .stars-input i{cursor:pointer;color:rgba(251,243,230,.24);transition:transform .15s,color .15s}
+  .stars-input i.on{color:var(--amber)}
+  .stars-input i:hover{transform:scale(1.15)}
+  .modal .btn{width:100%;margin-top:6px}
+  .m-success{display:none;text-align:center;padding:10px 0}
+  .m-success.show{display:block;animation:mpop .45s var(--ease)}
+  @keyframes mpop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  .m-success .tick{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px;
+    background:linear-gradient(180deg,var(--amber),var(--orange-deep));color:#231206;font-size:24px}
+  .m-success h4{font-size:1.25rem;color:var(--cream);margin-bottom:6px}
+  .m-success p{color:var(--cream-dim);font-size:.92rem;margin-bottom:16px}
+  .ccard[data-order],.ccard[data-directions]{cursor:pointer}
+  .ccard[data-order]:hover,.ccard[data-directions]:hover{border-color:rgba(247,148,29,.5)}
+  .map-card[data-directions]{cursor:pointer}
+  .cc-link{display:inline-flex;align-items:center;gap:.4em;margin-top:8px;font-size:.82rem;font-weight:800;color:var(--amber)}
+  .map-dir{position:absolute;top:20px;right:20px;z-index:3;display:inline-flex;align-items:center;gap:.5em;
+    padding:9px 15px;border-radius:999px;background:rgba(15,9,5,.6);border:1px solid var(--line);color:var(--cream);
+    font-weight:700;font-size:.82rem;backdrop-filter:blur(6px);cursor:pointer}
+  .map-dir:hover{background:var(--amber);color:#231206;border-color:var(--amber)}
+</style>
+
+<!-- Order modal -->
+<div class="modal" id="orderModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Order options">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 data-en="Order from Lin Yu" data-zh="在临榆下单">Order from Lin Yu</h3>
+      <button class="modal-close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <p class="modal-sub" data-en="Freshly fried to order — pick how you'd like to get yours." data-zh="现点现炸——选择你喜欢的下单方式。">Freshly fried to order — pick how you'd like to get yours.</p>
+    <a class="order-opt wechat" href="weixin://" target="_blank" rel="noopener">
+      <span class="oi"><i class="fa-brands fa-weixin"></i></span>
+      <span class="ot"><b data-en="Order on WeChat" data-zh="微信下单">Order on WeChat</b><span data-en="Open WeChat · scan or add us at the stall" data-zh="打开微信 · 到店扫码或添加我们">Open WeChat · scan or add us at the stall</span></span>
+      <span class="oa"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+    </a>
+    <a class="order-opt meituan" href="https://waimai.meituan.com/" target="_blank" rel="noopener">
+      <span class="oi"><i class="fa-solid fa-motorcycle"></i></span>
+      <span class="ot"><b>美团外卖 · Meituan</b><span data-en="Order delivery on Meituan" data-zh="在美团外卖下单">Order delivery on Meituan</span></span>
+      <span class="oa"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+    </a>
+    <a class="order-opt eleme" href="https://www.ele.me/" target="_blank" rel="noopener">
+      <span class="oi"><i class="fa-solid fa-bowl-food"></i></span>
+      <span class="ot"><b>饿了么 · Ele.me</b><span data-en="Order delivery on Ele.me" data-zh="在饿了么下单">Order delivery on Ele.me</span></span>
+      <span class="oa"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+    </a>
+    <a class="order-opt call" href="tel:4006586528">
+      <span class="oi"><i class="fa-solid fa-phone"></i></span>
+      <span class="ot"><b data-en="Call to order" data-zh="致电下单">Call to order</b><span>400-658-6528</span></span>
+      <span class="oa"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+    </a>
+  </div>
+</div>
+
+<!-- Review modal -->
+<div class="modal" id="reviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Write a review">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 data-en="Write a review" data-zh="写评价">Write a review</h3>
+      <button class="modal-close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <p class="modal-sub" data-en="Loved the crunch? Be one of our first online reviewers." data-zh="喜欢这份酥脆吗？成为我们首批线上评价者。">Loved the crunch? Be one of our first online reviewers.</p>
+    <form id="reviewForm" novalidate>
+      <div class="m-field">
+        <label data-en="Your rating" data-zh="您的评分">Your rating</label>
+        <div class="stars-input" id="starsInput" role="radiogroup" aria-label="Rating">
+          <i class="fa-solid fa-star" data-v="1"></i><i class="fa-solid fa-star" data-v="2"></i><i class="fa-solid fa-star" data-v="3"></i><i class="fa-solid fa-star" data-v="4"></i><i class="fa-solid fa-star" data-v="5"></i>
+        </div>
+      </div>
+      <div class="m-field">
+        <label for="rvName" data-en="Your name" data-zh="您的姓名">Your name</label>
+        <input id="rvName" type="text" required data-en-ph="e.g. Wei" data-zh-ph="例如：小伟" placeholder="e.g. Wei" />
+      </div>
+      <div class="m-field">
+        <label for="rvText" data-en="Your review" data-zh="您的评价">Your review</label>
+        <textarea id="rvText" required data-en-ph="What did you order? How was it?" data-zh-ph="你点了什么？味道如何？" placeholder="What did you order? How was it?"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> <span data-en="Post review" data-zh="发布评价">Post review</span></button>
+    </form>
+    <div class="m-success" id="rvSuccess">
+      <div class="tick"><i class="fa-solid fa-check"></i></div>
+      <h4 data-en="Thanks for your review!" data-zh="感谢您的评价！">Thanks for your review!</h4>
+      <p data-en="It's now live at the top of our reviews." data-zh="它已显示在评价区最上方。">It's now live at the top of our reviews.</p>
+      <button class="btn btn-ghost" data-close data-en="Done" data-zh="完成">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- PRELOADER ---------- */
+  window.addEventListener('load', function(){
+    setTimeout(function(){ document.getElementById('preloader').classList.add('done'); }, 500);
+  });
+  setTimeout(function(){ document.getElementById('preloader').classList.add('done'); }, 3500);
+
+  /* ---------- LANGUAGE ---------- */
+  var LKEY = 'lyj-lang';
+  function applyLang(lang){
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if(v !== null) el.textContent = v;
+    });
+    document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    });
+    try{ localStorage.setItem(LKEY, lang); }catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); });
+  });
+  var savedLang = 'en';
+  try{ savedLang = localStorage.getItem(LKEY) || 'en'; }catch(e){}
+  applyLang(savedLang);
+
+  /* ---------- SCROLL PROGRESS + NAV ---------- */
+  var nav = document.getElementById('nav');
+  var progress = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var st = h.scrollTop || document.body.scrollTop;
+    var sh = h.scrollHeight - h.clientHeight;
+    progress.style.width = (sh > 0 ? (st / sh) * 100 : 0) + '%';
+    nav.classList.toggle('scrolled', st > 30);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- ACTIVE NAV via IntersectionObserver ---------- */
+  var navMap = {};
+  document.querySelectorAll('#navLinks a').forEach(function(a){
+    navMap[a.getAttribute('href').slice(1)] = a;
+  });
+  var sections = ['home','about','menu','gallery','reviews','visit'];
+  var secObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        Object.values(navMap).forEach(function(a){a.classList.remove('active');});
+        var id = en.target.id;
+        if(navMap[id]) navMap[id].classList.add('active');
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(function(id){ var el=document.getElementById(id); if(el) secObserver.observe(el); });
+
+  /* ---------- SMOOTH ANCHOR ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id.length > 1){
+        var t = document.querySelector(id);
+        if(t){ e.preventDefault(); t.scrollIntoView({behavior: reduce ? 'auto':'smooth', block:'start'});
+          closeMobile(); }
+      }
+    });
+  });
+
+  /* ---------- MOBILE MENU ---------- */
+  var mob = document.getElementById('mobileMenu');
+  var ham = document.getElementById('hamburger');
+  function openMobile(){ mob.classList.add('open'); ham.setAttribute('aria-expanded','true');
+    var links = mob.querySelectorAll('a'); links.forEach(function(l,i){ l.style.transitionDelay = (0.06*i+0.1)+'s'; }); }
+  function closeMobile(){ mob.classList.remove('open'); ham.setAttribute('aria-expanded','false'); }
+  ham.addEventListener('click', openMobile);
+  document.getElementById('mClose').addEventListener('click', closeMobile);
+
+  /* ---------- REVEAL ---------- */
+  var revObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); revObserver.unobserve(en.target); }
+    });
+  }, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ revObserver.observe(el); });
+
+  /* ---------- COUNTERS ---------- */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var dur = 1600, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start)/dur, 1);
+      var eased = 1 - Math.pow(1-p, 3);
+      var val = target * eased;
+      var out = (target >= 1000) ? Math.floor(val).toLocaleString() : (target % 1 ? val.toFixed(1) : Math.floor(val));
+      el.textContent = out + suffix;
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var countObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ animateCount(en.target); countObs.unobserve(en.target); }
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ countObs.observe(el); });
+
+  /* ---------- ACCORDION ---------- */
+  document.querySelectorAll('.acc-head').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var acc = btn.closest('.acc');
+      var body = acc.querySelector('.acc-body');
+      var open = acc.classList.contains('open');
+      document.querySelectorAll('.acc').forEach(function(a){
+        a.classList.remove('open');
+        a.querySelector('.acc-body').style.maxHeight = null;
+        a.querySelector('.acc-head').setAttribute('aria-expanded','false');
+      });
+      if(!open){
+        acc.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+  // open the first accordion by default
+  (function(){
+    var first = document.querySelector('.acc.open .acc-body');
+    if(first){ first.style.maxHeight = first.scrollHeight + 'px'; }
+    window.addEventListener('resize', function(){
+      var o = document.querySelector('.acc.open .acc-body');
+      if(o){ o.style.maxHeight = o.scrollHeight + 'px'; }
+    });
+  })();
+
+  /* ---------- HERO PARALLAX + HEAT PARTICLES ---------- */
+  var heroBg = document.getElementById('heroBg');
+  var freshBg = document.getElementById('freshBg');
+  if(!reduce){
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY;
+      if(heroBg && y < window.innerHeight) heroBg.style.transform = 'translateY(' + (y*0.28) + 'px)';
+      if(freshBg){
+        var r = freshBg.parentElement.getBoundingClientRect();
+        if(r.bottom > 0 && r.top < window.innerHeight){
+          var off = (window.innerHeight - r.top) * 0.06;
+          freshBg.style.transform = 'scale(1.1) translateY(' + (-off) + 'px)';
+        }
+      }
+    }, {passive:true});
+
+    var heat = document.getElementById('heroHeat');
+    if(heat){
+      for(var i=0;i<16;i++){
+        var p = document.createElement('span');
+        p.className = 'heat';
+        p.style.left = Math.random()*100 + '%';
+        var dur = 6 + Math.random()*7;
+        p.style.animationDuration = dur + 's';
+        p.style.animationDelay = (-Math.random()*dur) + 's';
+        var s = 8 + Math.random()*22;
+        p.style.width = s + 'px'; p.style.height = s + 'px';
+        heat.appendChild(p);
+      }
+    }
+  }
+
+  /* ---------- RIPPLE ---------- */
+  document.querySelectorAll('.btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      var r = document.createElement('span');
+      r.className = 'ripple';
+      var rect = btn.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height);
+      r.style.width = r.style.height = size + 'px';
+      r.style.left = (e.clientX - rect.left - size/2) + 'px';
+      r.style.top = (e.clientY - rect.top - size/2) + 'px';
+      btn.appendChild(r);
+      setTimeout(function(){ r.remove(); }, 600);
+    });
+  });
+
+  /* ---------- LIGHTBOX ---------- */
+  var figs = Array.prototype.slice.call(document.querySelectorAll('#gallery-grid figure img'));
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCount = document.getElementById('lb-count');
+  var idx = 0;
+  function showLb(i){
+    idx = (i + figs.length) % figs.length;
+    lbImg.src = figs[idx].src;
+    lbImg.alt = figs[idx].alt;
+    lbCount.textContent = (idx+1) + ' / ' + figs.length;
+  }
+  function openLb(i){ showLb(i); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); }
+  function closeLb(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); }
+  figs.forEach(function(img,i){ img.parentElement.addEventListener('click', function(){ openLb(i); }); });
+  lb.querySelector('.lb-close').addEventListener('click', closeLb);
+  lb.querySelector('.lb-next').addEventListener('click', function(){ showLb(idx+1); });
+  lb.querySelector('.lb-prev').addEventListener('click', function(){ showLb(idx-1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    if(e.key === 'ArrowRight') showLb(idx+1);
+    if(e.key === 'ArrowLeft') showLb(idx-1);
+  });
+  // swipe
+  var tx = 0;
+  lb.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx) > 50){ showLb(dx < 0 ? idx+1 : idx-1); }
+  }, {passive:true});
+
+})();
+</script>
+
+<script>
+/* ===== Interactive buttons: Order (WeChat/delivery/call), Directions (Amap), Reviews ===== */
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var AMAP = 'https://uri.amap.com/search?keyword=' + encodeURIComponent('临榆炸鸡腿 同济大学') + '&city=' + encodeURIComponent('上海') + '&callnative=1';
+
+  function openModal(m){ if(!m) return; m.classList.add('open'); m.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; }
+  function closeModal(m){ m.classList.remove('open'); m.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+  var orderModal = document.getElementById('orderModal');
+  var reviewModal = document.getElementById('reviewModal');
+
+  document.querySelectorAll('[data-order]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); openModal(orderModal); }); });
+  document.querySelectorAll('[data-review]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); openModal(reviewModal); }); });
+  document.querySelectorAll('[data-directions]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); window.open(AMAP, '_blank', 'noopener'); }); });
+
+  document.querySelectorAll('.modal').forEach(function(m){
+    m.addEventListener('click', function(e){ if(e.target === m) closeModal(m); });
+    m.querySelectorAll('[data-close]').forEach(function(c){ c.addEventListener('click', function(){ closeModal(m); }); });
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(closeModal); });
+
+  /* star rating */
+  var rating = 5;
+  var stars = document.querySelectorAll('#starsInput i');
+  function paint(n){ stars.forEach(function(s){ s.classList.toggle('on', parseInt(s.getAttribute('data-v'),10) <= n); }); }
+  paint(rating);
+  stars.forEach(function(s){
+    s.addEventListener('mouseenter', function(){ paint(parseInt(s.getAttribute('data-v'),10)); });
+    s.addEventListener('mouseleave', function(){ paint(rating); });
+    s.addEventListener('click', function(){ rating = parseInt(s.getAttribute('data-v'),10); paint(rating); });
+  });
+
+  /* reviews persistence + render */
+  var RKEY = 'lyj-reviews';
+  var grid = document.querySelector('.rev-grid');
+  function load(){ try{ return JSON.parse(localStorage.getItem(RKEY)) || []; }catch(e){ return []; } }
+  function guestLabel(){ return document.documentElement.lang === 'zh-CN' ? 'Streetly 顾客' : 'Streetly guest'; }
+  function makeCard(r){
+    var el = document.createElement('div');
+    el.className = 'rev';
+    var stars = '★★★★★'.slice(0, r.rating);
+    el.innerHTML = '<div class="stars"></div><p></p><div class="who"><span class="av"></span><div><b></b><small></small></div></div>';
+    el.querySelector('.stars').textContent = stars;
+    el.querySelector('p').textContent = '“' + r.text + '”';
+    el.querySelector('.av').textContent = (r.name || '?').trim().charAt(0).toUpperCase();
+    el.querySelector('b').textContent = r.name;
+    el.querySelector('small').textContent = guestLabel();
+    return el;
+  }
+  if(grid){
+    load().slice().reverse().forEach(function(r){ grid.insertBefore(makeCard(r), grid.firstChild); });
+  }
+
+  var form = document.getElementById('reviewForm');
+  var rvSuccess = document.getElementById('rvSuccess');
+  if(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var name = document.getElementById('rvName');
+      var text = document.getElementById('rvText');
+      var ok = true;
+      [name, text].forEach(function(f){ if(!f.value.trim()){ ok=false; f.style.borderColor='var(--red)'; } else { f.style.borderColor=''; } });
+      if(!ok) return;
+      var r = { name:name.value.trim(), text:text.value.trim(), rating:rating };
+      var arr = load(); arr.unshift(r);
+      try{ localStorage.setItem(RKEY, JSON.stringify(arr)); }catch(e){}
+      if(grid) grid.insertBefore(makeCard(r), grid.firstChild);
+      form.style.display = 'none';
+      rvSuccess.classList.add('show');
+      form.reset(); rating = 5; paint(rating);
+    });
+  }
+})();
+</script>
